@@ -1,42 +1,108 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, NavLink } from "react-router-dom";
-import { Menu, X } from "lucide-react";
+import { NavLink, useLocation } from "react-router-dom";
+import { ArrowUpRight, BookOpen, ChevronDown, Menu, X } from "lucide-react";
+import SiteBrand from "./SiteBrand";
+import { cities, culture } from "./navigation";
 
-const cities = [
-  ["Fès", "/fes"], ["Meknès", "/meknes"], ["Rabat", "/rabat"], ["Marrakech", "/marrakech"],
+const groups = [
+  { id: "villes", label: "Villes", links: cities },
+  { id: "culture", label: "Culture", links: culture },
 ];
-const links = [["Arts", "/arts"], ["Musique", "/music"], ["Cinéma", "/cinema"]];
 
 const Navbar = () => {
-  const [open, setOpen] = useState(false);
-  const toggleRef = useRef<HTMLButtonElement>(null);
-  const closeMenu = () => setOpen(false);
+  const { pathname } = useLocation();
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [section, setSection] = useState("");
+  const navRef = useRef<HTMLElement>(null);
+  const mobileToggle = useRef<HTMLButtonElement>(null);
+
+  const closeMenus = () => {
+    setSection("");
+    setMobileOpen(false);
+  };
+
   useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape" && open) {
-        closeMenu();
-        toggleRef.current?.focus();
-      }
+    if (!section && !mobileOpen) return;
+
+    const dismissOutside = (event: PointerEvent) => {
+      if (navRef.current?.contains(event.target as Node)) return;
+      setSection("");
+      setMobileOpen(false);
     };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [open]);
+    document.addEventListener("pointerdown", dismissOutside);
+    return () => document.removeEventListener("pointerdown", dismissOutside);
+  }, [section, mobileOpen]);
 
   return (
     <header className="site-header">
-      <nav className="site-nav" aria-label="Navigation principale">
-        <Link to="/" className="brand" onClick={closeMenu}>
-          <span className="brand-mark" aria-hidden="true">✳</span>
-          <span>Voyage <em>impérial</em><small>MAROC · CARNET CULTUREL</small></span>
-        </Link>
-        <button ref={toggleRef} className="menu-toggle" type="button" aria-label={open ? "Fermer le menu" : "Ouvrir le menu"} aria-expanded={open} onClick={() => setOpen(!open)}>
-          {open ? <X size={22} /> : <Menu size={22} />}
+      <nav
+        ref={navRef}
+        className="site-nav"
+        aria-label="Navigation principale"
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget)) closeMenus();
+        }}
+        onKeyDown={(event) => {
+          if (event.key !== "Escape") return;
+          if (section) {
+            event.currentTarget.querySelector<HTMLButtonElement>(`#toggle-${section}`)?.focus();
+            setSection("");
+          } else if (mobileOpen) {
+            mobileToggle.current?.focus();
+            closeMenus();
+          } else {
+            return;
+          }
+          event.preventDefault();
+        }}
+      >
+        <SiteBrand onClick={closeMenus} />
+        <button
+          ref={mobileToggle}
+          type="button"
+          className="menu-toggle"
+          aria-controls="site-navigation"
+          aria-expanded={mobileOpen}
+          onClick={() => {
+            setMobileOpen(!mobileOpen);
+            setSection("");
+          }}
+        >
+          {mobileOpen ? <X size={19} aria-hidden="true" /> : <Menu size={19} aria-hidden="true" />}
+          {mobileOpen ? "Fermer" : "Menu"}
         </button>
-        <div className={`nav-links ${open ? "is-open" : ""}`}>
-          <div className="nav-group"><span className="nav-label">Les villes</span>{cities.map(([name, path]) => <NavLink key={path} to={path} onClick={closeMenu}>{name}</NavLink>)}</div>
-          <div className="nav-group"><span className="nav-label">Culture</span>{links.map(([name, path]) => <NavLink key={path} to={path} onClick={closeMenu}>{name}</NavLink>)}</div>
-          <div className="nav-group nav-journal"><span className="nav-label">Carnet</span><NavLink to="/collection" onClick={closeMenu}>Voyage · aperçu</NavLink></div>
-          <NavLink className="nav-plan" to="/circuit" onClick={closeMenu}>Circuit <span aria-hidden="true">↗</span></NavLink>
+        <div id="site-navigation" className="nav-links" data-open={mobileOpen}>
+          {groups.map(({ id, label, links }) => (
+            <div className="nav-group" key={id}>
+              <button
+                type="button"
+                id={`toggle-${id}`}
+                className="nav-item"
+                data-current={links.some((link) => link.to === pathname)}
+                aria-expanded={section === id}
+                aria-controls={`panel-${id}`}
+                onClick={() => setSection(section === id ? "" : id)}
+              >
+                {label} <ChevronDown size={14} aria-hidden="true" />
+              </button>
+              <ul id={`panel-${id}`} className="nav-dropdown" hidden={section !== id}>
+                {links.map((link) => (
+                  <li key={link.to}>
+                    <NavLink to={link.to} onClick={closeMenus} data-city={"accent" in link ? link.accent : undefined}>
+                      <span><strong>{link.label}</strong><small>{link.detail}</small></span>
+                      <ArrowUpRight size={15} aria-hidden="true" />
+                    </NavLink>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+          <NavLink className="nav-item nav-carnet" to="/collection" onClick={closeMenus}>
+            <BookOpen size={17} aria-hidden="true" /> Carnet de voyage
+          </NavLink>
+          <NavLink className="site-action" to="/circuit" onClick={closeMenus}>
+            Circuit impérial <ArrowUpRight size={17} aria-hidden="true" />
+          </NavLink>
         </div>
       </nav>
     </header>
