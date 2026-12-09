@@ -234,9 +234,6 @@ const Meknes = () => {
                     <span>Symbolique de puissance et raffinement architectural</span>
                   </li>
                 </ul>
-                <Button className="bg-morocco-ochre hover:bg-morocco-ochre/90">
-                  Visiter en 360°
-                </Button>
               </div>
               <div className="rounded-xl overflow-hidden shadow-lg">
                 <img 
@@ -274,9 +271,6 @@ const Meknes = () => {
                     <span>Capacité de stockage pour plusieurs années</span>
                   </li>
                 </ul>
-                <Button className="bg-morocco-ochre hover:bg-morocco-ochre/90">
-                  Explorer l'Architecture
-                </Button>
               </div>
               <div className="rounded-xl overflow-hidden shadow-lg">
                 <img 
@@ -314,9 +308,6 @@ const Meknes = () => {
                     <span>Pâtisseries traditionnelles renommées</span>
                   </li>
                 </ul>
-                <Button className="bg-morocco-ochre hover:bg-morocco-ochre/90">
-                  Parcours Découverte
-                </Button>
               </div>
               <div className="rounded-xl overflow-hidden shadow-lg">
                 <img 
@@ -529,16 +520,12 @@ const Meknes = () => {
         <div className="absolute inset-0 bg-morocco-ochre/10" />
         <div className="container mx-auto px-4 relative z-10">
           <div className="flex flex-col md:flex-row justify-between gap-4 max-w-4xl mx-auto">
-            <Link to="/fes">
-              <Button variant="outline" className="border-morocco-green text-morocco-green flex items-center gap-2">
-                <ChevronLeft size={20} /> Fès
-              </Button>
-            </Link>
-            <Link to="/rabat">
-              <Button className="bg-morocco-blue hover:bg-morocco-blue/90 text-white flex items-center gap-2">
-                Rabat <ChevronRight size={20} />
-              </Button>
-            </Link>
+            <Button asChild variant="outline" className="border-morocco-green text-morocco-green flex items-center gap-2">
+              <Link to="/fes"><ChevronLeft size={20} /> Fès</Link>
+            </Button>
+            <Button asChild className="bg-morocco-blue hover:bg-morocco-blue/90 text-white flex items-center gap-2">
+              <Link to="/rabat">Rabat <ChevronRight size={20} /></Link>
+            </Button>
           </div>
         </div>
       </section>

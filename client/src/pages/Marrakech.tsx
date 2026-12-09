@@ -285,9 +285,6 @@ const Marrakech = () => {
                     <span>Marqueterie et objets en bois de thuya</span>
                   </li>
                 </ul>
-                <Button className="bg-morocco-red hover:bg-morocco-red/90">
-                  Parcours des Artisans
-                </Button>
               </div>
               <div className="rounded-xl overflow-hidden shadow-lg">
                 <img 
@@ -351,9 +348,6 @@ const Marrakech = () => {
                 </div>
               )}
               
-              <Button className="bg-morocco-red hover:bg-morocco-red/90">
-                Créer Votre Parfum
-              </Button>
             </div>
             
             <div className="lg:col-span-2 rounded-xl overflow-hidden">
@@ -472,16 +466,12 @@ const Marrakech = () => {
         <div className="absolute inset-0 bg-morocco-red/10" />
         <div className="container mx-auto px-4 relative z-10">
           <div className="flex flex-col md:flex-row justify-between gap-4 max-w-4xl mx-auto">
-            <Link to="/rabat">
-              <Button variant="outline" className="border-morocco-blue text-morocco-blue flex items-center gap-2">
-                <ChevronLeft size={20} /> Rabat
-              </Button>
-            </Link>
-            <Link to="/">
-              <Button className="bg-morocco-green hover:bg-morocco-green/90 text-white flex items-center gap-2">
-                Retour accueil <ChevronRight size={20} />
-              </Button>
-            </Link>
+            <Button asChild variant="outline" className="border-morocco-blue text-morocco-blue flex items-center gap-2">
+              <Link to="/rabat"><ChevronLeft size={20} /> Rabat</Link>
+            </Button>
+            <Button asChild className="bg-morocco-green hover:bg-morocco-green/90 text-white flex items-center gap-2">
+              <Link to="/">Retour accueil <ChevronRight size={20} /></Link>
+            </Button>
           </div>
         </div>
       </section>

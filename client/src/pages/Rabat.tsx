@@ -166,9 +166,6 @@ const Rabat = () => {
                     <span>Compétitions de films documentaires et de fiction</span>
                   </li>
                 </ul>
-                <Button className="bg-morocco-blue hover:bg-morocco-blue/90">
-                  Programme des Festivals
-                </Button>
               </div>
               <div className="rounded-xl overflow-hidden shadow-lg">
                 <img 
@@ -206,9 +203,6 @@ const Rabat = () => {
                     <span>Soutien financier aux productions nationales</span>
                   </li>
                 </ul>
-                <Button className="bg-morocco-blue hover:bg-morocco-blue/90">
-                  Visiter les Studios
-                </Button>
               </div>
               <div className="rounded-xl overflow-hidden shadow-lg">
                 <img 
@@ -246,9 +240,6 @@ const Rabat = () => {
                     <span>Mélange d'influences traditionnelles et modernes</span>
                   </li>
                 </ul>
-                <Button className="bg-morocco-blue hover:bg-morocco-blue/90">
-                  Découvrir les Œuvres
-                </Button>
               </div>
               <div className="rounded-xl overflow-hidden shadow-lg">
                 <img 
@@ -289,9 +280,6 @@ const Rabat = () => {
                   <p className="text-gray-100 mb-4">
                     Ce minaret inachevé de la fin du XIIe siècle devait être la plus grande mosquée du monde. Aujourd'hui, ses ruines imposantes et le mausolée de Mohammed V témoignent de l'histoire glorieuse et de la continuité de la monarchie marocaine.
                   </p>
-                  <Button variant="outline" className="border-white text-white hover:bg-white/20">
-                    Visite Virtuelle
-                  </Button>
                 </div>
               </div>
               
@@ -308,9 +296,6 @@ const Rabat = () => {
                   <p className="text-gray-700 mb-4">
                     Cette citadelle aux murs rouges surplombe l'embouchure du Bouregreg. Avec ses ruelles aux murs bleu et blanc, son jardin andalou et son café maure, elle offre un havre de paix et une vue exceptionnelle sur l'océan.
                   </p>
-                  <Button variant="outline" className="border-morocco-blue text-morocco-blue hover:bg-morocco-blue/20">
-                    Découvrir les Jardins
-                  </Button>
                 </div>
               </div>
             </div>
@@ -538,16 +523,12 @@ const Rabat = () => {
         <div className="absolute inset-0 bg-morocco-blue/10" />
         <div className="container mx-auto px-4 relative z-10">
           <div className="flex flex-col md:flex-row justify-between gap-4 max-w-4xl mx-auto">
-            <Link to="/meknes">
-              <Button variant="outline" className="border-morocco-ochre text-morocco-ochre flex items-center gap-2">
-                <ChevronLeft size={20} /> Meknès
-              </Button>
-            </Link>
-            <Link to="/marrakech">
-              <Button className="bg-morocco-red hover:bg-morocco-red/90 text-white flex items-center gap-2">
-                Marrakech <ChevronRight size={20} />
-              </Button>
-            </Link>
+            <Button asChild variant="outline" className="border-morocco-ochre text-morocco-ochre flex items-center gap-2">
+              <Link to="/meknes"><ChevronLeft size={20} /> Meknès</Link>
+            </Button>
+            <Button asChild className="bg-morocco-red hover:bg-morocco-red/90 text-white flex items-center gap-2">
+              <Link to="/marrakech">Marrakech <ChevronRight size={20} /></Link>
+            </Button>
           </div>
         </div>
       </section>

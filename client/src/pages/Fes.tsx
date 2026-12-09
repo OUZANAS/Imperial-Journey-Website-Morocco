@@ -4,7 +4,6 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { CityIntro, CityNext } from "@/components/CityDetails";
 import InteractiveSection from "@/components/InteractiveSection";
-import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Link } from "react-router-dom";
@@ -120,9 +119,6 @@ const Fes = () => {
                     <span>Les motifs sont basés sur des principes mathématiques précis</span>
                   </li>
                 </ul>
-                <Button className="bg-morocco-green hover:bg-morocco-green/90">
-                  Créer Votre Motif
-                </Button>
               </div>
               <div className="rounded-xl overflow-hidden shadow-lg">
                 <img 
@@ -160,9 +156,6 @@ const Fes = () => {
                     <span>Chaque pièce peut prendre des semaines ou des mois à réaliser</span>
                   </li>
                 </ul>
-                <Button className="bg-morocco-green hover:bg-morocco-green/90">
-                  Découvrir les Techniques
-                </Button>
               </div>
               <div className="rounded-xl overflow-hidden shadow-lg">
                 <img 
@@ -200,9 +193,6 @@ const Fes = () => {
                     <span>Elles sont souvent ornées de versets du Coran</span>
                   </li>
                 </ul>
-                <Button className="bg-morocco-green hover:bg-morocco-green/90">
-                  Visite Virtuelle
-                </Button>
               </div>
               <div className="rounded-xl overflow-hidden shadow-lg">
                 <img 
@@ -242,9 +232,6 @@ const Fes = () => {
                   <p className="text-gray-100 mb-4">
                     Les tanneries Chouara, datant du 11ème siècle, utilisent des techniques traditionnelles pour transformer les peaux en cuir de haute qualité. Les artisans travaillent dans des conditions difficiles, utilisant des colorants naturels comme l'indigo et le safran.
                   </p>
-                  <Button variant="outline" className="border-white text-white hover:bg-white/20">
-                    Voir le Processus
-                  </Button>
                 </div>
               </div>
               
@@ -261,9 +248,6 @@ const Fes = () => {
                   <p className="text-gray-100 mb-4">
                     Une fois le cuir tanné, il est transformé en une variété d'objets artisanaux : babouches, sacs, poufs, ceintures et bien plus. Chaque pièce est conçue à la main, avec des techniques de couture et de broderie spécifiques à Fès.
                   </p>
-                  <Button variant="outline" className="border-white text-white hover:bg-white/20">
-                    Rencontrer les Artisans
-                  </Button>
                 </div>
               </div>
             </div>
@@ -319,14 +303,7 @@ const Fes = () => {
                 </div>
               </div>
               
-              <div className="flex space-x-4">
-                <Button className="bg-morocco-green hover:bg-morocco-green/90">
-                  Écouter un Extrait
-                </Button>
-                <Button variant="outline" className="border-morocco-green text-morocco-green hover:bg-morocco-green/10">
-                  Voir les Paroles Traduites
-                </Button>
-              </div>
+              <Link to="/music" className="editorial-link">Explorer les traditions musicales ↗</Link>
             </div>
             
             <div className="bg-morocco-sand rounded-xl overflow-hidden shadow-md">
@@ -380,108 +357,9 @@ const Fes = () => {
         </div>
       </InteractiveSection>
       
-      <section className="py-20 bg-morocco-sand/20">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-12">
-            <h2 className="font-serif text-3xl md:text-4xl font-bold mb-4 text-gray-900">
-              Mini-Jeu: Créez Votre Zellige
-            </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Expérimentez avec les formes et les couleurs pour créer votre propre motif de zellige marocain
-            </p>
-          </div>
-          
-          <div className="max-w-4xl mx-auto bg-white rounded-xl shadow-lg overflow-hidden">
-            <div className="grid grid-cols-1 md:grid-cols-3">
-              <div className="p-6 md:col-span-2 bg-gray-50">
-                <div className="aspect-w-1 aspect-h-1 bg-white border-2 border-dashed border-gray-300 rounded-lg flex items-center justify-center">
-                  <div className="text-center p-8">
-                    <div className="mb-4">
-                      <svg xmlns="http://www.w3.org/2000/svg" className="h-16 w-16 mx-auto text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 17l-5-5m0 0l5-5m-5 5h12" />
-                      </svg>
-                    </div>
-                    <h3 className="font-serif text-xl font-semibold mb-2 text-gray-800">
-                      Zone de Création
-                    </h3>
-                    <p className="text-gray-600 mb-4">
-                      Sélectionnez des formes et des couleurs dans le menu, puis placez-les ici pour créer votre motif.
-                    </p>
-                    <Button className="bg-morocco-green hover:bg-morocco-green/90">
-                      Commencer
-                    </Button>
-                  </div>
-                </div>
-              </div>
-              
-              <div className="p-6 bg-morocco-green/10">
-                <h3 className="font-serif text-lg font-semibold mb-4 text-gray-800">
-                  Éléments de Design
-                </h3>
-                
-                <div className="space-y-6">
-                  <div>
-                    <h4 className="font-medium mb-2 text-sm uppercase tracking-wide text-gray-600">Formes</h4>
-                    <div className="grid grid-cols-3 gap-2">
-                      <div className="bg-white border border-gray-200 rounded p-2 flex items-center justify-center h-12 cursor-pointer hover:bg-gray-50">
-                        <div className="bg-morocco-blue w-8 h-8 transform rotate-45"></div>
-                      </div>
-                      <div className="bg-white border border-gray-200 rounded p-2 flex items-center justify-center h-12 cursor-pointer hover:bg-gray-50">
-                        <div className="bg-morocco-blue w-8 h-8"></div>
-                      </div>
-                      <div className="bg-white border border-gray-200 rounded p-2 flex items-center justify-center h-12 cursor-pointer hover:bg-gray-50">
-                        <div className="bg-morocco-blue w-8 h-8 rounded-full"></div>
-                      </div>
-                      <div className="bg-white border border-gray-200 rounded p-2 flex items-center justify-center h-12 cursor-pointer hover:bg-gray-50">
-                        <div className="bg-morocco-blue w-8 h-6 rounded-t-full"></div>
-                      </div>
-                      <div className="bg-white border border-gray-200 rounded p-2 flex items-center justify-center h-12 cursor-pointer hover:bg-gray-50">
-                        <div className="bg-morocco-blue w-4 h-8 rounded-l-full"></div>
-                      </div>
-                      <div className="bg-white border border-gray-200 rounded p-2 flex items-center justify-center h-12 cursor-pointer hover:bg-gray-50">
-                        <div className="bg-morocco-blue w-0 h-0 border-l-[12px] border-r-[12px] border-b-[20px] border-l-transparent border-r-transparent border-b-morocco-blue"></div>
-                      </div>
-                    </div>
-                  </div>
-                  
-                  <div>
-                    <h4 className="font-medium mb-2 text-sm uppercase tracking-wide text-gray-600">Couleurs</h4>
-                    <div className="grid grid-cols-6 gap-2">
-                      <div className="w-8 h-8 rounded-full bg-morocco-blue cursor-pointer ring-2 ring-white"></div>
-                      <div className="w-8 h-8 rounded-full bg-morocco-green cursor-pointer ring-2 ring-white"></div>
-                      <div className="w-8 h-8 rounded-full bg-morocco-ochre cursor-pointer ring-2 ring-white"></div>
-                      <div className="w-8 h-8 rounded-full bg-morocco-red cursor-pointer ring-2 ring-white"></div>
-                      <div className="w-8 h-8 rounded-full bg-morocco-terracotta cursor-pointer ring-2 ring-white"></div>
-                      <div className="w-8 h-8 rounded-full bg-white cursor-pointer ring-2 ring-gray-300"></div>
-                    </div>
-                  </div>
-                  
-                  <div>
-                    <h4 className="font-medium mb-2 text-sm uppercase tracking-wide text-gray-600">Actions</h4>
-                    <div className="flex flex-wrap gap-2">
-                      <Button variant="outline" size="sm" className="text-gray-700">
-                        Rotation
-                      </Button>
-                      <Button variant="outline" size="sm" className="text-gray-700">
-                        Miroir
-                      </Button>
-                      <Button variant="outline" size="sm" className="text-gray-700">
-                        Dupliquer
-                      </Button>
-                      <Button variant="outline" size="sm" className="text-red-600 hover:bg-red-50">
-                        Effacer
-                      </Button>
-                    </div>
-                  </div>
-                  
-                  <Button className="w-full bg-morocco-green hover:bg-morocco-green/90">
-                    Enregistrer Votre Création
-                  </Button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+      <section className="editorial-wrap editorial-next">
+        <div><p className="editorial-label">Artisanat</p><h2>Les motifs du zellige</h2></div>
+        <Link to="/arts" className="site-action">Découvrir les arts décoratifs ↗</Link>
       </section>
       
       <section className="py-16 bg-gray-50">

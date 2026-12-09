@@ -2,7 +2,7 @@
 
 Imperial Journey Morocco is a web development project about Fès, Meknès, Rabat and Marrakech. The existing site presents the four cities, their arts, music and cinema. The academic feature will help visitors choose an efficient order for the cities they want to visit, then track attractions in a saved travel journal.
 
-This branch contains Phase 0 and Phase 1. The original React/TypeScript site runs from `client/` and a separate Node.js/Express API serves a health endpoint from `server/`. React Router, Vite, Tailwind CSS and the existing media and interactions are in place. The roadmap covers the JavaScript conversion, MongoDB with Mongoose, the optimizer and journey persistence.
+The UI refresh builds on Phase 1. The French React/TSX site runs from `client/` and Express serves a health endpoint from `server/`. The roadmap covers the separate JavaScript migration, MongoDB with Mongoose, the optimizer and journey persistence.
 
 ## Local setup
 
@@ -53,6 +53,13 @@ The planned optimizer holds the departure city fixed, tries all orders of the ot
 | `docs/` | Baseline audit, migration roadmap and technical plans |
 | `supabase/` | Legacy project metadata retained until Phase 2 |
 
-The existing circuit and collection use prototype data. Several footer links currently reach the site's 404 page. Photos, fonts and videos depend on third-party services. See the [audit](docs/AUDIT.md) for details.
+## UI refresh
+
+- The homepage introduces the four city pages, three cultural dossiers and the circuit. The shared header and footer use one set of navigation destinations. All public route URLs are retained.
+- `EditorialHeader.tsx`, `EditorialPhoto.tsx`, and `CityDetails.tsx` provide the repeated page structure. `editorial.css` sets layout and city accents, and the four lead photographs are bundled with credits. Some legacy in-page media and the web fonts still use third-party services.
+- `Circuit.tsx` presents the preset itinerary. The map and timeline read the same array. `Collection.tsx` filters 14 attraction entries with local React state. Neither preview requires a backend call.
+- Phase 1 emphasized animation on the homepage, used a rotating preset chart for Circuit and presented mock badges in Collection. The refresh makes the first screen readable immediately, provides a selectable timeline, and shows the actual catalog results. Cultural tabs and the city demonstrations remain available.
+
+See the [French defense guide](docs/DEFENSE.md), [photo credits](docs/PHOTOS.md), and [Phase 1 audit](docs/AUDIT.md).
 
 [Project](docs/PROJECT.md) · [Roadmap](docs/ROADMAP.md) · [Architecture](docs/ARCHITECTURE.md) · [Database](docs/DATABASE.md) · [API](docs/API.md) · [Algorithm](docs/ALGORITHM.md) · [Defense guide](docs/DEFENSE.md)

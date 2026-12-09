@@ -224,16 +224,12 @@ const About = () => {
           </Tabs>
           
           <div className="mt-12 text-center">
-            <Link to="/circuit">
-              <Button size="lg" className="mr-4">
-                Découvrir le Circuit
-              </Button>
-            </Link>
-            <Link to="/">
-              <Button variant="outline" size="lg">
-                Retour à l'Accueil
-              </Button>
-            </Link>
+            <Button asChild size="lg" className="mr-4">
+              <Link to="/circuit">Découvrir le Circuit</Link>
+            </Button>
+            <Button asChild variant="outline" size="lg">
+              <Link to="/">Retour à l'Accueil</Link>
+            </Button>
           </div>
       </section>
       
