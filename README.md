@@ -62,4 +62,8 @@ The planned optimizer holds the departure city fixed, tries all orders of the ot
 
 See the [French defense guide](docs/DEFENSE.md), [photo credits](docs/PHOTOS.md), and [Phase 1 audit](docs/AUDIT.md).
 
+The refresh was verified in Chrome at 1440 px and 390 px across the 11 public routes and the catch-all. Checks covered direct loading, navigation, tab selection and keyboard arrows, circuit selection and playback, journal search, filters and reset, the Meknès puzzle selectors, the Marrakech perfume panel, reduced-motion calligraphy, and the local photo fallback. Third-party requests were blocked in the browser checks, so those checks do not confirm remote fonts, legacy photos, or video playback.
+
+A clean local checkout passed both npm installs, the production build, TypeScript checks and Express syntax checks. Direct and proxied health requests returned HTTP 200 and the expected JSON. Lint reproduced the Phase 1 baseline of three errors and seven warnings. Neither package has a test script.
+
 [Project](docs/PROJECT.md) · [Roadmap](docs/ROADMAP.md) · [Architecture](docs/ARCHITECTURE.md) · [Database](docs/DATABASE.md) · [API](docs/API.md) · [Algorithm](docs/ALGORITHM.md) · [Defense guide](docs/DEFENSE.md)
