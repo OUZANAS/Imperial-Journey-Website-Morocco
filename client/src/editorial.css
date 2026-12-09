@@ -1,0 +1,52 @@
+.editorial-wrap { width: min(100% - 2rem, 1280px); margin-inline: auto; }
+.editorial-page { padding-bottom: clamp(3rem, 8vw, 7rem); }
+.editorial-header { padding-block: clamp(2.75rem, 7vw, 6rem); }
+.editorial-header-photo { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; gap: clamp(1.5rem, 5vw, 5rem); }
+.editorial-heading { min-width: 0; }
+.editorial-heading h1 { font-size: clamp(2.9rem, 6.2vw, 6rem); line-height: 1.01; font-weight: 600; text-wrap: balance; }
+.editorial-label { color: var(--city-accent, #78541f); font-size: .74rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; margin-bottom: .8rem; }
+.editorial-intro { max-width: 58ch; color: var(--muted-ink); line-height: 1.65; font-size: clamp(1rem, 2vw, 1.2rem); margin-block: 1.1rem 1.5rem; }
+.editorial-figure { min-width: 0; }
+.editorial-figure figcaption { margin-top: .6rem; color: var(--muted-ink); font-size: .75rem; }
+.editorial-figure figcaption a:hover { text-decoration: underline; }
+.editorial-photo { aspect-ratio: 4 / 3; overflow: hidden; background: var(--paper-deep); }
+.editorial-photo img { width: 100%; height: 100%; display: block; object-fit: cover; }
+.editorial-photo img[data-fallback="true"] { object-fit: contain; padding: 14%; }
+.editorial-figure .editorial-photo { border-bottom: 4px solid var(--city-accent, #b18a4d); }
+.editorial-section { border-top: 1px solid var(--line); padding-block: clamp(2rem, 6vw, 5rem) 0; margin-bottom: clamp(2rem, 5vw, 5rem); }
+.editorial-section h2, .editorial-next h2 { font-size: clamp(1.9rem, 4vw, 3.4rem); line-height: 1.12; margin-bottom: 1.5rem; }
+.editorial-grid { display: grid; gap: clamp(.9rem, 2vw, 1.5rem); }
+.city-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.culture-grid, .catalog-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.editorial-card { background: #fffdf7; border: 1px solid var(--line); border-top: 3px solid var(--city-accent, #b18a4d); display: flex; flex-direction: column; min-width: 0; }
+.editorial-card-body { padding: clamp(1rem, 2.5vw, 1.6rem); flex: 1; display: flex; flex-direction: column; }
+.editorial-card h3 { font-size: clamp(1.45rem, 2vw, 2rem); line-height: 1.12; }
+.editorial-card p { margin-block: .65rem 1rem; color: var(--muted-ink); line-height: 1.55; }
+.editorial-link { display: inline-flex; align-items: center; gap: .35rem; margin-top: auto; font-weight: 650; color: var(--city-accent, var(--fes)); }
+.editorial-card:hover .editorial-link, .editorial-card:focus-visible .editorial-link { text-decoration: underline; text-underline-offset: 4px; }
+.editorial-card img { transition: transform 260ms ease; }
+@media (hover: hover) { .editorial-card:hover img { transform: scale(1.035); } }
+.city-fes { --city-accent: var(--fes); }
+.city-meknes { --city-accent: #875520; }
+.city-rabat { --city-accent: var(--rabat); }
+.city-marrakech { --city-accent: #9d4633; }
+.editorial-city { border-top: 4px solid var(--city-accent); }
+.editorial-city .editorial-header { width: min(100% - 2rem, 1280px); margin-inline: auto; }
+.editorial-next { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); padding-block: 2rem; }
+.editorial-next h2 { margin: 0; }
+#explore, #dossier, #etapes, #repertoire { scroll-margin-top: 6rem; }
+.editorial-body { overflow-wrap: anywhere; }
+.editorial-body [role="tablist"] { height: auto; min-height: 44px; background: var(--paper-deep); }
+.editorial-body [role="tab"] { min-height: 44px; white-space: normal; line-height: 1.25; }
+.editorial-body [role="tab"][aria-selected="true"] { color: var(--fes); background: #fffdf7; box-shadow: inset 0 -2px var(--fes); }
+.editorial-body [role="tabpanel"]:not([hidden]) { animation: editorial-state 160ms ease-out; }
+.editorial-body [role="tabpanel"].animate-fade-in { animation: editorial-state 160ms ease-out; }
+.editorial-state { animation: editorial-state 160ms ease-out; }
+@keyframes editorial-state { from { opacity: .82; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+@media (max-width: 850px) { .city-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+  .editorial-header-photo, .culture-grid, .catalog-grid { grid-template-columns: 1fr; }
+  .editorial-heading h1 { text-wrap: wrap; }
+  .editorial-body [role="tablist"] { display: flex; flex-wrap: wrap; justify-content: stretch; }
+  .editorial-body [role="tab"] { flex: 1 1 8rem; }
+}

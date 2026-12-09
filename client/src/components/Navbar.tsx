@@ -1,0 +1,112 @@
+import { useEffect, useRef, useState } from "react";
+import { NavLink, useLocation } from "react-router-dom";
+import { ArrowUpRight, BookOpen, ChevronDown, Menu, X } from "lucide-react";
+import SiteBrand from "./SiteBrand";
+import { cities, culture } from "./navigation";
+
+const groups = [
+  { id: "villes", label: "Villes", links: cities },
+  { id: "culture", label: "Culture", links: culture },
+];
+
+const Navbar = () => {
+  const { pathname } = useLocation();
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [section, setSection] = useState("");
+  const navRef = useRef<HTMLElement>(null);
+  const mobileToggle = useRef<HTMLButtonElement>(null);
+
+  const closeMenus = () => {
+    setSection("");
+    setMobileOpen(false);
+  };
+
+  useEffect(() => {
+    if (!section && !mobileOpen) return;
+
+    const dismissOutside = (event: PointerEvent) => {
+      if (navRef.current?.contains(event.target as Node)) return;
+      setSection("");
+      setMobileOpen(false);
+    };
+    document.addEventListener("pointerdown", dismissOutside);
+    return () => document.removeEventListener("pointerdown", dismissOutside);
+  }, [section, mobileOpen]);
+
+  return (
+    <header className="site-header">
+      <nav
+        ref={navRef}
+        className="site-nav"
+        aria-label="Navigation principale"
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget)) closeMenus();
+        }}
+        onKeyDown={(event) => {
+          if (event.key !== "Escape") return;
+          if (section) {
+            event.currentTarget.querySelector<HTMLButtonElement>(`#toggle-${section}`)?.focus();
+            setSection("");
+          } else if (mobileOpen) {
+            mobileToggle.current?.focus();
+            closeMenus();
+          } else {
+            return;
+          }
+          event.preventDefault();
+        }}
+      >
+        <SiteBrand onClick={closeMenus} />
+        <button
+          ref={mobileToggle}
+          type="button"
+          className="menu-toggle"
+          aria-controls="site-navigation"
+          aria-expanded={mobileOpen}
+          onClick={() => {
+            setMobileOpen(!mobileOpen);
+            setSection("");
+          }}
+        >
+          {mobileOpen ? <X size={19} aria-hidden="true" /> : <Menu size={19} aria-hidden="true" />}
+          {mobileOpen ? "Fermer" : "Menu"}
+        </button>
+        <div id="site-navigation" className="nav-links" data-open={mobileOpen}>
+          {groups.map(({ id, label, links }) => (
+            <div className="nav-group" key={id}>
+              <button
+                type="button"
+                id={`toggle-${id}`}
+                className="nav-item"
+                data-current={links.some((link) => link.to === pathname)}
+                aria-expanded={section === id}
+                aria-controls={`panel-${id}`}
+                onClick={() => setSection(section === id ? "" : id)}
+              >
+                {label} <ChevronDown size={14} aria-hidden="true" />
+              </button>
+              <ul id={`panel-${id}`} className="nav-dropdown" hidden={section !== id}>
+                {links.map((link) => (
+                  <li key={link.to}>
+                    <NavLink to={link.to} onClick={closeMenus} data-city={"accent" in link ? link.accent : undefined}>
+                      <span><strong>{link.label}</strong><small>{link.detail}</small></span>
+                      <ArrowUpRight size={15} aria-hidden="true" />
+                    </NavLink>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+          <NavLink className="nav-item nav-carnet" to="/collection" onClick={closeMenus}>
+            <BookOpen size={17} aria-hidden="true" /> Carnet de voyage
+          </NavLink>
+          <NavLink className="site-action" to="/circuit" onClick={closeMenus}>
+            Circuit impérial <ArrowUpRight size={17} aria-hidden="true" />
+          </NavLink>
+        </div>
+      </nav>
+    </header>
+  );
+};
+
+export default Navbar;
