@@ -2,34 +2,24 @@
 import React from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import Hero from "@/components/Hero";
+import { EditorialHeader } from "@/components/EditorialHeader";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card, CardContent } from "@/components/ui/card";
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip, Legend as RechartsLegend, ResponsiveContainer } from "recharts";
-
-const artsData = [
-  { category: "Zellige", traditional: 85, contemporary: 50 },
-  { category: "Calligraphie", traditional: 75, contemporary: 65 },
-  { category: "Tadelakt", traditional: 90, contemporary: 40 },
-  { category: "Sculpture", traditional: 60, contemporary: 80 },
-  { category: "Peinture", traditional: 70, contemporary: 85 },
-  { category: "Tapisserie", traditional: 80, contemporary: 45 },
-];
 
 const Arts = () => {
   return (
     <>
       <Navbar />
       
-      <Hero
-        title="Arts & Culture Marocains"
-        subtitle="L'héritage artistique du Maroc à travers les âges et les techniques"
-        backgroundImage="https://images.unsplash.com/photo-1559293113-507d5e4c9ab3?ixlib=rb-1.2.1&auto=format&fit=crop&w=1500&q=80"
-        height="medium"
-        alignment="center"
-      />
+      <main className="editorial-body editorial-page">
+      <div className="editorial-wrap">
+        <EditorialHeader label="Culture" title="Arts et savoir-faire"
+          image={{ src: "https://images.unsplash.com/photo-1559293113-507d5e4c9ab3?ixlib=rb-1.2.1&auto=format&fit=crop&w=1500&q=80" }} action={{ to: "#dossier", label: "Lire le dossier" }}>
+          L'héritage artistique du Maroc à travers les âges et les techniques.
+        </EditorialHeader>
+      </div>
       
-      <div className="container mx-auto px-4 py-16">
+      <div id="dossier" className="container mx-auto px-4 py-12">
         <div className="max-w-4xl mx-auto mb-12 text-center">
           <h2 className="text-3xl font-serif font-bold mb-4">
             Entre Tradition et Modernité
@@ -127,29 +117,6 @@ const Arts = () => {
                 et à travers les corporations d'artisans, préservant un patrimoine millénaire.
               </p>
               
-              <div className="h-80 mt-10">
-                <ResponsiveContainer width="100%" height="100%">
-                  <BarChart
-                    data={artsData}
-                    margin={{ top: 20, right: 30, left: 20, bottom: 5 }}
-                  >
-                    <CartesianGrid strokeDasharray="3 3" />
-                    <XAxis dataKey="category" />
-                    <YAxis />
-                    <RechartsTooltip 
-                      formatter={(value, name) => [`${value}%`, name === "traditional" ? "Méthodes Traditionnelles" : "Applications Contemporaines"]}
-                    />
-                    <RechartsLegend 
-                      formatter={(value) => value === "traditional" ? "Méthodes Traditionnelles" : "Applications Contemporaines"}
-                    />
-                    <Bar dataKey="traditional" fill="#10B981" />
-                    <Bar dataKey="contemporary" fill="#3B82F6" />
-                  </BarChart>
-                </ResponsiveContainer>
-              </div>
-              <p className="text-sm text-gray-500 text-center mt-4">
-                Comparaison entre l'utilisation des méthodes traditionnelles et les applications contemporaines des différentes techniques artisanales
-              </p>
             </div>
             
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -339,6 +306,7 @@ const Arts = () => {
         </div>
       </section>
       
+      </main>
       <Footer />
     </>
   );

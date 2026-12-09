@@ -2,43 +2,25 @@
 import React from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import Hero from "@/components/Hero";
+import { EditorialHeader } from "@/components/EditorialHeader";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { BarChart, Bar, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip, Legend as RechartsLegend, ResponsiveContainer } from "recharts";
-
-const productionData = [
-  { year: 2000, films: 4 },
-  { year: 2005, films: 10 },
-  { year: 2010, films: 18 },
-  { year: 2015, films: 22 },
-  { year: 2020, films: 15 },
-  { year: 2023, films: 25 },
-];
-
-const genreData = [
-  { name: "Drame Social", percentage: 35 },
-  { name: "Historique", percentage: 25 },
-  { name: "Comédie", percentage: 20 },
-  { name: "Documentaire", percentage: 15 },
-  { name: "Thriller", percentage: 5 },
-];
 
 const Cinema = () => {
   return (
     <>
       <Navbar />
       
-      <Hero
-        title="Cinéma Marocain"
-        subtitle="Des oasis aux médinas, la richesse du septième art marocain"
-        backgroundImage="https://images.unsplash.com/photo-1536440136628-849c177e76a1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1500&q=80"
-        height="medium"
-        alignment="center"
-      />
+      <main className="editorial-body editorial-page">
+      <div className="editorial-wrap">
+        <EditorialHeader label="Culture" title="Cinéma marocain"
+          image={{ src: "https://images.unsplash.com/photo-1536440136628-849c177e76a1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1500&q=80" }} action={{ to: "#dossier", label: "Lire le dossier" }}>
+          Des oasis aux médinas, la richesse du septième art marocain.
+        </EditorialHeader>
+      </div>
       
-      <div className="container mx-auto px-4 py-16">
+      <div id="dossier" className="container mx-auto px-4 py-12">
         <div className="max-w-4xl mx-auto mb-12 text-center">
           <h2 className="text-3xl font-serif font-bold mb-4">
             La Renaissance du Cinéma Marocain
@@ -59,27 +41,6 @@ const Cinema = () => {
           </TabsList>
           
           <TabsContent value="evolution" className="mt-6 space-y-8">
-            <div className="bg-gray-50 rounded-xl p-8 mb-8">
-              <h3 className="font-serif text-2xl font-semibold mb-4 text-center">Production Cinématographique au Maroc</h3>
-              
-              <div className="h-80 mt-8">
-                <ResponsiveContainer width="100%" height="100%">
-                  <LineChart
-                    data={productionData}
-                    margin={{ top: 20, right: 30, left: 20, bottom: 5 }}
-                  >
-                    <CartesianGrid strokeDasharray="3 3" />
-                    <XAxis dataKey="year" />
-                    <YAxis />
-                    <RechartsTooltip />
-                    <Line type="monotone" dataKey="films" name="Films produits" stroke="#EF4444" activeDot={{ r: 8 }} />
-                  </LineChart>
-                </ResponsiveContainer>
-              </div>
-              <p className="text-sm text-gray-500 text-center mt-4">
-                Évolution du nombre de longs-métrages produits au Maroc entre 2000 et 2023
-              </p>
-            </div>
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
               <div>
@@ -128,26 +89,6 @@ const Cinema = () => {
                   et explore de nouvelles formes narratives entre tradition et modernité.
                 </p>
                 
-                <div className="h-60">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <BarChart
-                      data={genreData}
-                      layout="vertical"
-                      margin={{ top: 5, right: 30, left: 20, bottom: 5 }}
-                    >
-                      <CartesianGrid strokeDasharray="3 3" />
-                      <XAxis type="number" />
-                      <YAxis dataKey="name" type="category" width={100} />
-                      <RechartsTooltip 
-                        formatter={(value) => [`${value}%`, "Part de la production"]}
-                      />
-                      <Bar dataKey="percentage" fill="#EF4444" />
-                    </BarChart>
-                  </ResponsiveContainer>
-                </div>
-                <p className="text-sm text-gray-500 text-center mt-2">
-                  Répartition des genres dans la production cinématographique marocaine récente
-                </p>
               </div>
             </div>
             
@@ -717,6 +658,7 @@ const Cinema = () => {
         </div>
       </section>
       
+      </main>
       <Footer />
     </>
   );

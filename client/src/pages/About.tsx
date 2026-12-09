@@ -1,70 +1,29 @@
 
 import React from "react";
+import { EditorialHeader } from "@/components/EditorialHeader";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
-import { 
-  LineChart, 
-  Line, 
-  BarChart, 
-  Bar, 
-  XAxis, 
-  YAxis, 
-  CartesianGrid, 
-  Tooltip as RechartsTooltip, 
-  Legend as RechartsLegend, 
-  ResponsiveContainer 
-} from "recharts";
-
-const projectData = [
-  { year: 2020, progress: 20 },
-  { year: 2021, progress: 35 },
-  { year: 2022, progress: 55 },
-  { year: 2023, progress: 70 },
-  { year: 2024, progress: 90 },
-  { year: 2025, progress: 100 },
-];
-
-const visitorTypeData = [
-  { name: "Étudiants", percentage: 35 },
-  { name: "Professionnels", percentage: 25 },
-  { name: "Touristes", percentage: 30 },
-  { name: "Chercheurs", percentage: 10 },
-];
 
 const About = () => {
   return (
     <>
       <Navbar />
       
-      <section className="pt-28 pb-16 bg-gradient-to-b from-gray-100 to-white">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto mb-12">
-            <h1 className="font-serif text-4xl md:text-5xl font-bold mb-6 text-center">
-              À Propos du Circuit Impérial
-            </h1>
-            <p className="text-xl text-gray-700 text-center mb-8">
-              Une plateforme interactive dédiée à la découverte du patrimoine culturel 
-              des villes impériales du Maroc.
-            </p>
-            
-            <div className="aspect-video rounded-xl overflow-hidden shadow-lg mb-8">
-              <img 
-                src="https://images.unsplash.com/photo-1538503657467-6ccca16dc10e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1500&q=80" 
-                alt="Villes impériales marocaines" 
-                className="w-full h-full object-cover"
-              />
-            </div>
-          </div>
-          
+      <main className="editorial-body editorial-wrap editorial-page">
+        <EditorialHeader label="Le projet" title="À propos du circuit"
+          action={{ to: "/circuit", label: "Découvrir le circuit" }}>
+          Un projet académique consacré au patrimoine culturel des villes impériales du Maroc.
+        </EditorialHeader>
+        <section className="mt-2">
           <Tabs defaultValue="mission" className="max-w-5xl mx-auto">
             <TabsList className="grid w-full grid-cols-3">
               <TabsTrigger value="mission">Notre Mission</TabsTrigger>
               <TabsTrigger value="project">Le Projet</TabsTrigger>
-              <TabsTrigger value="team">Équipe & Partenaires</TabsTrigger>
+              <TabsTrigger value="team">Ressources</TabsTrigger>
             </TabsList>
             
             <TabsContent value="mission" className="mt-6 space-y-8">
@@ -173,36 +132,6 @@ const About = () => {
                     cette plateforme interactive qui dépasse les frontières du guide touristique classique.
                   </p>
                   
-                  <div className="space-y-3 mb-6">
-                    <div className="flex items-center">
-                      <div className="w-12 h-12 rounded-full bg-morocco-blue/20 flex items-center justify-center text-morocco-blue font-bold mr-4">
-                        2020
-                      </div>
-                      <div>
-                        <h4 className="font-medium">Conception initiale</h4>
-                        <p className="text-sm text-gray-600">Recherche documentaire et élaboration du concept</p>
-                      </div>
-                    </div>
-                    <div className="flex items-center">
-                      <div className="w-12 h-12 rounded-full bg-morocco-blue/20 flex items-center justify-center text-morocco-blue font-bold mr-4">
-                        2022
-                      </div>
-                      <div>
-                        <h4 className="font-medium">Développement de la plateforme</h4>
-                        <p className="text-sm text-gray-600">Création de l'architecture et des contenus interactifs</p>
-                      </div>
-                    </div>
-                    <div className="flex items-center">
-                      <div className="w-12 h-12 rounded-full bg-morocco-blue/20 flex items-center justify-center text-morocco-blue font-bold mr-4">
-                        2024
-                      </div>
-                      <div>
-                        <h4 className="font-medium">Lancement officiel</h4>
-                        <p className="text-sm text-gray-600">Mise en ligne et ouverture au public</p>
-                      </div>
-                    </div>
-                  </div>
-                  
                   <Card className="bg-morocco-blue/5 border-none p-4">
                     <CardContent className="p-2">
                       <h4 className="font-medium mb-2">Perspectives futures</h4>
@@ -219,46 +148,7 @@ const About = () => {
                     Évolution du Projet
                   </h3>
                   
-                  <div className="h-64 mb-6">
-                    <ResponsiveContainer width="100%" height="100%">
-                      <LineChart
-                        data={projectData}
-                        margin={{ top: 5, right: 30, left: 20, bottom: 5 }}
-                      >
-                        <CartesianGrid strokeDasharray="3 3" />
-                        <XAxis dataKey="year" />
-                        <YAxis />
-                        <RechartsTooltip 
-                          formatter={(value) => [`${value}%`, 'Progression']}
-                        />
-                        <Line 
-                          type="monotone" 
-                          dataKey="progress" 
-                          stroke="#8884d8" 
-                          activeDot={{ r: 8 }} 
-                          name="Progression du projet"
-                        />
-                      </LineChart>
-                    </ResponsiveContainer>
-                  </div>
-                  
-                  <div className="h-64">
-                    <ResponsiveContainer width="100%" height="100%">
-                      <BarChart
-                        data={visitorTypeData}
-                        layout="vertical"
-                        margin={{ top: 5, right: 30, left: 50, bottom: 5 }}
-                      >
-                        <CartesianGrid strokeDasharray="3 3" />
-                        <XAxis type="number" />
-                        <YAxis dataKey="name" type="category" width={100} />
-                        <RechartsTooltip 
-                          formatter={(value) => [`${value}%`, 'Pourcentage']}
-                        />
-                        <Bar dataKey="percentage" fill="#82ca9d" name="Répartition des visiteurs" />
-                      </BarChart>
-                    </ResponsiveContainer>
-                  </div>
+                  <p className="text-gray-700">Les dossiers culturels, le circuit prédéfini et le répertoire fonctionnent dans cette version. L’optimisation et la sauvegarde des visites sont prévues dans la suite du projet.</p>
                 </div>
               </div>
               
@@ -313,196 +203,22 @@ const About = () => {
               </div>
             </TabsContent>
             
-            <TabsContent value="team" className="mt-6 space-y-8">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <div>
-                  <h3 className="font-serif text-2xl font-semibold mb-4">
-                    Notre Équipe
-                  </h3>
-                  
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
-                    <Card>
-                      <CardContent className="p-4">
-                        <div className="rounded-full overflow-hidden w-20 h-20 mx-auto mb-3">
-                          <img 
-                            src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
-                            alt="Team member" 
-                            className="w-full h-full object-cover"
-                          />
-                        </div>
-                        <h4 className="font-medium text-center mb-1">Nadia Alaoui</h4>
-                        <p className="text-sm text-gray-600 text-center">Directrice du Projet</p>
-                      </CardContent>
-                    </Card>
-                    
-                    <Card>
-                      <CardContent className="p-4">
-                        <div className="rounded-full overflow-hidden w-20 h-20 mx-auto mb-3">
-                          <img 
-                            src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
-                            alt="Team member" 
-                            className="w-full h-full object-cover"
-                          />
-                        </div>
-                        <h4 className="font-medium text-center mb-1">Karim Benjelloun</h4>
-                        <p className="text-sm text-gray-600 text-center">Responsable Technique</p>
-                      </CardContent>
-                    </Card>
-                    
-                    <Card>
-                      <CardContent className="p-4">
-                        <div className="rounded-full overflow-hidden w-20 h-20 mx-auto mb-3">
-                          <img 
-                            src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
-                            alt="Team member" 
-                            className="w-full h-full object-cover"
-                          />
-                        </div>
-                        <h4 className="font-medium text-center mb-1">Sofia El Mansouri</h4>
-                        <p className="text-sm text-gray-600 text-center">Historienne de l'Art</p>
-                      </CardContent>
-                    </Card>
-                    
-                    <Card>
-                      <CardContent className="p-4">
-                        <div className="rounded-full overflow-hidden w-20 h-20 mx-auto mb-3">
-                          <img 
-                            src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
-                            alt="Team member" 
-                            className="w-full h-full object-cover"
-                          />
-                        </div>
-                        <h4 className="font-medium text-center mb-1">Omar Tazi</h4>
-                        <p className="text-sm text-gray-600 text-center">Designer UX</p>
-                      </CardContent>
-                    </Card>
-                  </div>
-                  
-                  <p className="text-gray-700">
-                    Notre équipe pluridisciplinaire rassemble des experts en technologies numériques, 
-                    des historiens de l'art, des designers et des spécialistes du patrimoine culturel marocain. 
-                    Cette diversité de compétences nous permet d'aborder le patrimoine des villes impériales 
-                    sous différents angles et d'offrir une expérience immersive complète.
-                  </p>
-                </div>
-                
-                <div>
-                  <h3 className="font-serif text-2xl font-semibold mb-4">
-                    Nos Partenaires
-                  </h3>
-                  
-                  <div className="grid grid-cols-2 gap-4 mb-6">
-                    <div className="bg-gray-50 p-4 rounded-lg flex items-center justify-center h-24">
-                      <div className="text-center">
-                        <div className="text-xl font-semibold text-morocco-blue mb-1">
-                          Ministère de la Culture
-                        </div>
-                        <div className="text-xs text-gray-500">Partenaire Institutionnel</div>
-                      </div>
-                    </div>
-                    
-                    <div className="bg-gray-50 p-4 rounded-lg flex items-center justify-center h-24">
-                      <div className="text-center">
-                        <div className="text-xl font-semibold text-morocco-green mb-1">
-                          Université Al Quaraouiyine
-                        </div>
-                        <div className="text-xs text-gray-500">Partenaire Académique</div>
-                      </div>
-                    </div>
-                    
-                    <div className="bg-gray-50 p-4 rounded-lg flex items-center justify-center h-24">
-                      <div className="text-center">
-                        <div className="text-xl font-semibold text-morocco-red mb-1">
-                          Fondation du Patrimoine
-                        </div>
-                        <div className="text-xs text-gray-500">Partenaire Associatif</div>
-                      </div>
-                    </div>
-                    
-                    <div className="bg-gray-50 p-4 rounded-lg flex items-center justify-center h-24">
-                      <div className="text-center">
-                        <div className="text-xl font-semibold text-morocco-ochre mb-1">
-                          Digital Morocco
-                        </div>
-                        <div className="text-xs text-gray-500">Partenaire Technologique</div>
-                      </div>
-                    </div>
-                  </div>
-                  
-                  <Card className="bg-morocco-blue/5 border-none mb-4">
-                    <CardContent className="p-4">
-                      <h4 className="font-medium mb-2">Collaboration académique</h4>
-                      <p className="text-sm text-gray-700">
-                        Le Circuit Impérial collabore avec plusieurs universités et centres de recherche pour 
-                        garantir la rigueur scientifique de ses contenus et intégrer les dernières avancées en matière
-                        de technologies numériques appliquées au patrimoine culturel.
-                      </p>
-                    </CardContent>
-                  </Card>
-                  
-                  <Card className="bg-morocco-green/5 border-none">
-                    <CardContent className="p-4">
-                      <h4 className="font-medium mb-2">Financement et soutien</h4>
-                      <p className="text-sm text-gray-700">
-                        Ce projet bénéficie du soutien du Ministère de la Culture du Maroc, de l'UNESCO et de plusieurs
-                        fondations privées engagées dans la préservation du patrimoine culturel et le développement de
-                        l'économie créative.
-                      </p>
-                    </CardContent>
-                  </Card>
-                </div>
-              </div>
-              
-              <div className="bg-white rounded-xl shadow-lg overflow-hidden">
-                <div className="p-8">
-                  <h3 className="font-serif text-2xl font-semibold mb-6 text-center">
-                    Nous Contacter
-                  </h3>
-                  
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    <Card>
-                      <CardContent className="p-4">
-                        <div className="text-3xl mb-2 text-center">✉️</div>
-                        <h4 className="font-medium mb-2 text-center">Email</h4>
-                        <p className="text-sm text-center">
-                          <a href="mailto:contact@circuit-imperial.ma" className="text-morocco-blue hover:underline">
-                            contact@circuit-imperial.ma
-                          </a>
-                        </p>
-                      </CardContent>
-                    </Card>
-                    
-                    <Card>
-                      <CardContent className="p-4">
-                        <div className="text-3xl mb-2 text-center">📞</div>
-                        <h4 className="font-medium mb-2 text-center">Téléphone</h4>
-                        <p className="text-sm text-center">
-                          <a href="tel:+212522456789" className="text-morocco-blue hover:underline">
-                            +212 522 456 789
-                          </a>
-                        </p>
-                      </CardContent>
-                    </Card>
-                    
-                    <Card>
-                      <CardContent className="p-4">
-                        <div className="text-3xl mb-2 text-center">🌐</div>
-                        <h4 className="font-medium mb-2 text-center">Réseaux Sociaux</h4>
-                        <div className="flex justify-center space-x-3">
-                          <a href="#" className="text-morocco-blue hover:text-morocco-blue/80">
-                            Facebook
-                          </a>
-                          <a href="#" className="text-morocco-blue hover:text-morocco-blue/80">
-                            Instagram
-                          </a>
-                          <a href="#" className="text-morocco-blue hover:text-morocco-blue/80">
-                            Twitter
-                          </a>
-                        </div>
-                      </CardContent>
-                    </Card>
-                  </div>
-                </div>
+            <TabsContent value="team" className="mt-6">
+              <div className="editorial-grid culture-grid">
+                <article className="editorial-card editorial-card-body">
+                  <h3>Les dossiers culturels</h3>
+                  <p>Approfondissez les thèmes abordés dans les pages des villes.</p>
+                  <Link className="editorial-link" to="/arts">Découvrir les savoir-faire ↗</Link>
+                </article>
+                <article className="editorial-card editorial-card-body">
+                  <h3>Les étapes du voyage</h3>
+                  <p>Parcourez le circuit prédéfini et ouvrez les fiches des villes.</p>
+                  <Link className="editorial-link" to="/circuit">Voir le circuit ↗</Link>
+                </article>
+                <article className="editorial-card editorial-card-body">
+                  <h3>Les photographies</h3>
+                  <p>Les légendes des grandes images des villes donnent accès aux crédits et aux licences sur Wikimedia Commons.</p>
+                </article>
               </div>
             </TabsContent>
           </Tabs>
@@ -519,9 +235,9 @@ const About = () => {
               </Button>
             </Link>
           </div>
-        </div>
       </section>
       
+      </main>
       <Footer />
     </>
   );

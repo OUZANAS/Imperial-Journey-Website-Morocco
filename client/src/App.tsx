@@ -3,14 +3,14 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import Index from "./pages/Index";
 import Fes from "./pages/Fes";
 import Meknes from "./pages/Meknes";
 import Rabat from "./pages/Rabat";
 import Marrakech from "./pages/Marrakech";
 import NotFound from "./pages/NotFound";
-import React from "react";
+import { useEffect } from "react";
 import Arts from "./pages/Arts";
 import Music from "./pages/Music";
 import Cinema from "./pages/Cinema";
@@ -20,7 +20,12 @@ import Collection from "./pages/Collection";
 
 const queryClient = new QueryClient();
 
-const AnimatedRoutes = () => {
+const SiteRoutes = () => {
+  const { pathname, hash } = useLocation();
+  useEffect(() => {
+    if (!hash) window.scrollTo({ top: 0, behavior: "instant" });
+  }, [pathname, hash]);
+
   return (
       <Routes>
         <Route path="/" element={<Index />} />
@@ -46,7 +51,7 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
-        <AnimatedRoutes />
+        <SiteRoutes />
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>

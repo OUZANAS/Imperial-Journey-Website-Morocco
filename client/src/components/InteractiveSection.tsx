@@ -1,11 +1,11 @@
 
-import React, { useEffect, useRef } from "react";
+import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 interface InteractiveSectionProps {
   title: string;
   subtitle?: string;
-  children: React.ReactNode;
+  children: ReactNode;
   className?: string;
   inverted?: boolean;
 }
@@ -17,42 +17,11 @@ const InteractiveSection = ({
   className,
   inverted = false,
 }: InteractiveSectionProps) => {
-  const sectionRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-          }
-        });
-      },
-      { threshold: 0.1 }
-    );
-
-    const section = sectionRef.current;
-    if (section) {
-      observer.observe(section);
-      const elementsToAnimate = section.querySelectorAll(".reveal-on-scroll");
-      elementsToAnimate.forEach((el) => observer.observe(el as Element));
-    }
-
-    return () => {
-      if (section) {
-        observer.unobserve(section);
-        const elementsToAnimate = section.querySelectorAll(".reveal-on-scroll");
-        elementsToAnimate.forEach((el) => observer.unobserve(el as Element));
-      }
-    };
-  }, []);
-
   return (
     <section
-      ref={sectionRef}
       className={cn(
-        "py-16 md:py-24 reveal-on-scroll",
-        inverted ? "bg-gray-900 text-white" : "bg-white text-gray-900",
+        "py-12 md:py-20",
+        inverted ? "bg-gray-900 text-white" : "bg-background text-foreground",
         className
       )}
     >

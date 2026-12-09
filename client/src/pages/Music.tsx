@@ -2,43 +2,24 @@
 import React from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import Hero from "@/components/Hero";
+import { EditorialHeader } from "@/components/EditorialHeader";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card, CardContent } from "@/components/ui/card";
-import { LineChart, Line, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip, Legend as RechartsLegend, ResponsiveContainer } from "recharts";
-
-const musicInfluenceData = [
-  { name: "Andalou", influence: 90, region: "Nord", venues: 35 },
-  { name: "Gnaoua", influence: 85, region: "Sud", venues: 45 },
-  { name: "Amazigh", influence: 80, region: "Moyen Atlas", venues: 30 },
-  { name: "Chaâbi", influence: 95, region: "National", venues: 60 },
-  { name: "Aïta", influence: 75, region: "Plaines", venues: 25 },
-  { name: "Melhoun", influence: 70, region: "Urbain", venues: 20 },
-];
-
-const festivalTimelineData = [
-  { year: 2000, festivals: 5 },
-  { year: 2005, festivals: 12 },
-  { year: 2010, festivals: 24 },
-  { year: 2015, festivals: 38 },
-  { year: 2020, festivals: 30 },
-  { year: 2025, festivals: 45 },
-];
 
 const Music = () => {
   return (
     <>
       <Navbar />
       
-      <Hero
-        title="Musique & Spectacles"
-        subtitle="L'âme sonore du Maroc : des rythmes ancestraux aux festivals contemporains"
-        backgroundImage="https://images.unsplash.com/photo-1511192336575-5a79af67a629?ixlib=rb-1.2.1&auto=format&fit=crop&w=1500&q=80"
-        height="medium"
-        alignment="center"
-      />
+      <main className="editorial-body editorial-page">
+      <div className="editorial-wrap">
+        <EditorialHeader label="Culture" title="Musiques du Maroc"
+          image={{ src: "https://images.unsplash.com/photo-1511192336575-5a79af67a629?ixlib=rb-1.2.1&auto=format&fit=crop&w=1500&q=80" }} action={{ to: "#dossier", label: "Lire le dossier" }}>
+          L'âme sonore du Maroc : des rythmes ancestraux aux festivals contemporains.
+        </EditorialHeader>
+      </div>
       
-      <div className="container mx-auto px-4 py-16">
+      <div id="dossier" className="container mx-auto px-4 py-12">
         <div className="max-w-4xl mx-auto mb-12 text-center">
           <h2 className="text-3xl font-serif font-bold mb-4">
             La Richesse Musicale Marocaine
@@ -58,30 +39,6 @@ const Music = () => {
           </TabsList>
           
           <TabsContent value="traditions" className="mt-6 space-y-8">
-            <div className="bg-gray-50 rounded-xl p-8 mb-8">
-              <h3 className="font-serif text-2xl font-semibold mb-4 text-center">Influence des Styles Musicaux</h3>
-              
-              <div className="h-96 mt-8">
-                <ResponsiveContainer width="100%" height="100%">
-                  <BarChart
-                    data={musicInfluenceData}
-                    margin={{ top: 20, right: 30, left: 20, bottom: 5 }}
-                  >
-                    <CartesianGrid strokeDasharray="3 3" />
-                    <XAxis dataKey="name" />
-                    <YAxis yAxisId="left" orientation="left" stroke="#8884d8" />
-                    <YAxis yAxisId="right" orientation="right" stroke="#82ca9d" />
-                    <RechartsTooltip />
-                    <RechartsLegend />
-                    <Bar yAxisId="left" dataKey="influence" name="Influence Culturelle (%)" fill="#8884d8" />
-                    <Bar yAxisId="right" dataKey="venues" name="Lieux de Performance" fill="#82ca9d" />
-                  </BarChart>
-                </ResponsiveContainer>
-              </div>
-              <p className="text-sm text-gray-500 text-center mt-4">
-                Influence culturelle des principaux styles musicaux marocains et nombre de lieux dédiés à leur performance
-              </p>
-            </div>
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               <Card>
@@ -272,27 +229,6 @@ const Music = () => {
           </TabsContent>
           
           <TabsContent value="festivals" className="mt-6 space-y-8">
-            <div className="bg-gray-50 rounded-xl p-8 mb-8">
-              <h3 className="font-serif text-2xl font-semibold mb-4 text-center">Évolution des Festivals de Musique au Maroc</h3>
-              
-              <div className="h-80 mt-8">
-                <ResponsiveContainer width="100%" height="100%">
-                  <LineChart
-                    data={festivalTimelineData}
-                    margin={{ top: 20, right: 30, left: 20, bottom: 5 }}
-                  >
-                    <CartesianGrid strokeDasharray="3 3" />
-                    <XAxis dataKey="year" />
-                    <YAxis />
-                    <RechartsTooltip />
-                    <Line type="monotone" dataKey="festivals" stroke="#8884d8" activeDot={{ r: 8 }} name="Nombre de Festivals" />
-                  </LineChart>
-                </ResponsiveContainer>
-              </div>
-              <p className="text-sm text-gray-500 text-center mt-4">
-                Croissance du nombre de festivals de musique au Maroc depuis l'an 2000, avec projection jusqu'en 2025
-              </p>
-            </div>
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               <Card className="bg-gradient-to-br from-blue-50 to-purple-50 border-none shadow-md">
@@ -483,6 +419,7 @@ const Music = () => {
         </div>
       </section>
       
+      </main>
       <Footer />
     </>
   );
