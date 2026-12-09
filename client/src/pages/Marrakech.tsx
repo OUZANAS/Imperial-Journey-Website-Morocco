@@ -1,83 +1,14 @@
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import Hero from "@/components/Hero";
+import { CityIntro, CityNext } from "@/components/CityDetails";
 import InteractiveSection from "@/components/InteractiveSection";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Link } from "react-router-dom";
-import { ChevronLeft, ChevronRight, Volume2, VolumeX } from "lucide-react";
-import {
-  ChartContainer,
-  ChartTooltip,
-  ChartTooltipContent,
-  ChartLegend,
-  ChartLegendContent,
-} from "@/components/ui/chart";
-import { 
-  PieChart, 
-  Pie, 
-  Cell, 
-  RadarChart, 
-  PolarGrid, 
-  PolarAngleAxis, 
-  PolarRadiusAxis, 
-  Radar, 
-  ResponsiveContainer,
-  Tooltip as RechartsTooltip,
-  Legend as RechartsLegend
-} from "recharts";
-
-const COLORS = ["#EF4444", "#F59E0B", "#10B981", "#3B82F6"];
-
-const touristData = [
-  { country: "France", visitors: 8200 },
-  { country: "Espagne", visitors: 6800 },
-  { country: "Allemagne", visitors: 5100 },
-  { country: "Royaume-Uni", visitors: 4500 },
-];
-
-const experienceData = [
-  { subject: 'Gastronomie', A: 120, B: 110, fullMark: 150 },
-  { subject: 'Artisanat', A: 98, B: 130, fullMark: 150 },
-  { subject: 'Musique', A: 86, B: 130, fullMark: 150 },
-  { subject: 'Architecture', A: 99, B: 100, fullMark: 150 },
-  { subject: 'Jardin', A: 85, B: 90, fullMark: 150 },
-  { subject: 'Hammam', A: 65, B: 85, fullMark: 150 },
-];
-
-interface SoundButtonProps {
-  soundName: string;
-  label: string;
-  iconColor: string;
-}
-
-const SoundButton: React.FC<SoundButtonProps> = ({ soundName, label, iconColor }) => {
-  const [isPlaying, setIsPlaying] = useState(false);
-
-  const toggleSound = () => {
-    setIsPlaying(!isPlaying);
-    // Ici, on simulerait la lecture du son
-    console.log(`${isPlaying ? 'Stopping' : 'Playing'} sound: ${soundName}`);
-  };
-
-  return (
-    <button 
-      onClick={toggleSound}
-      className={`flex items-center justify-between w-full p-3 rounded-lg transition-all
-        ${isPlaying 
-          ? `bg-${iconColor}/20 border border-${iconColor}` 
-          : 'bg-white border border-gray-200 hover:bg-gray-50'}`}
-    >
-      <span className="font-medium text-sm">{label}</span>
-      <span className={`text-${iconColor}`}>
-        {isPlaying ? <Volume2 size={16} /> : <VolumeX size={16} />}
-      </span>
-    </button>
-  );
-};
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
 interface SpiceColorPickerProps {
   colors: string[];
@@ -94,7 +25,7 @@ const SpiceColorPicker: React.FC<SpiceColorPickerProps> = ({ colors, activeColor
           className={`w-8 h-8 rounded-full transition-transform ${activeColor === color ? 'transform scale-125 ring-2 ring-white ring-offset-2' : ''}`}
           style={{ backgroundColor: color }}
           onClick={() => onChange(color)}
-          aria-label={`Select color ${color}`}
+          aria-label={`Couleur ${color}`} aria-pressed={activeColor === color}
         />
       ))}
     </div>
@@ -104,58 +35,31 @@ const SpiceColorPicker: React.FC<SpiceColorPickerProps> = ({ colors, activeColor
 const Marrakech = () => {
   const [activePerfume, setActivePerfume] = useState<string | null>(null);
   const [spiceColor, setSpiceColor] = useState("#C53030");
-  const [backgroundColor, setBackgroundColor] = useState("#FECACA");
-
-  useEffect(() => {
-    // Change background color when spice color changes
-    switch (spiceColor) {
-      case "#C53030": // Rouge
-        setBackgroundColor("#FECACA");
-        break;
-      case "#B45309": // Ocre
-        setBackgroundColor("#FDE68A");
-        break;
-      case "#047857": // Vert
-        setBackgroundColor("#A7F3D0");
-        break;
-      case "#1E40AF": // Bleu
-        setBackgroundColor("#BFDBFE");
-        break;
-      default:
-        setBackgroundColor("#FECACA");
-    }
-  }, [spiceColor]);
+  const backgroundColor = {
+    "#C53030": "#FECACA",
+    "#B45309": "#FDE68A",
+    "#047857": "#A7F3D0",
+    "#1E40AF": "#BFDBFE",
+  }[spiceColor] ?? "#FECACA";
 
   const perfumes = [
-    { id: "rose", name: "Rose", color: "morocco-red", description: "Floral et romantique, la rose est l'essence signature des parfums de Marrakech." },
-    { id: "orange", name: "Fleur d'Oranger", color: "morocco-ochre", description: "Douce et délicate, apporte une fraîcheur printanière aux compositions." },
-    { id: "santal", name: "Bois de Santal", color: "morocco-terracotta", description: "Note de fond chaude et crémeuse, idéale pour les parfums orientaux." },
-    { id: "jasmin", name: "Jasmin", color: "morocco-green", description: "Intensément floral, le jasmin est présent dans de nombreux parfums de luxe." },
+    { id: "rose", name: "Rose", description: "Floral et romantique, la rose est l'essence signature des parfums de Marrakech." },
+    { id: "orange", name: "Fleur d'Oranger", description: "Douce et délicate, apporte une fraîcheur printanière aux compositions." },
+    { id: "santal", name: "Bois de Santal", description: "Note de fond chaude et crémeuse, idéale pour les parfums orientaux." },
+    { id: "jasmin", name: "Jasmin", description: "Intensément floral, le jasmin est présent dans de nombreux parfums de luxe." },
   ];
 
   const handlePerfumeClick = (id: string) => {
     setActivePerfume(id === activePerfume ? null : id);
   };
 
-  const soundButtons = [
-    { soundName: "market", label: "Sons du souk", iconColor: "morocco-red" },
-    { soundName: "gnaoua", label: "Musique Gnaoua", iconColor: "morocco-blue" },
-    { soundName: "street", label: "Conteurs de rue", iconColor: "morocco-ochre" },
-    { soundName: "drums", label: "Tambours berbères", iconColor: "morocco-green" },
-  ];
 
   return (
     <>
       <Navbar />
       
-      <Hero
-        title="Marrakech – Vibrante et Artistique"
-        subtitle="Ressentez l'effervescence de la place Jemaa el-Fna, vivez musique, spectacles & artisanat berbère à Marrakech."
-        backgroundImage="https://images.unsplash.com/photo-1519110196045-43ad19b0c97e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80"
-        buttonText="Explorer Marrakech"
-        buttonLink="#explore"
-        height="large"
-      />
+      <main className="editorial-body">
+      <CityIntro city="marrakech" />
       
       <section id="explore" className="py-16 bg-morocco-red/10">
         <div className="container mx-auto px-4">
@@ -227,50 +131,6 @@ const Marrakech = () => {
         title="Place Jemaa el-Fna - Le Cœur Battant"
         subtitle="Une symphonie vivante de sons, de couleurs et de saveurs qui ne s'arrête jamais"
       >
-        <div className="mb-10">
-          <ChartContainer
-            className="h-[400px]"
-            config={{
-              "France": { color: "#EF4444" },
-              "Espagne": { color: "#F59E0B" },
-              "Allemagne": { color: "#10B981" },
-              "Royaume-Uni": { color: "#3B82F6" },
-            }}
-          >
-            <ResponsiveContainer width="100%" height="100%">
-              <PieChart>
-                <Pie
-                  data={touristData}
-                  cx="50%"
-                  cy="50%"
-                  labelLine={false}
-                  label={({ name, percent }) => `${name}: ${(percent * 100).toFixed(0)}%`}
-                  outerRadius={150}
-                  fill="#8884d8"
-                  dataKey="visitors"
-                >
-                  {touristData.map((entry, index) => (
-                    <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
-                  ))}
-                </Pie>
-                <RechartsTooltip 
-                  content={({ payload }) => {
-                    if (payload && payload.length) {
-                      return (
-                        <div className="bg-white p-3 border rounded shadow">
-                          <p className="font-bold">{payload[0].name}</p>
-                          <p>Visiteurs: {payload[0].value}</p>
-                        </div>
-                      );
-                    }
-                    return null;
-                  }}
-                />
-              </PieChart>
-            </ResponsiveContainer>
-          </ChartContainer>
-          <p className="text-center text-sm text-gray-500 mt-2">Principaux pays d'origine des visiteurs de Marrakech</p>
-        </div>
 
         <Tabs defaultValue="spectacles" className="w-full">
           <TabsList className="grid w-full grid-cols-3 mb-8">
@@ -305,16 +165,6 @@ const Marrakech = () => {
                     <span>Musiciens Gnaoua aux rythmes hypnotiques</span>
                   </li>
                 </ul>
-                <div className="grid grid-cols-2 gap-3">
-                  {soundButtons.slice(0, 2).map(button => (
-                    <SoundButton 
-                      key={button.soundName}
-                      soundName={button.soundName}
-                      label={button.label}
-                      iconColor={button.iconColor}
-                    />
-                  ))}
-                </div>
               </div>
               <div className="rounded-xl overflow-hidden shadow-lg">
                 <img 
@@ -343,16 +193,6 @@ const Marrakech = () => {
                 <p className="text-gray-700 mb-4">
                   Chaque soir, des groupes de musiciens transforment la place en une scène à ciel ouvert où les traditions musicales ancestrales rencontrent les influences contemporaines.
                 </p>
-                <div className="grid grid-cols-2 gap-3">
-                  {soundButtons.slice(2, 4).map(button => (
-                    <SoundButton 
-                      key={button.soundName}
-                      soundName={button.soundName}
-                      label={button.label}
-                      iconColor={button.iconColor}
-                    />
-                  ))}
-                </div>
               </div>
             </div>
           </TabsContent>
@@ -461,88 +301,6 @@ const Marrakech = () => {
         </Tabs>
       </InteractiveSection>
       
-      <section className="py-20 bg-gray-900 text-white">
-        <div className="container mx-auto px-4">
-          <div className="max-w-5xl mx-auto">
-            <div className="text-center mb-12">
-              <h2 className="font-serif text-3xl md:text-4xl font-bold mb-4">
-                Radar des Expériences Sensorielles
-              </h2>
-              <p className="text-xl text-gray-300">
-                Comparaison entre l'intensité ressentie par les touristes et les locaux
-              </p>
-            </div>
-            
-            <ChartContainer
-              className="h-[400px]"
-              config={{
-                "A": { color: "#F87171" },
-                "B": { color: "#FBBF24" },
-              }}
-            >
-              <ResponsiveContainer width="100%" height="100%">
-                <RadarChart outerRadius={150} data={experienceData}>
-                  <PolarGrid stroke="#666" />
-                  <PolarAngleAxis dataKey="subject" stroke="#FFF" />
-                  <PolarRadiusAxis angle={30} domain={[0, 150]} stroke="#FFF" />
-                  <Radar
-                    name="Touristes"
-                    dataKey="A"
-                    stroke="#F87171"
-                    fill="#F87171"
-                    fillOpacity={0.6}
-                  />
-                  <Radar
-                    name="Locaux"
-                    dataKey="B"
-                    stroke="#FBBF24"
-                    fill="#FBBF24"
-                    fillOpacity={0.6}
-                  />
-                  <RechartsTooltip
-                    content={({ active, payload }) => {
-                      if (active && payload && payload.length) {
-                        return (
-                          <div className="bg-gray-800 p-3 border border-gray-700 rounded shadow">
-                            <p className="font-bold text-white">{payload[0].payload.subject}</p>
-                            <p className="text-[#F87171]">
-                              Touristes: {payload[0].value}
-                            </p>
-                            <p className="text-[#FBBF24]">
-                              Locaux: {payload[1].value}
-                            </p>
-                          </div>
-                        );
-                      }
-                      return null;
-                    }}
-                  />
-                  <RechartsLegend 
-                    content={(props) => {
-                      const { payload } = props;
-                      return (
-                        <div className="flex justify-center space-x-8 mt-4">
-                          {payload?.map((entry, index) => (
-                            <div key={`item-${index}`} className="flex items-center">
-                              <div 
-                                className="w-3 h-3 mr-2"
-                                style={{ backgroundColor: entry.color }}
-                              />
-                              <span className="text-white text-sm">
-                                {entry.value === "A" ? "Touristes" : "Locaux"}
-                              </span>
-                            </div>
-                          ))}
-                        </div>
-                      );
-                    }}
-                  />
-                </RadarChart>
-              </ResponsiveContainer>
-            </ChartContainer>
-          </div>
-        </div>
-      </section>
       
       <InteractiveSection
         title="L'Art du Parfum"
@@ -564,26 +322,26 @@ const Marrakech = () => {
               
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4 my-6">
                 {perfumes.map((perfume) => (
-                  <div 
+                  <button type="button" aria-pressed={activePerfume === perfume.id}
                     key={perfume.id}
                     className={`rounded-lg p-4 cursor-pointer transition-all duration-300 
                       ${activePerfume === perfume.id 
-                        ? `bg-${perfume.color}/20 border border-${perfume.color} shadow-md` 
+                        ? "bg-morocco-red/10 border border-morocco-red shadow-md"
                         : 'bg-gray-50 border border-gray-200 hover:bg-gray-100'}`}
                     onClick={() => handlePerfumeClick(perfume.id)}
                   >
-                    <div className={`w-12 h-12 rounded-full mx-auto mb-2 flex items-center justify-center text-xl bg-${perfume.color}/40`}>
+                    <div className="w-12 h-12 rounded-full mx-auto mb-2 flex items-center justify-center text-xl bg-morocco-red/10">
                       ✿
                     </div>
                     <h4 className="text-center font-medium text-sm">
                       {perfume.name}
                     </h4>
-                  </div>
+                  </button>
                 ))}
               </div>
               
               {activePerfume && (
-                <div className={`p-4 rounded-lg bg-${perfumes.find(p => p.id === activePerfume)?.color}/10 border border-${perfumes.find(p => p.id === activePerfume)?.color}/30 animate-fade-in mb-6`}>
+                <div className="p-4 rounded-lg bg-morocco-red/10 border border-morocco-red/30 editorial-state mb-6">
                   <h4 className="font-medium mb-2">
                     {perfumes.find(p => p.id === activePerfume)?.name}
                   </h4>
@@ -728,6 +486,8 @@ const Marrakech = () => {
         </div>
       </section>
       
+      <CityNext />
+      </main>
       <Footer />
     </>
   );

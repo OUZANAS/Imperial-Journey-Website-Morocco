@@ -1,81 +1,49 @@
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import Hero from "@/components/Hero";
+import { CityIntro, CityNext } from "@/components/CityDetails";
 import InteractiveSection from "@/components/InteractiveSection";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Link } from "react-router-dom";
 import { ChevronLeft, ChevronRight, Play, PauseCircle } from "lucide-react";
-import {
-  ChartContainer,
-  ChartTooltip,
-  ChartTooltipContent,
-  ChartLegend,
-  ChartLegendContent,
-} from "@/components/ui/chart";
-import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, LineChart, Line } from "recharts";
-
-const cinemaData = [
-  { year: "2010", rabat: 5, national: 10 },
-  { year: "2012", rabat: 8, national: 12 },
-  { year: "2014", rabat: 12, national: 15 },
-  { year: "2016", rabat: 18, national: 16 },
-  { year: "2018", rabat: 25, national: 18 },
-  { year: "2020", rabat: 22, national: 14 },
-  { year: "2022", rabat: 35, national: 22 },
-  { year: "2024", rabat: 42, national: 28 },
-];
-
-const heritageData = [
-  { name: "T1", monuments: 1200, culture: 1800 },
-  { name: "T2", monuments: 1900, culture: 2400 },
-  { name: "T3", monuments: 2800, culture: 3200 },
-  { name: "T4", monuments: 2100, culture: 2800 },
-];
 
 const Rabat = () => {
   const [activeLetter, setActiveLetter] = useState<string | null>(null);
   const [isAnimating, setIsAnimating] = useState(false);
   const [animationProgress, setAnimationProgress] = useState(0);
-  const [animationTimer, setAnimationTimer] = useState<NodeJS.Timeout | null>(null);
-
-  const handleLetterHover = (letter: string) => {
-    setActiveLetter(letter);
-  };
-
-  const handleLetterLeave = () => {
-    setActiveLetter(null);
-  };
+  useEffect(() => {
+    if (!isAnimating) return;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const finish = () => {
+      setAnimationProgress(100);
+      setIsAnimating(false);
+    };
+    if (motion.matches) {
+      finish();
+      return;
+    }
+    const began = performance.now();
+    const timer = window.setInterval(() => {
+      const progress = Math.min(100, (performance.now() - began) / 50);
+      setAnimationProgress(progress);
+      if (progress === 100) finish();
+    }, 50);
+    const motionChanged = (event: MediaQueryListEvent) => {
+      if (event.matches) finish();
+    };
+    motion.addEventListener("change", motionChanged);
+    return () => {
+      window.clearInterval(timer);
+      motion.removeEventListener("change", motionChanged);
+    };
+  }, [isAnimating]);
 
   const startAnimation = () => {
-    if (isAnimating) return;
-    
-    setIsAnimating(true);
     setAnimationProgress(0);
-    
-    const timer = setInterval(() => {
-      setAnimationProgress(prev => {
-        if (prev >= 100) {
-          clearInterval(timer);
-          setIsAnimating(false);
-          return 100;
-        }
-        return prev + 1;
-      });
-    }, 50);
-    
-    setAnimationTimer(timer);
-  };
-
-  const stopAnimation = () => {
-    if (animationTimer) {
-      clearInterval(animationTimer);
-      setAnimationTimer(null);
-    }
-    setIsAnimating(false);
+    setIsAnimating(true);
   };
 
   // Lettres arabes pour la calligraphie
@@ -90,14 +58,8 @@ const Rabat = () => {
     <>
       <Navbar />
       
-      <Hero
-        title="Rabat – Capitale Moderne au Cœur Historique"
-        subtitle="Explorez Rabat, où se rencontrent modernité, cinéma et patrimoine séculaire marocain."
-        backgroundImage="https://images.unsplash.com/photo-1551038247-3d9af20df552?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80"
-        buttonText="Explorer Rabat"
-        buttonLink="#explore"
-        height="large"
-      />
+      <main className="editorial-body">
+      <CityIntro city="rabat" />
       
       <section id="explore" className="py-16 bg-morocco-blue/10">
         <div className="container mx-auto px-4">
@@ -169,58 +131,7 @@ const Rabat = () => {
         title="La Capitale du Cinéma Marocain"
         subtitle="Un pôle culturel en pleine croissance avec de nombreux festivals et productions"
       >
-        <div className="mb-12">
-          <ChartContainer
-            className="h-[400px]"
-            config={{
-              "rabat": { color: "#0EA5E9" },
-              "national": { color: "#6B7280" },
-            }}
-          >
-            <ResponsiveContainer width="100%" height="100%">
-              <LineChart data={cinemaData}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#E5E7EB" />
-                <XAxis dataKey="year" stroke="#6B7280" />
-                <YAxis stroke="#6B7280" />
-                <Tooltip 
-                  content={({ active, payload, label }) => {
-                    if (active && payload && payload.length) {
-                      return (
-                        <div className="bg-white p-3 border rounded shadow-lg">
-                          <p className="font-bold text-gray-900">Année: {label}</p>
-                          <p className="text-morocco-blue">
-                            Productions à Rabat: {payload[0].value}
-                          </p>
-                          <p className="text-gray-600">
-                            Moyenne nationale: {payload[1].value}
-                          </p>
-                        </div>
-                      );
-                    }
-                    return null;
-                  }}
-                />
-                <Line 
-                  type="monotone" 
-                  dataKey="rabat" 
-                  name="Productions à Rabat" 
-                  stroke="#0EA5E9" 
-                  strokeWidth={3}
-                  dot={{ r: 6 }}
-                  activeDot={{ r: 8, strokeWidth: 2 }}
-                />
-                <Line 
-                  type="monotone" 
-                  dataKey="national" 
-                  name="Moyenne nationale" 
-                  stroke="#6B7280" 
-                  strokeWidth={2}
-                  strokeDasharray="5 5"
-                />
-              </LineChart>
-            </ResponsiveContainer>
-          </ChartContainer>
-        </div>
+
 
         <Tabs defaultValue="festivals" className="w-full">
           <TabsList className="grid w-full grid-cols-3 mb-8">
@@ -363,63 +274,6 @@ const Rabat = () => {
               </p>
             </div>
             
-            <ChartContainer
-              className="h-[400px]"
-              config={{
-                "monuments": { color: "#3B82F6" },
-                "culture": { color: "#60A5FA" },
-              }}
-            >
-              <ResponsiveContainer width="100%" height="100%">
-                <AreaChart
-                  data={heritageData}
-                  margin={{
-                    top: 10,
-                    right: 30,
-                    left: 0,
-                    bottom: 0,
-                  }}
-                >
-                  <CartesianGrid strokeDasharray="3 3" stroke="#666" />
-                  <XAxis dataKey="name" stroke="#FFF" />
-                  <YAxis stroke="#FFF" />
-                  <Tooltip
-                    content={({ active, payload, label }) => {
-                      if (active && payload && payload.length) {
-                        return (
-                          <div className="bg-gray-800 p-3 border border-gray-700 rounded shadow">
-                            <p className="font-bold text-white">Trimestre: {label}</p>
-                            <p className="text-[#3B82F6]">
-                              Visites monuments: {payload[0].value}
-                            </p>
-                            <p className="text-[#60A5FA]">
-                              Événements culturels: {payload[1].value}
-                            </p>
-                          </div>
-                        );
-                      }
-                      return null;
-                    }}
-                  />
-                  <Area
-                    type="monotone"
-                    dataKey="monuments"
-                    name="Monuments historiques"
-                    stackId="1"
-                    stroke="#3B82F6"
-                    fill="#3B82F6"
-                  />
-                  <Area
-                    type="monotone"
-                    dataKey="culture"
-                    name="Rayonnement culturel"
-                    stackId="1"
-                    stroke="#60A5FA"
-                    fill="#60A5FA"
-                  />
-                </AreaChart>
-              </ResponsiveContainer>
-            </ChartContainer>
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-12">
               <div className="rounded-xl overflow-hidden">
@@ -487,11 +341,12 @@ const Rabat = () => {
                   <div className="relative w-full max-w-sm mx-auto">
                     <div className="flex space-x-8 justify-center">
                       {arabicLetters.map((item) => (
-                        <div 
+                        <button type="button" aria-label={item.name} aria-pressed={activeLetter === item.letter}
                           key={item.letter}
                           className="text-center cursor-pointer transform transition-all duration-300 hover:scale-125"
-                          onMouseEnter={() => handleLetterHover(item.letter)}
-                          onMouseLeave={handleLetterLeave}
+                          onClick={() => setActiveLetter(item.letter)}
+                          onFocus={() => setActiveLetter(item.letter)}
+                          onMouseEnter={() => setActiveLetter(item.letter)}
                         >
                           <div 
                             className={`text-6xl mb-2 ${activeLetter === item.letter ? 'text-[' + item.color + ']' : 'text-gray-800'}`}
@@ -502,7 +357,7 @@ const Rabat = () => {
                           <div className={`text-xs ${activeLetter === item.letter ? 'opacity-100' : 'opacity-0'} transition-opacity duration-300`}>
                             {item.name}
                           </div>
-                        </div>
+                        </button>
                       ))}
                     </div>
                     
@@ -516,7 +371,7 @@ const Rabat = () => {
               </div>
               
               <div className="bg-gray-50 rounded-lg p-4 mb-6">
-                <h4 className="font-semibold mb-4 text-morocco-blue">Animation Calligraphique</h4>
+                <h4 className="font-semibold mb-4 text-morocco-blue">Démonstration calligraphique</h4>
                 
                 <div className="relative h-20 bg-white rounded border border-gray-200 mb-4 overflow-hidden">
                   <div 
@@ -543,7 +398,7 @@ const Rabat = () => {
                     </Button>
                   ) : (
                     <Button 
-                      onClick={stopAnimation}
+                      onClick={() => setIsAnimating(false)}
                       variant="outline"
                       className="border-morocco-blue text-morocco-blue hover:bg-morocco-blue/10 flex items-center gap-2"
                     >
@@ -697,6 +552,8 @@ const Rabat = () => {
         </div>
       </section>
       
+      <CityNext />
+      </main>
       <Footer />
     </>
   );

@@ -2,7 +2,7 @@
 import React from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import Hero from "@/components/Hero";
+import { CityIntro, CityNext } from "@/components/CityDetails";
 import InteractiveSection from "@/components/InteractiveSection";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -14,14 +14,8 @@ const Fes = () => {
     <>
       <Navbar />
       
-      <Hero
-        title="Fès - La Cité du Savoir"
-        subtitle="Explorez l'une des plus anciennes médinas du monde, découvrez l'artisanat traditionnel et plongez dans l'architecture fascinante."
-        backgroundImage="https://images.unsplash.com/photo-1460574283810-2aab119d8511?ixlib=rb-1.2.1&auto=format&fit=crop&w=1500&q=80"
-        buttonText="Explorer Fès"
-        buttonLink="#explore"
-        height="large"
-      />
+      <main className="editorial-body">
+      <CityIntro city="fes" />
       
       <section id="explore" className="py-16 bg-fes">
         <div className="container mx-auto px-4">
@@ -534,6 +528,8 @@ const Fes = () => {
         </div>
       </section>
       
+      <CityNext />
+      </main>
       <Footer />
     </>
   );

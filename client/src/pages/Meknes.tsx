@@ -2,40 +2,13 @@
 import React, { useState } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import Hero from "@/components/Hero";
+import { CityIntro, CityNext } from "@/components/CityDetails";
 import InteractiveSection from "@/components/InteractiveSection";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Link } from "react-router-dom";
 import { ChevronLeft, ChevronRight, MoveHorizontal } from "lucide-react";
-import {
-  ChartContainer,
-  ChartTooltip,
-  ChartTooltipContent,
-  ChartLegend,
-  ChartLegendContent,
-} from "@/components/ui/chart";
-import { PieChart, Pie, Cell, ResponsiveContainer, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend } from "recharts";
-
-const COLORS = ["#E9B949", "#D97706", "#B45309", "#92400E", "#7C2D12"];
-
-const imperialHeritageData = [
-  { name: "Bab Mansour", value: 35 },
-  { name: "Grenier Royal", value: 25 },
-  { name: "Heri Souani", value: 15 },
-  { name: "Médina", value: 15 },
-  { name: "Koubbat As-Sufara", value: 10 },
-];
-
-const tourismData = [
-  { name: "Jan", monuments: 2400, culture: 1400 },
-  { name: "Fév", monuments: 1398, culture: 1800 },
-  { name: "Mar", monuments: 9800, culture: 7000 },
-  { name: "Avr", monuments: 3908, culture: 5800 },
-  { name: "Mai", monuments: 4800, culture: 4800 },
-  { name: "Juin", monuments: 3800, culture: 6800 },
-];
 
 interface DraggableItemProps {
   id: string;
@@ -86,8 +59,6 @@ const DropZone: React.FC<DropZoneProps> = ({ id, onDrop, onDragOver, children, i
 
 const Meknes = () => {
   const [draggedItems, setDraggedItems] = useState<Record<string, string>>({});
-  const [score, setScore] = useState(0);
-  const [showSuccess, setShowSuccess] = useState(false);
 
   const correctPlacements = {
     "zone1": "item1", // Dôme
@@ -95,6 +66,8 @@ const Meknes = () => {
     "zone3": "item2", // Arcades
     "zone4": "item4", // Mosaïque
   };
+
+  const score = Object.entries(correctPlacements).filter(([zone, item]) => draggedItems[zone] === item).length;
 
   const handleDragStart = (e: React.DragEvent, id: string) => {
     e.dataTransfer.setData('text/plain', id);
@@ -104,9 +77,7 @@ const Meknes = () => {
     e.preventDefault();
   };
 
-  const handleDrop = (e: React.DragEvent, zoneId: string) => {
-    e.preventDefault();
-    const itemId = e.dataTransfer.getData('text/plain');
+  const placeItem = (zoneId: string, itemId: string) => {
     
     // Remove item from previous zone if it exists
     const updatedItems = { ...draggedItems };
@@ -117,22 +88,16 @@ const Meknes = () => {
     });
     
     // Add to new zone
-    updatedItems[zoneId] = itemId;
+    if (itemId) updatedItems[zoneId] = itemId;
+    else delete updatedItems[zoneId];
     setDraggedItems(updatedItems);
     
-    // Calculate score
-    let newScore = 0;
-    Object.entries(updatedItems).forEach(([zone, item]) => {
-      if (correctPlacements[zone as keyof typeof correctPlacements] === item) {
-        newScore++;
-      }
-    });
-    
-    setScore(newScore);
-    
-    if (newScore === 4) {
-      setShowSuccess(true);
-    }
+  };
+
+  const handleDrop = (event: React.DragEvent, zoneId: string) => {
+    event.preventDefault();
+    const itemId = event.dataTransfer.getData("text/plain");
+    if (Object.values(correctPlacements).includes(itemId)) placeItem(zoneId, itemId);
   };
 
   const isZoneCorrect = (zoneId: string) => {
@@ -155,22 +120,14 @@ const Meknes = () => {
 
   const resetGame = () => {
     setDraggedItems({});
-    setScore(0);
-    setShowSuccess(false);
   };
 
   return (
     <>
       <Navbar />
       
-      <Hero
-        title="Meknès - La Ville des Palais"
-        subtitle="Découvrez Bab Mansour et le patrimoine unique de Meknès, entre héritage impérial et traditions populaires."
-        backgroundImage="https://images.unsplash.com/photo-1548013146-72479768bada?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80"
-        buttonText="Explorer Meknès"
-        buttonLink="#explore"
-        height="large"
-      />
+      <main className="editorial-body">
+      <CityIntro city="meknes" />
       
       <section id="explore" className="py-16 bg-morocco-sand/20">
         <div className="container mx-auto px-4">
@@ -242,47 +199,7 @@ const Meknes = () => {
         title="Patrimoine Impérial"
         subtitle="Explorez les sites majeurs de l'héritage de Moulay Ismaïl, le Sultan bâtisseur"
       >
-        <div className="mb-10">
-          <ChartContainer
-            className="h-[400px]"
-            config={{
-              "monuments": { color: "#D97706" },
-              "culture": { color: "#92400E" },
-            }}
-          >
-            <ResponsiveContainer width="100%" height="100%">
-              <PieChart>
-                <Pie
-                  data={imperialHeritageData}
-                  cx="50%"
-                  cy="50%"
-                  labelLine={false}
-                  label={({ name, percent }) => `${name}: ${(percent * 100).toFixed(0)}%`}
-                  outerRadius={150}
-                  fill="#8884d8"
-                  dataKey="value"
-                >
-                  {imperialHeritageData.map((entry, index) => (
-                    <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
-                  ))}
-                </Pie>
-                <Tooltip 
-                  content={({ payload }) => {
-                    if (payload && payload.length) {
-                      return (
-                        <div className="bg-white p-3 border rounded shadow">
-                          <p className="font-bold">{payload[0].name}</p>
-                          <p>Importance: {payload[0].value}%</p>
-                        </div>
-                      );
-                    }
-                    return null;
-                  }}
-                />
-              </PieChart>
-            </ResponsiveContainer>
-          </ChartContainer>
-        </div>
+
 
         <Tabs defaultValue="bab-mansour" className="w-full">
           <TabsList className="grid w-full grid-cols-3 mb-8">
@@ -413,65 +330,6 @@ const Meknes = () => {
         </Tabs>
       </InteractiveSection>
       
-      <section className="py-20 bg-gray-900 text-white">
-        <div className="container mx-auto px-4">
-          <div className="max-w-5xl mx-auto">
-            <div className="text-center mb-12">
-              <h2 className="font-serif text-3xl md:text-4xl font-bold mb-4">
-                Fréquentation Touristique
-              </h2>
-              <p className="text-xl text-gray-300">
-                Évolution des visites par type d'attraction à Meknès
-              </p>
-            </div>
-            
-            <ChartContainer
-              className="h-[400px]"
-              config={{
-                "monuments": { color: "#FFB86C" },
-                "culture": { color: "#BD93F9" },
-              }}
-            >
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart
-                  data={tourismData}
-                  margin={{
-                    top: 20,
-                    right: 30,
-                    left: 20,
-                    bottom: 5,
-                  }}
-                >
-                  <CartesianGrid strokeDasharray="3 3" stroke="#666" />
-                  <XAxis dataKey="name" stroke="#FFF" />
-                  <YAxis stroke="#FFF" />
-                  <Tooltip
-                    content={({ active, payload, label }) => {
-                      if (active && payload && payload.length) {
-                        return (
-                          <div className="bg-gray-800 p-3 border border-gray-700 rounded shadow">
-                            <p className="font-bold text-white">{label}</p>
-                            <p className="text-[#FFB86C]">
-                              Monuments: {payload[0].value} visiteurs
-                            </p>
-                            <p className="text-[#BD93F9]">
-                              Événements culturels: {payload[1].value} visiteurs
-                            </p>
-                          </div>
-                        );
-                      }
-                      return null;
-                    }}
-                  />
-                  <Legend />
-                  <Bar dataKey="monuments" name="Monuments" fill="#FFB86C" />
-                  <Bar dataKey="culture" name="Événements culturels" fill="#BD93F9" />
-                </BarChart>
-              </ResponsiveContainer>
-            </ChartContainer>
-          </div>
-        </div>
-      </section>
       
       <InteractiveSection
         title="Jeu: Reconstruisez Bab Mansour"
@@ -481,7 +339,7 @@ const Meknes = () => {
         <div className="bg-white rounded-xl shadow-lg p-6 md:p-8">
           <div className="mb-6 max-w-2xl mx-auto">
             <div className="flex justify-between items-center mb-4">
-              <div className="font-medium">Score: {score}/4</div>
+              <div className="font-medium" role="status">Score: {score}/4</div>
               <Button 
                 variant="outline" 
                 onClick={resetGame}
@@ -491,7 +349,7 @@ const Meknes = () => {
               </Button>
             </div>
             
-            {showSuccess && (
+            {score === 4 && (
               <div className="bg-green-100 border border-green-500 text-green-700 p-4 rounded-lg mb-4 flex items-center justify-center">
                 <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -543,7 +401,7 @@ const Meknes = () => {
                 <div className="mt-6">
                   <h3 className="font-serif text-lg font-semibold mb-3 text-morocco-ochre">Instructions</h3>
                   <p className="text-gray-700 text-sm mb-2">
-                    Faites glisser les éléments architecturaux vers les zones correspondantes pour reconstruire la porte Bab Mansour.
+                    Faites glisser les éléments vers les zones ou choisissez un élément dans la liste de chaque zone.
                   </p>
                   <ul className="text-sm text-gray-700 space-y-1">
                     <li className="flex items-center">
@@ -570,45 +428,22 @@ const Meknes = () => {
                 <h3 className="font-serif text-lg font-semibold mb-3 text-morocco-ochre">Bab Mansour</h3>
                 <div className="border border-morocco-ochre/50 rounded-lg p-4 bg-gray-50">
                   <div className="grid grid-rows-4 gap-4">
-                    <DropZone
-                      id="zone1"
-                      onDrop={handleDrop}
-                      onDragOver={handleDragOver}
-                      isCorrect={isZoneCorrect("zone1")}
-                      hasItem={hasItem("zone1")}
-                    >
-                      {getItemInZone("zone1")}
-                    </DropZone>
-                    
-                    <DropZone
-                      id="zone4"
-                      onDrop={handleDrop}
-                      onDragOver={handleDragOver}
-                      isCorrect={isZoneCorrect("zone4")}
-                      hasItem={hasItem("zone4")}
-                    >
-                      {getItemInZone("zone4")}
-                    </DropZone>
-                    
-                    <DropZone
-                      id="zone2"
-                      onDrop={handleDrop}
-                      onDragOver={handleDragOver}
-                      isCorrect={isZoneCorrect("zone2")}
-                      hasItem={hasItem("zone2")}
-                    >
-                      {getItemInZone("zone2")}
-                    </DropZone>
-                    
-                    <DropZone
-                      id="zone3"
-                      onDrop={handleDrop}
-                      onDragOver={handleDragOver}
-                      isCorrect={isZoneCorrect("zone3")}
-                      hasItem={hasItem("zone3")}
-                    >
-                      {getItemInZone("zone3")}
-                    </DropZone>
+                    {["zone1", "zone4", "zone2", "zone3"].map((zone) => (
+                      <div key={zone}>
+                        <DropZone id={zone} onDrop={handleDrop} onDragOver={handleDragOver}
+                          isCorrect={isZoneCorrect(zone)} hasItem={hasItem(zone)}>
+                          {getItemInZone(zone)}
+                        </DropZone>
+                        <select className="w-full p-2 border rounded mt-2" aria-label={`Élément de la zone ${zone.slice(-1)}`}
+                          value={draggedItems[zone] ?? ""} onChange={(event) => placeItem(zone, event.target.value)}>
+                          <option value="">Choisir un élément</option>
+                          <option value="item1">Dôme</option>
+                          <option value="item2">Arcades</option>
+                          <option value="item3">Porte</option>
+                          <option value="item4">Mosaïque</option>
+                        </select>
+                      </div>
+                    ))}
                   </div>
                 </div>
               </div>
@@ -708,6 +543,8 @@ const Meknes = () => {
         </div>
       </section>
       
+      <CityNext />
+      </main>
       <Footer />
     </>
   );
