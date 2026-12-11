@@ -1,4 +1,4 @@
-
+/* Dossier cinéma : un onglet sélectionne la chronologie, les cinéastes, les films ou les festivals et studios. */
 import React from "react";
 import { Link } from "react-router-dom";
 import ArticleImage from "@/components/ArticleImage";
@@ -17,7 +17,7 @@ const Cinema = () => {
       <main className="editorial-body editorial-page">
       <div className="editorial-wrap">
         <EditorialHeader label="Culture" title="Cinéma marocain"
-          image={{ src: "https://images.unsplash.com/photo-1536440136628-849c177e76a1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1500&q=80" }} action={{ to: "#dossier", label: "Lire le dossier" }}>
+          image={{ src: "/photos/cinema.jpg", caption: "La façade du cinéma Rialto à Casablanca" }} action={{ to: "#dossier", label: "Lire le dossier" }}>
           Des oasis aux médinas, la richesse du septième art marocain.
         </EditorialHeader>
       </div>
@@ -34,6 +34,7 @@ const Cinema = () => {
           </p>
         </div>
         
+        {/* La valeur de chaque déclencheur correspond au panneau de même valeur ; Radix gère le clavier. */}
         <Tabs defaultValue="evolution" className="max-w-5xl mx-auto">
           <TabsList className="grid w-full grid-cols-4">
             <TabsTrigger value="evolution">Évolution</TabsTrigger>
@@ -145,9 +146,9 @@ const Cinema = () => {
               <Card className="overflow-hidden">
                 <div className="relative h-64">
                   <ArticleImage
-                    src="https://images.unsplash.com/photo-1579310962131-aa21f240d986?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
-                    alt="Nabil Ayouch" 
-                    className="w-full h-full object-cover"
+                    src="/photos/ayouch.jpg"
+                    alt="Nabil Ayouch"
+                    className="director-portrait"
                   />
                 </div>
                 <CardContent className="p-6">
@@ -183,9 +184,9 @@ const Cinema = () => {
               <Card className="overflow-hidden">
                 <div className="relative h-64">
                   <ArticleImage
-                    src="https://images.unsplash.com/photo-1537884944318-390069bb8665?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
-                    alt="Faouzi Bensaïdi" 
-                    className="w-full h-full object-cover"
+                    src="/photos/bensaidi.jpg"
+                    alt="Faouzi Bensaïdi"
+                    className="director-portrait"
                   />
                 </div>
                 <CardContent className="p-6">
@@ -221,9 +222,9 @@ const Cinema = () => {
               <Card className="overflow-hidden">
                 <div className="relative h-64">
                   <ArticleImage
-                    src="https://images.unsplash.com/photo-1607313861242-0dbe768b9b18?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
-                    alt="Leila Marrakchi" 
-                    className="w-full h-full object-cover"
+                    src="/photos/marrakchi.jpg"
+                    alt="Laïla Marrakchi"
+                    className="director-portrait"
                   />
                 </div>
                 <CardContent className="p-6">
@@ -255,9 +256,9 @@ const Cinema = () => {
               <Card className="overflow-hidden">
                 <div className="relative h-64">
                   <ArticleImage
-                    src="https://images.unsplash.com/photo-1535016120720-40c646be5580?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
-                    alt="Farida Benlyazid" 
-                    className="w-full h-full object-cover"
+                    src="/photos/benlyazid.jpg"
+                    alt="Farida Benlyazid"
+                    className="director-portrait"
                   />
                 </div>
                 <CardContent className="p-6">
@@ -298,12 +299,12 @@ const Cinema = () => {
                 <div className="grid grid-cols-1 md:grid-cols-3">
                   <div className="h-64 md:h-full">
                     <ArticleImage
-                      src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
-                      alt="Much Loved" 
+                      src="/photos/citynight.jpg"
+                      alt="Jemaa el-Fna et la Koutoubia à la nuit tombée"
                       className="w-full h-full object-cover"
                     />
                   </div>
-                  <div className="col-span-2 p-8">
+                  <div className="min-w-0 p-5 md:col-span-2 md:p-8">
                     <div className="flex flex-col h-full">
                       <div>
                         <div className="flex justify-between items-start mb-2">
@@ -338,12 +339,12 @@ const Cinema = () => {
                 <div className="grid grid-cols-1 md:grid-cols-3">
                   <div className="h-64 md:h-full">
                     <ArticleImage
-                      src="https://images.unsplash.com/photo-1541600383005-565c949cf777?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
-                      alt="Adam" 
+                      src="/photos/bakery.jpg"
+                      alt="Pain marocain et pâte en préparation"
                       className="w-full h-full object-cover"
                     />
                   </div>
-                  <div className="col-span-2 p-8">
+                  <div className="min-w-0 p-5 md:col-span-2 md:p-8">
                     <div className="flex flex-col h-full">
                       <div>
                         <div className="flex justify-between items-start mb-2">
@@ -378,12 +379,12 @@ const Cinema = () => {
                 <div className="grid grid-cols-1 md:grid-cols-3">
                   <div className="h-64 md:h-full">
                     <ArticleImage
-                      src="https://images.unsplash.com/photo-1604218374640-5b554c1c69fe?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
-                      alt="Horses of God" 
+                      src="/photos/casablanca.jpg"
+                      alt="La silhouette de Casablanca"
                       className="w-full h-full object-cover"
                     />
                   </div>
-                  <div className="col-span-2 p-8">
+                  <div className="min-w-0 p-5 md:col-span-2 md:p-8">
                     <div className="flex flex-col h-full">
                       <div>
                         <div className="flex justify-between items-start mb-2">
@@ -418,12 +419,12 @@ const Cinema = () => {
                 <div className="grid grid-cols-1 md:grid-cols-3">
                   <div className="h-64 md:h-full">
                     <ArticleImage
-                      src="https://images.unsplash.com/photo-1521967694202-9694978762c4?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
-                      alt="Sofia" 
+                      src="/photos/cinema.jpg"
+                      alt="La façade du cinéma Rialto à Casablanca"
                       className="w-full h-full object-cover"
                     />
                   </div>
-                  <div className="col-span-2 p-8">
+                  <div className="min-w-0 p-5 md:col-span-2 md:p-8">
                     <div className="flex flex-col h-full">
                       <div>
                         <div className="flex justify-between items-start mb-2">
@@ -472,8 +473,8 @@ const Cinema = () => {
                   </p>
                   <div className="rounded-lg overflow-hidden mb-4">
                     <ArticleImage
-                      src="https://images.unsplash.com/photo-1515634928627-2a4e0dae3ddf?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
-                      alt="Festival de Marrakech" 
+                      src="/photos/redcarpet.jpg"
+                      alt="Martin Scorsese et Leonardo DiCaprio au festival de Marrakech"
                       className="w-full h-48 object-cover"
                     />
                   </div>
@@ -499,8 +500,8 @@ const Cinema = () => {
                   </p>
                   <div className="rounded-lg overflow-hidden mb-4">
                     <ArticleImage
-                      src="https://images.unsplash.com/photo-1568438350562-2eae6aa8abc0?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
-                      alt="FIDADOC" 
+                      src="/photos/documentary.jpg"
+                      alt="Caméra mécanique Bolex 16 mm"
                       className="w-full h-48 object-cover"
                     />
                   </div>
@@ -526,8 +527,8 @@ const Cinema = () => {
                   </p>
                   <div className="rounded-lg overflow-hidden">
                     <ArticleImage
-                      src="https://images.unsplash.com/photo-1599484206589-e9e7c3132e6f?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
-                      alt="Atlas Studios" 
+                      src="/photos/studio.jpg"
+                      alt="Décor des studios Atlas à Ouarzazate"
                       className="w-full h-52 object-cover"
                     />
                   </div>
@@ -542,8 +543,8 @@ const Cinema = () => {
                   </p>
                   <div className="rounded-lg overflow-hidden">
                     <ArticleImage
-                      src="https://images.unsplash.com/photo-1548019904-fb7d8e0a4f55?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
-                      alt="Kasbah d'Aït Benhaddou" 
+                      src="/photos/ksar.jpg"
+                      alt="Le ksar d’Aït Benhaddou"
                       className="w-full h-52 object-cover"
                     />
                   </div>
@@ -591,8 +592,8 @@ const Cinema = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             <div className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
               <ArticleImage
-                src="/villes/fes.jpg"
-                alt="Médina de Fès"
+                src="/photos/fes.jpg"
+                alt="Vue panoramique de Fès"
                 className="w-full h-48 object-cover"
               />
               <div className="p-6">
@@ -608,8 +609,8 @@ const Cinema = () => {
             
             <div className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
               <ArticleImage
-                src="/villes/meknes.jpg"
-                alt="Bab Mansour à Meknès"
+                src="/photos/meknes.jpg"
+                alt="La porte Bab Mansour à Meknès"
                 className="w-full h-48 object-cover"
               />
               <div className="p-6">
@@ -625,8 +626,8 @@ const Cinema = () => {
             
             <div className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
               <ArticleImage
-                src="/villes/rabat.jpg"
-                alt="Kasbah des Oudayas à Rabat"
+                src="/photos/rabat.jpg"
+                alt="Les remparts de la kasbah des Oudayas à Rabat"
                 className="w-full h-48 object-cover"
               />
               <div className="p-6">
@@ -642,8 +643,8 @@ const Cinema = () => {
             
             <div className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
               <ArticleImage
-                src="/villes/marrakech.jpg"
-                alt="Place Jemaa el-Fna à Marrakech"
+                src="/photos/marrakech.jpg"
+                alt="La place Jemaa el-Fna à Marrakech"
                 className="w-full h-48 object-cover"
               />
               <div className="p-6">

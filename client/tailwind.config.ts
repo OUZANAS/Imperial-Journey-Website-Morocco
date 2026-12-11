@@ -1,3 +1,4 @@
+/* Les chemins content déterminent les classes détectées ; le thème étend les couleurs et les animations. */
 
 import type { Config } from "tailwindcss";
 

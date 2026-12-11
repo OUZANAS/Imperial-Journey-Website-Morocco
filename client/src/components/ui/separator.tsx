@@ -1,3 +1,4 @@
+/* Rend une séparation horizontale ou verticale selon l’orientation demandée. */
 import * as React from "react"
 import * as SeparatorPrimitive from "@radix-ui/react-separator"
 

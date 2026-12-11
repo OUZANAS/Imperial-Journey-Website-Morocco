@@ -1,3 +1,4 @@
+/* Affiche une infobulle à côté du déclencheur et conserve la gestion du focus de Radix. */
 import * as React from "react"
 import * as TooltipPrimitive from "@radix-ui/react-tooltip"
 

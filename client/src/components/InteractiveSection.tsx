@@ -1,4 +1,4 @@
-
+/* Fournit un titre, un sous-titre et une grille de lecture commune ; children porte le contenu de chaque ville. */
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 

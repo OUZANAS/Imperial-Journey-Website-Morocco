@@ -1,4 +1,4 @@
-
+/* Carte héritée : le survol pilote le zoom de la photo et le contraste de la superposition. */
 import React, { useState } from 'react';
 import { Card } from '@/components/ui/card';
 import { cn } from '@/lib/utils';

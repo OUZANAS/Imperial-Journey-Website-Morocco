@@ -1,3 +1,4 @@
+/* Radix associe les déclencheurs aux panneaux de même valeur et gère la sélection au clavier. */
 import * as React from "react"
 import * as TabsPrimitive from "@radix-ui/react-tabs"
 

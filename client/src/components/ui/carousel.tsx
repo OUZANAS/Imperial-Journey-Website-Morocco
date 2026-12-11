@@ -1,3 +1,4 @@
+/* Relie les commandes précédentes et suivantes à Embla et suit les déplacements disponibles. */
 import * as React from "react"
 import useEmblaCarousel, {
   type UseEmblaCarouselType,

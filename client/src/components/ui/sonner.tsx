@@ -1,3 +1,4 @@
+/* Transmet le thème et les classes de notification au moteur Sonner. */
 import { useTheme } from "next-themes"
 import { Toaster as Sonner, toast } from "sonner"
 

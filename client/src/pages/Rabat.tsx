@@ -1,59 +1,13 @@
-
-import React, { useEffect, useState } from "react";
+/* Rabat associe patrimoine, cinéma et atelier de composition du nom de la ville en arabe. */
 import ArticleImage from "@/components/ArticleImage";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import CityWorkshop from "@/components/games/CityWorkshop";
 import { CityIntro, CityNext } from "@/components/CityDetails";
 import InteractiveSection from "@/components/InteractiveSection";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Play, PauseCircle } from "lucide-react";
 
 const Rabat = () => {
-  const [activeLetter, setActiveLetter] = useState<string | null>(null);
-  const [isAnimating, setIsAnimating] = useState(false);
-  const [animationProgress, setAnimationProgress] = useState(0);
-  useEffect(() => {
-    if (!isAnimating) return;
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const finish = () => {
-      setAnimationProgress(100);
-      setIsAnimating(false);
-    };
-    if (motion.matches) {
-      finish();
-      return;
-    }
-    const began = performance.now();
-    const timer = window.setInterval(() => {
-      const progress = Math.min(100, (performance.now() - began) / 50);
-      setAnimationProgress(progress);
-      if (progress === 100) finish();
-    }, 50);
-    const motionChanged = (event: MediaQueryListEvent) => {
-      if (event.matches) finish();
-    };
-    motion.addEventListener("change", motionChanged);
-    return () => {
-      window.clearInterval(timer);
-      motion.removeEventListener("change", motionChanged);
-    };
-  }, [isAnimating]);
-
-  const startAnimation = () => {
-    setAnimationProgress(0);
-    setIsAnimating(true);
-  };
-
-  // Lettres arabes pour la calligraphie
-  const arabicLetters = [
-    { letter: "ا", name: "Alif", meaning: "Le Premier", color: "#4169E1" },
-    { letter: "ب", name: "Ba", meaning: "La Porte", color: "#2E8B57" },
-    { letter: "ر", name: "Ra", meaning: "L'Esprit", color: "#8A2BE2" },
-    { letter: "ط", name: "Ta", meaning: "Le Chemin", color: "#DC143C" },
-  ];
-
   return (
     <>
       <Navbar />
@@ -133,6 +87,7 @@ const Rabat = () => {
       >
 
 
+        {/* La valeur de chaque déclencheur correspond au panneau de même valeur ; Radix gère le clavier. */}
         <Tabs defaultValue="festivals" className="w-full">
           <TabsList className="grid w-full grid-cols-3 mb-8">
             <TabsTrigger value="festivals">Festivals</TabsTrigger>
@@ -167,10 +122,10 @@ const Rabat = () => {
                   </li>
                 </ul>
               </div>
-              <div className="rounded-xl overflow-hidden shadow-lg">
+              <div className="city-article-photo rounded-xl overflow-hidden shadow-lg">
                 <ArticleImage
-                  src="https://images.unsplash.com/photo-1542204165-65bf26472b9b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80" 
-                  alt="Festival de cinéma à Rabat" 
+                  src="/photos/cinema.jpg"
+                  alt="La façade du cinéma Rialto à Casablanca"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -204,10 +159,10 @@ const Rabat = () => {
                   </li>
                 </ul>
               </div>
-              <div className="rounded-xl overflow-hidden shadow-lg">
+              <div className="city-article-photo rounded-xl overflow-hidden shadow-lg">
                 <ArticleImage
-                  src="https://images.unsplash.com/photo-1485846234645-a62644f84728?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80" 
-                  alt="Studio de cinéma" 
+                  src="/photos/studio.jpg"
+                  alt="Décor des studios Atlas à Ouarzazate"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -241,10 +196,10 @@ const Rabat = () => {
                   </li>
                 </ul>
               </div>
-              <div className="rounded-xl overflow-hidden shadow-lg">
+              <div className="city-article-photo rounded-xl overflow-hidden shadow-lg">
                 <ArticleImage
-                  src="https://images.unsplash.com/photo-1533928298208-27ff66555d8d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80" 
-                  alt="Acteurs marocains" 
+                  src="/photos/ayouch.jpg"
+                  alt="Nabil Ayouch"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -269,8 +224,8 @@ const Rabat = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-12">
               <div className="rounded-xl overflow-hidden">
                 <ArticleImage
-                  src="https://images.unsplash.com/photo-1551038247-3d9af20df552?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80" 
-                  alt="Tour Hassan Rabat" 
+                  src="/photos/tower.jpg"
+                  alt="La tour Hassan à Rabat"
                   className="w-full h-64 object-cover"
                 />
                 <div className="bg-morocco-blue p-6">
@@ -285,8 +240,8 @@ const Rabat = () => {
               
               <div className="rounded-xl overflow-hidden">
                 <ArticleImage
-                  src="https://images.unsplash.com/photo-1503676382389-4809596d5290?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80" 
-                  alt="Kasbah des Oudayas" 
+                  src="/photos/kasbah.jpg"
+                  alt="Entrée fortifiée de la kasbah des Oudayas"
                   className="w-full h-64 object-cover"
                 />
                 <div className="bg-morocco-sand p-6">
@@ -302,150 +257,9 @@ const Rabat = () => {
           </div>
         </div>
       </section>
-      
-      <InteractiveSection
-        title="Art de la Calligraphie"
-        subtitle="Expérimentez l'élégance de l'écriture arabe à travers une animation interactive"
-        className="bg-morocco-blue/10"
-      >
-        <div className="bg-white rounded-xl shadow-lg p-6 md:p-8">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            <div className="lg:col-span-2">
-              <h3 className="font-serif text-2xl font-semibold mb-4 text-morocco-blue">
-                La Poésie des Lettres Arabes
-              </h3>
-              <p className="text-gray-700 mb-4">
-                La calligraphie arabe est un art majeur dans la culture islamique. À Rabat, de nombreux artisans perpétuent cette tradition millénaire qui transforme l'écriture en œuvre d'art.
-              </p>
-              <p className="text-gray-700 mb-4">
-                Chaque lettre possède sa propre personnalité et symbolique. Leur forme et leur mouvement sont chorégraphiés selon des règles précises qui confèrent une harmonie visuelle aux textes sacrés et poétiques.
-              </p>
-              
-              <div className="bg-gray-50 rounded-lg p-6 mb-6 relative h-48 overflow-hidden">
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="relative w-full max-w-sm mx-auto">
-                    <div className="flex space-x-8 justify-center">
-                      {arabicLetters.map((item) => (
-                        <button type="button" aria-label={item.name} aria-pressed={activeLetter === item.letter}
-                          key={item.letter}
-                          className="text-center cursor-pointer transform transition-all duration-300 hover:scale-125"
-                          onClick={() => setActiveLetter(item.letter)}
-                          onFocus={() => setActiveLetter(item.letter)}
-                          onMouseEnter={() => setActiveLetter(item.letter)}
-                        >
-                          <div 
-                            className={`text-6xl mb-2 ${activeLetter === item.letter ? 'text-[' + item.color + ']' : 'text-gray-800'}`}
-                            style={{ color: activeLetter === item.letter ? item.color : '' }}
-                          >
-                            {item.letter}
-                          </div>
-                          <div className={`text-xs ${activeLetter === item.letter ? 'opacity-100' : 'opacity-0'} transition-opacity duration-300`}>
-                            {item.name}
-                          </div>
-                        </button>
-                      ))}
-                    </div>
-                    
-                    {activeLetter && (
-                      <div className="absolute -bottom-2 left-0 right-0 bg-white/80 backdrop-blur-sm p-2 rounded text-center text-sm animate-fade-in">
-                        {arabicLetters.find(item => item.letter === activeLetter)?.meaning}
-                      </div>
-                    )}
-                  </div>
-                </div>
-              </div>
-              
-              <div className="bg-gray-50 rounded-lg p-4 mb-6">
-                <h4 className="font-semibold mb-4 text-morocco-blue">Démonstration calligraphique</h4>
-                
-                <div className="relative h-20 bg-white rounded border border-gray-200 mb-4 overflow-hidden">
-                  <div 
-                    className="absolute top-0 left-0 h-full bg-morocco-blue/20 transition-all duration-50"
-                    style={{ width: `${animationProgress}%` }}
-                  />
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <p className="text-2xl font-arabic text-morocco-blue">
-                      {animationProgress > 10 ? "ر" : ""}
-                      {animationProgress > 30 ? "ب" : ""}
-                      {animationProgress > 50 ? "ا" : ""}
-                      {animationProgress > 70 ? "ط" : ""}
-                    </p>
-                  </div>
-                </div>
-                
-                <div className="flex justify-center space-x-4">
-                  {!isAnimating ? (
-                    <Button 
-                      onClick={startAnimation}
-                      className="bg-morocco-blue hover:bg-morocco-blue/90 flex items-center gap-2"
-                    >
-                      <Play size={16} /> Animer "Rabat"
-                    </Button>
-                  ) : (
-                    <Button 
-                      onClick={() => setIsAnimating(false)}
-                      variant="outline"
-                      className="border-morocco-blue text-morocco-blue hover:bg-morocco-blue/10 flex items-center gap-2"
-                    >
-                      <PauseCircle size={16} /> Pause
-                    </Button>
-                  )}
-                </div>
-              </div>
-            </div>
-            
-            <div className="bg-gray-50 rounded-xl overflow-hidden shadow-md">
-              <div className="p-6">
-                <h4 className="font-serif text-lg font-semibold mb-3 text-morocco-blue">
-                  Styles Calligraphiques
-                </h4>
-                <div className="space-y-4">
-                  <div className="bg-white rounded-lg p-4 shadow-sm">
-                    <div className="font-semibold mb-1 text-sm">Naskh</div>
-                    <div className="h-12 flex items-center justify-center">
-                      <p className="text-2xl font-arabic">بسم الله</p>
-                    </div>
-                    <p className="text-xs text-gray-600 mt-2">
-                      Style clair et lisible utilisé pour les manuscrits du Coran
-                    </p>
-                  </div>
-                  
-                  <div className="bg-white rounded-lg p-4 shadow-sm">
-                    <div className="font-semibold mb-1 text-sm">Diwani</div>
-                    <div className="h-12 flex items-center justify-center">
-                      <p className="text-2xl font-arabic italic">محمد</p>
-                    </div>
-                    <p className="text-xs text-gray-600 mt-2">
-                      Style ornemental développé pendant l'Empire ottoman
-                    </p>
-                  </div>
-                  
-                  <div className="bg-white rounded-lg p-4 shadow-sm">
-                    <div className="font-semibold mb-1 text-sm">Thuluth</div>
-                    <div className="h-12 flex items-center justify-center">
-                      <p className="text-2xl font-arabic font-bold">الله</p>
-                    </div>
-                    <p className="text-xs text-gray-600 mt-2">
-                      Style majestueux aux lignes allongées et courbes gracieuses
-                    </p>
-                  </div>
-                  
-                  <div className="bg-white rounded-lg p-4 shadow-sm">
-                    <div className="font-semibold mb-1 text-sm">Maghribi</div>
-                    <div className="h-12 flex items-center justify-center">
-                      <p className="text-2xl font-arabic">المغرب</p>
-                    </div>
-                    <p className="text-xs text-gray-600 mt-2">
-                      Style développé en Afrique du Nord avec des courbes distinctives
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </InteractiveSection>
-      
+
+      {/* Le même cadre d’atelier délègue la règle de jeu au composant de cette ville. */}
+      <CityWorkshop city="rabat" />
       <CityNext city="rabat" />
       </main>
       <Footer />

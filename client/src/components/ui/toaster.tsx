@@ -1,3 +1,4 @@
+/* S’abonne à useToast et transforme les notifications en composants affichés. */
 import { useToast } from "@/hooks/use-toast"
 import {
   Toast,

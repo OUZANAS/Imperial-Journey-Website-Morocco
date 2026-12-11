@@ -1,3 +1,4 @@
+/* Associe une fenêtre modale à son déclencheur, sa superposition et sa fermeture. */
 import * as React from "react"
 import * as DialogPrimitive from "@radix-ui/react-dialog"
 import { X } from "lucide-react"

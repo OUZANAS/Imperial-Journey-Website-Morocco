@@ -1,3 +1,4 @@
+/* Les groupes de liens reprennent les données de navigation ; les crédits ouvrent un document HTML autonome. */
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import SiteBrand from "./SiteBrand";
@@ -38,6 +39,7 @@ const Footer = () => (
       </nav>
       <div className="footer-note">
         <span>© {new Date().getFullYear()} Voyage impérial</span>
+        <a href="/credits-photos.html">Crédits des images</a>
         <span>Projet culturel et académique</span>
       </div>
     </div>

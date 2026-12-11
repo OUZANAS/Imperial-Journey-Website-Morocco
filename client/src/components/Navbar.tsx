@@ -4,6 +4,7 @@ import { ArrowUpRight, BookOpen, ChevronDown, Menu, X } from "lucide-react";
 import SiteBrand from "./SiteBrand";
 import { cities, culture } from "./navigation";
 
+// Les menus déroulants reprennent les mêmes destinations que les liens du pied de page.
 const groups = [
   { id: "villes", label: "Villes", links: cities },
   { id: "culture", label: "Culture", links: culture },
@@ -16,6 +17,7 @@ const Navbar = () => {
   const navRef = useRef<HTMLElement>(null);
   const mobileToggle = useRef<HTMLButtonElement>(null);
 
+  // Un lien choisi ou une sortie du menu ferme aussi bien le sous-menu que la navigation mobile.
   const closeMenus = () => {
     setSection("");
     setMobileOpen(false);
@@ -24,6 +26,7 @@ const Navbar = () => {
   useEffect(() => {
     if (!section && !mobileOpen) return;
 
+    // La référence distingue un clic dans la navigation d’un clic extérieur ; l’écoute cesse à la fermeture.
     const dismissOutside = (event: PointerEvent) => {
       if (navRef.current?.contains(event.target as Node)) return;
       setSection("");

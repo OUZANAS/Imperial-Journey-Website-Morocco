@@ -1,3 +1,4 @@
+/* Accueil : les cartes sont construites à partir des villes et des dossiers culturels partagés. */
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import Navbar from "@/components/Navbar";
@@ -7,6 +8,12 @@ import EditorialPhoto from "@/components/EditorialPhoto";
 import { cityStories } from "@/components/cityStories";
 import { culture } from "@/components/navigation";
 
+const culturePhotos: Record<string, string> = {
+  "/arts": "/photos/zellige.jpg",
+  "/music": "/photos/musiclive.jpg",
+  "/cinema": "/photos/cinema.jpg",
+};
+
 export default function Index() {
   return (
     <>
@@ -14,7 +21,7 @@ export default function Index() {
       <main className="editorial-page">
         <div className="editorial-wrap">
           <EditorialHeader label="Carnet culturel du Maroc" title="Quatre villes, un Maroc impérial"
-            image={cityStories.marrakech.image} action={{ to: "/circuit", label: "Découvrir le circuit" }}>
+            image={{ src: "/photos/cover.jpg", caption: "Vue illustrée des toits d’une médina marocaine" }} action={{ to: "/circuit", label: "Découvrir le circuit" }}>
             De la médina de Fès aux places de Marrakech, découvrez les villes impériales à travers leur patrimoine, leurs arts et leurs traditions.
           </EditorialHeader>
           <section className="editorial-section" aria-labelledby="home-cities">
@@ -37,9 +44,12 @@ export default function Index() {
             <h2 id="home-culture">Les gestes, les sons, les images</h2>
             <div className="editorial-grid culture-grid">
               {culture.map(({ label, to, detail }) => (
-                <Link key={to} to={to} className="editorial-card editorial-card-body">
-                  <h3>{label}</h3><p>{detail}</p>
-                  <span className="editorial-link">Lire le dossier <ArrowUpRight size={15} aria-hidden="true" /></span>
+                <Link key={to} to={to} className="editorial-card">
+                  <EditorialPhoto src={culturePhotos[to]} />
+                  <div className="editorial-card-body">
+                    <h3>{label}</h3><p>{detail}</p>
+                    <span className="editorial-link">Lire le dossier <ArrowUpRight size={15} aria-hidden="true" /></span>
+                  </div>
                 </Link>
               ))}
             </div>

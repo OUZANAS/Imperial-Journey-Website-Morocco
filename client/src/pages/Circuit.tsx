@@ -5,6 +5,7 @@ import Footer from "@/components/Footer";
 import { EditorialHeader } from "@/components/EditorialHeader";
 import "./circuit.css";
 
+// L’ordre du tableau est l’itinéraire proposé. Les coordonnées servent au dessin de la carte.
 const presetRoute = [
   {
     id: "fes",
@@ -56,6 +57,7 @@ const points = presetRoute.map(({ coordinates }) => ({
 export default function Circuit() {
   const [selected, setSelected] = useState(0);
   const [playing, setPlaying] = useState(false);
+  // Le même index pilote le bouton actif, la marque sur la carte et la fiche descriptive.
   const activeCity = presetRoute[selected];
 
   useEffect(() => {
@@ -68,10 +70,12 @@ export default function Circuit() {
     const stop = (event: MediaQueryListEvent) => {
       if (event.matches) setPlaying(false);
     };
+    // Le modulo ramène la lecture de la dernière ville à la première après 2,8 secondes.
     const timer = window.setInterval(() => {
       setSelected((index) => (index + 1) % presetRoute.length);
     }, 2800);
     motion.addEventListener("change", stop);
+    // À la pause ou au démontage, retirer à la fois la minuterie et l’écoute de la préférence de mouvement.
     return () => {
       window.clearInterval(timer);
       motion.removeEventListener("change", stop);
@@ -82,7 +86,8 @@ export default function Circuit() {
     <>
       <Navbar />
       <main className="editorial-wrap editorial-page">
-        <EditorialHeader label="Itinéraire de découverte · aperçu" title="Le circuit impérial"
+        <EditorialHeader image={{ src: "/photos/circuit.jpg", caption: "La route du col du Tizi n’Tichka" }}
+          label="Itinéraire de découverte · aperçu" title="Le circuit impérial"
           action={{ to: "#etapes", label: "Voir les étapes" }}>
           Explorez un itinéraire prédéfini de Fès à Marrakech. L’optimisation personnalisée sera disponible dans une prochaine phase.
         </EditorialHeader>

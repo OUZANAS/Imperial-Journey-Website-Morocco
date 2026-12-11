@@ -56,11 +56,11 @@ The planned optimizer holds the departure city fixed, tries all orders of the ot
 ## UI refresh
 
 - The homepage introduces the four city pages, three cultural dossiers and the circuit. The shared header and footer use one set of navigation destinations. All public route URLs are retained.
-- `EditorialHeader.tsx`, `EditorialPhoto.tsx`, and `CityDetails.tsx` provide the repeated page structure. `editorial.css` sets layout and city accents, and the four lead photographs are bundled with credits. Some legacy in-page media and the web fonts still use third-party services.
+- `EditorialHeader.tsx`, `EditorialPhoto.tsx`, and `CityDetails.tsx` provide the repeated page structure. `editorial.css` sets layout and city accents, and local photographs are bundled in two sizes with a source and license register at /credits-photos.html. The home cover is an original generated illustration. Video embeds and web fonts use third-party services.
 - `Circuit.tsx` presents the preset itinerary. The map and timeline read the same array. `Collection.tsx` filters 14 attraction entries with local React state. Neither preview requires a backend call.
-- Phase 1 emphasized animation on the homepage, used a rotating preset chart for Circuit and presented mock badges in Collection. The refresh makes the first screen readable immediately, provides a selectable timeline, and shows the actual catalog results. Cultural tabs and the city demonstrations remain available.
+- Phase 1 emphasized animation on the homepage, used a rotating preset chart for Circuit and presented mock badges in Collection. The refresh makes the first screen readable immediately, provides a selectable timeline, and shows the actual catalog results. Each city header links directly to its playable workshop at `#atelier`. Visitors rotate zellige tiles in Fès, exchange fragments of Bab Mansour in Meknès, spell Rabat in Arabic, and compose a three-note perfume in Marrakech. Each workshop offers a hint, replay, and a link onward.
 
-See the [French defense guide](docs/DEFENSE.md), [photo credits](docs/PHOTOS.md), and [Phase 1 audit](docs/AUDIT.md).
+See the [current code audit](docs/AUDIT-ACTUEL.md), [technical presentation PDF](docs/GUIDE-TECHNIQUE.pdf), [French defense guide](docs/DEFENSE.md), [photo credits](docs/PHOTOS.md), and [Phase 1 audit](docs/AUDIT.md).
 
 The refresh was verified in Chrome at 1440 px and 390 px across the 11 public routes and the catch-all. Checks covered direct loading, navigation, tab selection and keyboard arrows, circuit selection and playback, journal search, filters and reset, the Meknès puzzle selectors, the Marrakech perfume panel, reduced-motion calligraphy, and the local photo fallback. Third-party requests were blocked in the browser checks, so those checks do not confirm remote fonts, legacy photos, or video playback.
 

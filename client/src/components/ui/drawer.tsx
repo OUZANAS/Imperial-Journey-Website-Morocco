@@ -1,3 +1,4 @@
+/* Compose un panneau coulissant avec les primitives de Vaul. */
 import * as React from "react"
 import { Drawer as DrawerPrimitive } from "vaul"
 

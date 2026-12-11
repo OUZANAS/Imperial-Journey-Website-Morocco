@@ -1,3 +1,4 @@
+/* Affiche un contenu positionné relativement à son déclencheur. */
 import * as React from "react"
 import * as PopoverPrimitive from "@radix-ui/react-popover"
 

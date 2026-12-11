@@ -1,3 +1,4 @@
+/* Configure le calendrier DayPicker et ses commandes de changement de mois. */
 import * as React from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { DayPicker } from "react-day-picker";

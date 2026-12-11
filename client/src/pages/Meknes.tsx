@@ -1,127 +1,13 @@
-
-import React, { useState } from "react";
+/* Meknès présente les monuments, puis le puzzle qui permet de recomposer la façade de Bab Mansour. */
 import ArticleImage from "@/components/ArticleImage";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import CityWorkshop from "@/components/games/CityWorkshop";
 import { CityIntro, CityNext } from "@/components/CityDetails";
 import InteractiveSection from "@/components/InteractiveSection";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { MoveHorizontal } from "lucide-react";
-
-interface DraggableItemProps {
-  id: string;
-  children: React.ReactNode;
-  onDragStart: (e: React.DragEvent, id: string) => void;
-}
-
-const DraggableItem: React.FC<DraggableItemProps> = ({ id, children, onDragStart }) => {
-  return (
-    <div
-      draggable
-      onDragStart={(e) => onDragStart(e, id)}
-      className="p-3 bg-white border border-morocco-ochre/50 rounded-lg shadow-sm cursor-move flex items-center justify-center transition-all hover:shadow-md"
-    >
-      {children}
-    </div>
-  );
-};
-
-interface DropZoneProps {
-  id: string;
-  onDrop: (e: React.DragEvent, zoneId: string) => void;
-  onDragOver: (e: React.DragEvent) => void;
-  children?: React.ReactNode;
-  isCorrect: boolean;
-  hasItem: boolean;
-}
-
-const DropZone: React.FC<DropZoneProps> = ({ id, onDrop, onDragOver, children, isCorrect, hasItem }) => {
-  return (
-    <div
-      onDrop={(e) => onDrop(e, id)}
-      onDragOver={onDragOver}
-      className={`border-2 border-dashed rounded-lg p-4 min-h-[100px] flex items-center justify-center transition-colors
-        ${hasItem ? 'border-solid' : 'border-dashed'} 
-        ${hasItem && isCorrect ? 'bg-green-100 border-green-500' : ''} 
-        ${hasItem && !isCorrect ? 'bg-red-100 border-red-500' : ''} 
-        ${!hasItem ? 'bg-gray-50 border-gray-300' : ''}`}
-    >
-      {children || (
-        <p className="text-gray-500 text-center text-sm">
-          {hasItem ? "" : "Déposez un élément ici"}
-        </p>
-      )}
-    </div>
-  );
-};
 
 const Meknes = () => {
-  const [draggedItems, setDraggedItems] = useState<Record<string, string>>({});
-
-  const correctPlacements = {
-    "zone1": "item1", // Dôme
-    "zone2": "item3", // Porte
-    "zone3": "item2", // Arcades
-    "zone4": "item4", // Mosaïque
-  };
-
-  const score = Object.entries(correctPlacements).filter(([zone, item]) => draggedItems[zone] === item).length;
-
-  const handleDragStart = (e: React.DragEvent, id: string) => {
-    e.dataTransfer.setData('text/plain', id);
-  };
-
-  const handleDragOver = (e: React.DragEvent) => {
-    e.preventDefault();
-  };
-
-  const placeItem = (zoneId: string, itemId: string) => {
-    
-    // Remove item from previous zone if it exists
-    const updatedItems = { ...draggedItems };
-    Object.keys(updatedItems).forEach(key => {
-      if (updatedItems[key] === itemId) {
-        delete updatedItems[key];
-      }
-    });
-    
-    // Add to new zone
-    if (itemId) updatedItems[zoneId] = itemId;
-    else delete updatedItems[zoneId];
-    setDraggedItems(updatedItems);
-    
-  };
-
-  const handleDrop = (event: React.DragEvent, zoneId: string) => {
-    event.preventDefault();
-    const itemId = event.dataTransfer.getData("text/plain");
-    if (Object.values(correctPlacements).includes(itemId)) placeItem(zoneId, itemId);
-  };
-
-  const isZoneCorrect = (zoneId: string) => {
-    const itemInZone = draggedItems[zoneId];
-    return itemInZone && correctPlacements[zoneId as keyof typeof correctPlacements] === itemInZone;
-  };
-
-  const hasItem = (zoneId: string) => {
-    return Boolean(draggedItems[zoneId]);
-  };
-
-  const getItemInZone = (zoneId: string) => {
-    const itemId = draggedItems[zoneId];
-    if (itemId === "item1") return <div className="w-16 h-16 bg-morocco-ochre rounded-full"></div>;
-    if (itemId === "item2") return <div className="w-16 h-16 flex justify-between"><div className="w-3 h-full bg-morocco-ochre"></div><div className="w-3 h-full bg-morocco-ochre"></div><div className="w-3 h-full bg-morocco-ochre"></div></div>;
-    if (itemId === "item3") return <div className="w-16 h-16 border-4 border-morocco-ochre rounded-t-xl"></div>;
-    if (itemId === "item4") return <div className="w-16 h-16 bg-morocco-ochre grid grid-cols-4 grid-rows-4 gap-0.5 p-1">{Array(16).fill(0).map((_, i) => <div key={i} className="bg-white"></div>)}</div>;
-    return null;
-  };
-
-  const resetGame = () => {
-    setDraggedItems({});
-  };
-
   return (
     <>
       <Navbar />
@@ -201,6 +87,7 @@ const Meknes = () => {
       >
 
 
+        {/* La valeur de chaque déclencheur correspond au panneau de même valeur ; Radix gère le clavier. */}
         <Tabs defaultValue="bab-mansour" className="w-full">
           <TabsList className="grid w-full grid-cols-3 mb-8">
             <TabsTrigger value="bab-mansour">Bab Mansour</TabsTrigger>
@@ -235,10 +122,10 @@ const Meknes = () => {
                   </li>
                 </ul>
               </div>
-              <div className="rounded-xl overflow-hidden shadow-lg">
+              <div className="city-article-photo rounded-xl overflow-hidden shadow-lg">
                 <ArticleImage
-                  src="https://images.unsplash.com/photo-1466721591366-2d5fba72006d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80" 
-                  alt="Bab Mansour" 
+                  src="/photos/meknes.jpg"
+                  alt="La porte Bab Mansour à Meknès"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -272,10 +159,10 @@ const Meknes = () => {
                   </li>
                 </ul>
               </div>
-              <div className="rounded-xl overflow-hidden shadow-lg">
+              <div className="city-article-photo rounded-xl overflow-hidden shadow-lg">
                 <ArticleImage
-                  src="https://images.unsplash.com/photo-1532453288350-76a6e8d563f3?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80" 
-                  alt="Greniers de Heri Souani" 
+                  src="/photos/granary.jpg"
+                  alt="Les arches du complexe royal de Meknès"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -309,10 +196,10 @@ const Meknes = () => {
                   </li>
                 </ul>
               </div>
-              <div className="rounded-xl overflow-hidden shadow-lg">
+              <div className="city-article-photo rounded-xl overflow-hidden shadow-lg">
                 <ArticleImage
-                  src="https://images.unsplash.com/photo-1519125323398-675f0ddb6308?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80" 
-                  alt="Médina de Meknès" 
+                  src="/photos/medina.jpg"
+                  alt="Une ruelle de la médina de Meknès"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -320,129 +207,9 @@ const Meknes = () => {
           </TabsContent>
         </Tabs>
       </InteractiveSection>
-      
-      
-      <InteractiveSection
-        title="Jeu: Reconstruisez Bab Mansour"
-        subtitle="Testez vos connaissances architecturales en plaçant les éléments au bon endroit"
-        className="bg-morocco-sand/10"
-      >
-        <div className="bg-white rounded-xl shadow-lg p-6 md:p-8">
-          <div className="mb-6 max-w-2xl mx-auto">
-            <div className="flex justify-between items-center mb-4">
-              <div className="font-medium" role="status">Score: {score}/4</div>
-              <Button 
-                variant="outline" 
-                onClick={resetGame}
-                className="text-morocco-ochre border-morocco-ochre"
-              >
-                Réinitialiser
-              </Button>
-            </div>
-            
-            {score === 4 && (
-              <div className="bg-green-100 border border-green-500 text-green-700 p-4 rounded-lg mb-4 flex items-center justify-center">
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-                Félicitations ! Vous avez correctement reconstruit Bab Mansour !
-              </div>
-            )}
-            
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-              <div>
-                <h3 className="font-serif text-lg font-semibold mb-3 text-morocco-ochre">Éléments à placer</h3>
-                <div className="bg-gray-50 p-4 rounded-lg">
-                  <div className="grid grid-cols-2 gap-4">
-                    {!Object.values(draggedItems).includes("item1") && (
-                      <DraggableItem id="item1" onDragStart={handleDragStart}>
-                        <div className="w-16 h-16 bg-morocco-ochre rounded-full"></div>
-                        <span className="ml-2">Dôme</span>
-                      </DraggableItem>
-                    )}
-                    {!Object.values(draggedItems).includes("item2") && (
-                      <DraggableItem id="item2" onDragStart={handleDragStart}>
-                        <div className="w-16 h-16 flex justify-between">
-                          <div className="w-3 h-full bg-morocco-ochre"></div>
-                          <div className="w-3 h-full bg-morocco-ochre"></div>
-                          <div className="w-3 h-full bg-morocco-ochre"></div>
-                        </div>
-                        <span className="ml-2">Arcades</span>
-                      </DraggableItem>
-                    )}
-                    {!Object.values(draggedItems).includes("item3") && (
-                      <DraggableItem id="item3" onDragStart={handleDragStart}>
-                        <div className="w-16 h-16 border-4 border-morocco-ochre rounded-t-xl"></div>
-                        <span className="ml-2">Porte</span>
-                      </DraggableItem>
-                    )}
-                    {!Object.values(draggedItems).includes("item4") && (
-                      <DraggableItem id="item4" onDragStart={handleDragStart}>
-                        <div className="w-16 h-16 bg-morocco-ochre grid grid-cols-4 grid-rows-4 gap-0.5 p-1">
-                          {Array(16).fill(0).map((_, i) => (
-                            <div key={i} className="bg-white"></div>
-                          ))}
-                        </div>
-                        <span className="ml-2">Mosaïque</span>
-                      </DraggableItem>
-                    )}
-                  </div>
-                </div>
-                
-                <div className="mt-6">
-                  <h3 className="font-serif text-lg font-semibold mb-3 text-morocco-ochre">Instructions</h3>
-                  <p className="text-gray-700 text-sm mb-2">
-                    Faites glisser les éléments vers les zones ou choisissez un élément dans la liste de chaque zone.
-                  </p>
-                  <ul className="text-sm text-gray-700 space-y-1">
-                    <li className="flex items-center">
-                      <span className="text-morocco-ochre mr-2">•</span>
-                      Le dôme se place au sommet
-                    </li>
-                    <li className="flex items-center">
-                      <span className="text-morocco-ochre mr-2">•</span>
-                      La mosaïque décore les façades
-                    </li>
-                    <li className="flex items-center">
-                      <span className="text-morocco-ochre mr-2">•</span>
-                      Les arcades soutiennent la structure
-                    </li>
-                    <li className="flex items-center">
-                      <span className="text-morocco-ochre mr-2">•</span>
-                      La porte est l'élément central
-                    </li>
-                  </ul>
-                </div>
-              </div>
-              
-              <div>
-                <h3 className="font-serif text-lg font-semibold mb-3 text-morocco-ochre">Bab Mansour</h3>
-                <div className="border border-morocco-ochre/50 rounded-lg p-4 bg-gray-50">
-                  <div className="grid grid-rows-4 gap-4">
-                    {["zone1", "zone4", "zone2", "zone3"].map((zone) => (
-                      <div key={zone}>
-                        <DropZone id={zone} onDrop={handleDrop} onDragOver={handleDragOver}
-                          isCorrect={isZoneCorrect(zone)} hasItem={hasItem(zone)}>
-                          {getItemInZone(zone)}
-                        </DropZone>
-                        <select className="w-full p-2 border rounded mt-2" aria-label={`Élément de la zone ${zone.slice(-1)}`}
-                          value={draggedItems[zone] ?? ""} onChange={(event) => placeItem(zone, event.target.value)}>
-                          <option value="">Choisir un élément</option>
-                          <option value="item1">Dôme</option>
-                          <option value="item2">Arcades</option>
-                          <option value="item3">Porte</option>
-                          <option value="item4">Mosaïque</option>
-                        </select>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </InteractiveSection>
-      
+
+      {/* Le même cadre d’atelier délègue la règle de jeu au composant de cette ville. */}
+      <CityWorkshop city="meknes" />
       <CityNext city="meknes" />
       </main>
       <Footer />

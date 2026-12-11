@@ -1,4 +1,4 @@
-
+/* Un changement de clé relance la transition ; le nettoyage annule le délai en attente. */
 import React, { useEffect, useState } from "react";
 
 interface FadeTransitionProps {

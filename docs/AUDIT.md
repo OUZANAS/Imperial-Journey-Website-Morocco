@@ -1,5 +1,7 @@
 # Repository audit
 
+Historical Phase 1 baseline. For the current working implementation, see the [code audit](AUDIT-ACTUEL.md) and [presentation PDF](GUIDE-TECHNIQUE.pdf).
+
 Baseline: `main` at `0b46a16` (Refactor: Use ParallaxBackground component). The fresh checkout was clean, and `main` was the only advertised remote branch. The baseline has 100 tracked files. No official course guide was identified in the checkout, its document history, or the accessible project files. The migration brief governs this phase.
 
 ## Current architecture and features

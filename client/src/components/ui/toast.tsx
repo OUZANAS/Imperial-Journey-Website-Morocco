@@ -1,3 +1,4 @@
+/* Définit les primitives visuelles d’une notification, de son action et de sa fermeture. */
 import * as React from "react"
 import * as ToastPrimitives from "@radix-ui/react-toast"
 import { cva, type VariantProps } from "class-variance-authority"

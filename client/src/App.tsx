@@ -18,12 +18,20 @@ import Circuit from "./pages/Circuit";
 import About from "./pages/About";
 import Collection from "./pages/Collection";
 
+// Un seul client de cache est partagé entre les rendus du fournisseur React Query.
 const queryClient = new QueryClient();
 
 const SiteRoutes = () => {
   const { pathname, hash } = useLocation();
+  // Après une navigation vers #atelier, le jeu existe dans le DOM et peut recevoir le focus.
   useEffect(() => {
-    if (!hash) window.scrollTo({ top: 0, behavior: "instant" });
+    if (hash === "#atelier") {
+      const atelier = document.getElementById("atelier");
+      atelier?.focus({ preventScroll: true });
+      atelier?.scrollIntoView({ block: "start" });
+    } else if (!hash) {
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
   }, [pathname, hash]);
 
   return (
@@ -45,6 +53,7 @@ const SiteRoutes = () => {
   );
 };
 
+// Ces fournisseurs enveloppent toutes les routes ; les pages partagent les mêmes outils d’interface.
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>

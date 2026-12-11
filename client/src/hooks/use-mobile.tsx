@@ -1,3 +1,4 @@
+/* Suit le franchissement du seuil mobile de 768 pixels et libère son écoute à la destruction du composant. */
 import * as React from "react"
 
 const MOBILE_BREAKPOINT = 768

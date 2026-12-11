@@ -1,3 +1,4 @@
+/* Assemble le dialogue de confirmation, son titre et les actions de validation ou d’annulation. */
 import * as React from "react"
 import * as AlertDialogPrimitive from "@radix-ui/react-alert-dialog"
 

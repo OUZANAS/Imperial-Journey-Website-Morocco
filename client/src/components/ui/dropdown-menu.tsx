@@ -1,3 +1,4 @@
+/* Encapsule les entrées, groupes et sous-menus du menu déroulant Radix. */
 import * as React from "react"
 import * as DropdownMenuPrimitive from "@radix-ui/react-dropdown-menu"
 import { Check, ChevronRight, Circle } from "lucide-react"

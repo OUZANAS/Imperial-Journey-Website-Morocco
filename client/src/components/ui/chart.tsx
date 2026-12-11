@@ -1,3 +1,4 @@
+/* Relie une configuration de séries aux couleurs, légendes et infobulles de Recharts. */
 import * as React from "react"
 import * as RechartsPrimitive from "recharts"
 

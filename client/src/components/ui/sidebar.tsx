@@ -1,3 +1,4 @@
+/* Partage l’ouverture de la barre latérale par contexte et adapte ses commandes au mobile. */
 import * as React from "react"
 import { Slot } from "@radix-ui/react-slot"
 import { VariantProps, cva } from "class-variance-authority"

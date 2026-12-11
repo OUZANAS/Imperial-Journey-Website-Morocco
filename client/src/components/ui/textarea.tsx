@@ -1,3 +1,4 @@
+/* Transmet les propriétés du champ multiligne et la référence à l’élément HTML. */
 import * as React from "react"
 
 import { cn } from "@/lib/utils"

@@ -1,14 +1,16 @@
+/* Entête éditorial : met à jour le titre de l’onglet et distingue un lien de page d’une ancre du document. */
 import { Link } from "react-router-dom";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { useEffect, type ReactNode } from "react";
 import EditorialPhoto from "./EditorialPhoto";
 
-export function EditorialHeader({ label, title, children, image, action }: {
+export function EditorialHeader({ label, title, children, image, action, secondaryAction }: {
   label: string;
   title: string;
   children: ReactNode;
   image?: { src: string; caption?: string; credit?: string };
   action?: { to: string; label: string };
+  secondaryAction?: { href: string; label: string };
 }) {
   useEffect(() => {
     document.title = `${title} — Voyage impérial`;
@@ -25,6 +27,7 @@ export function EditorialHeader({ label, title, children, image, action }: {
         ) : (
           <Link to={action.to} className="site-action">{action.label} <ArrowUpRight size={17} aria-hidden="true" /></Link>
         ))}
+        {secondaryAction && <a className="city-workshop-link" href={secondaryAction.href}>{secondaryAction.label} <ArrowDown size={16} aria-hidden="true" /></a>}
       </div>
       {image && (
         <figure className="editorial-figure">

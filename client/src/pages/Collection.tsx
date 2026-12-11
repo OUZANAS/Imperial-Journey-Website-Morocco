@@ -5,6 +5,7 @@ import { EditorialHeader } from "@/components/EditorialHeader";
 import { cities } from "@/components/navigation";
 import "./collection.css";
 
+// Répertoire local : chaque identifiant stabilise la carte correspondante lors du filtrage.
 const attractions = [
   {
     id: 1,
@@ -106,7 +107,9 @@ const attractions = [
   },
 ];
 
+// Set élimine les doublons afin que chaque catégorie apparaisse une seule fois dans la liste.
 const categories = [...new Set(attractions.map((entry) => entry.category))];
+// NFD sépare les accents de leurs lettres ; retirer les diacritiques rapproche « médersa » et « medersa ».
 const searchText = (value: string) => value.trim().toLocaleLowerCase("fr").normalize("NFD").replace(/\p{Diacritic}/gu, "");
 
 export default function Collection() {
@@ -114,12 +117,14 @@ export default function Collection() {
   const [city, setCity] = useState("");
   const [category, setCategory] = useState("");
   const keyword = searchText(query);
+  // Une entrée doit satisfaire tous les filtres actifs. Le texte porte sur son nom et sa description.
   const results = attractions.filter((entry) =>
     (!city || entry.city === city) &&
     (!category || entry.category === category) &&
     searchText(`${entry.name} ${entry.description}`).includes(keyword)
   );
 
+  // Les chaînes vides désactivent les trois filtres ; le rendu suivant retrouve tout le répertoire.
   const reset = () => {
     setQuery("");
     setCity("");
@@ -130,7 +135,8 @@ export default function Collection() {
     <>
       <Navbar />
       <main className="editorial-wrap editorial-page">
-        <EditorialHeader label="Carnet de voyage · aperçu" title="Les lieux à découvrir"
+        <EditorialHeader image={{ src: "/photos/collection.jpg", caption: "La galerie couverte du souk Semmarine à Marrakech" }}
+          label="Carnet de voyage · aperçu" title="Les lieux à découvrir"
           action={{ to: "#repertoire", label: "Consulter le répertoire" }}>
           Repérez les monuments et les expériences qui vous intéressent. La sauvegarde des visites sera disponible dans une prochaine phase.
         </EditorialHeader>

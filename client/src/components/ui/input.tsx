@@ -1,3 +1,4 @@
+/* Transmet les attributs du champ HTML et lui applique les styles de saisie partagés. */
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
