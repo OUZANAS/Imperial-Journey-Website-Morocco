@@ -1,3 +1,4 @@
+/* Relie l’état coché de la primitive à son indicateur visuel. */
 import * as React from "react"
 import * as CheckboxPrimitive from "@radix-ui/react-checkbox"
 import { Check } from "lucide-react"

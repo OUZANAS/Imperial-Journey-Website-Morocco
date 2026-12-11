@@ -1,4 +1,4 @@
-
+/* Calcule le décalage vertical du fond à partir du défilement relatif au conteneur et de la force choisie. */
 import React, { useEffect, useState, useRef } from "react";
 
 interface ParallaxBackgroundProps {

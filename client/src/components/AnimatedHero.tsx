@@ -1,4 +1,4 @@
-
+/* Ancienne introduction animée : compose un fond en parallaxe avec du texte et une action. */
 import React from "react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";

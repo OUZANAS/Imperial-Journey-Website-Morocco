@@ -1,3 +1,4 @@
+/* Le tableau cities définit aussi l’ordre pédagogique utilisé pour passer au prochain atelier. */
 export const cities = [
   { label: "Fès", to: "/fes", detail: "Médina et savoir-faire", accent: "fes" },
   { label: "Meknès", to: "/meknes", detail: "Portes et palais", accent: "meknes" },

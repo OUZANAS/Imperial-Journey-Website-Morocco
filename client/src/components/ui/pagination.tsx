@@ -1,3 +1,4 @@
+/* Compose les liens de pages et indique la page active au lecteur d’écran. */
 import * as React from "react"
 import { ChevronLeft, ChevronRight, MoreHorizontal } from "lucide-react"
 

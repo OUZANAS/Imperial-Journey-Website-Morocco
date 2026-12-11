@@ -1,11 +1,11 @@
-
+/* La palette d’épices change dans la page ; la composition du parfum dispose de son propre état dans l’atelier. */
 import React, { useState } from "react";
 import ArticleImage from "@/components/ArticleImage";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import CityWorkshop from "@/components/games/CityWorkshop";
 import { CityIntro, CityNext } from "@/components/CityDetails";
 import InteractiveSection from "@/components/InteractiveSection";
-import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 interface SpiceColorPickerProps {
@@ -31,7 +31,6 @@ const SpiceColorPicker: React.FC<SpiceColorPickerProps> = ({ colors, activeColor
 };
 
 const Marrakech = () => {
-  const [activePerfume, setActivePerfume] = useState<string | null>(null);
   const [spiceColor, setSpiceColor] = useState("#C53030");
   const backgroundColor = {
     "#C53030": "#FECACA",
@@ -39,18 +38,6 @@ const Marrakech = () => {
     "#047857": "#A7F3D0",
     "#1E40AF": "#BFDBFE",
   }[spiceColor] ?? "#FECACA";
-
-  const perfumes = [
-    { id: "rose", name: "Rose", description: "Floral et romantique, la rose est l'essence signature des parfums de Marrakech." },
-    { id: "orange", name: "Fleur d'Oranger", description: "Douce et délicate, apporte une fraîcheur printanière aux compositions." },
-    { id: "santal", name: "Bois de Santal", description: "Note de fond chaude et crémeuse, idéale pour les parfums orientaux." },
-    { id: "jasmin", name: "Jasmin", description: "Intensément floral, le jasmin est présent dans de nombreux parfums de luxe." },
-  ];
-
-  const handlePerfumeClick = (id: string) => {
-    setActivePerfume(id === activePerfume ? null : id);
-  };
-
 
   return (
     <>
@@ -130,6 +117,7 @@ const Marrakech = () => {
         subtitle="Une symphonie vivante de sons, de couleurs et de saveurs qui ne s'arrête jamais"
       >
 
+        {/* La valeur de chaque déclencheur correspond au panneau de même valeur ; Radix gère le clavier. */}
         <Tabs defaultValue="spectacles" className="w-full">
           <TabsList className="grid w-full grid-cols-3 mb-8">
             <TabsTrigger value="spectacles">Spectacles</TabsTrigger>
@@ -164,20 +152,20 @@ const Marrakech = () => {
                   </li>
                 </ul>
               </div>
-              <div className="rounded-xl overflow-hidden shadow-lg">
+              <div className="city-article-photo rounded-xl overflow-hidden shadow-lg">
                 <ArticleImage
-                  src="https://images.unsplash.com/photo-1465146344425-f00d5f5c8f07?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80" 
-                  alt="Spectacles sur Jemaa el-Fna" 
+                  src="/photos/marrakech.jpg"
+                  alt="La place Jemaa el-Fna à Marrakech"
                   className="w-full h-full object-cover"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8">
-              <div className="rounded-xl overflow-hidden shadow-lg">
+              <div className="city-article-photo rounded-xl overflow-hidden shadow-lg">
                 <ArticleImage
-                  src="https://images.unsplash.com/photo-1519110196045-43ad19b0c97e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80" 
-                  alt="Musiciens traditionnels" 
+                  src="/photos/musiclive.jpg"
+                  alt="Des musiciens gnaoua à Tanger"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -223,6 +211,7 @@ const Marrakech = () => {
                 </ul>
                 <div>
                   <h4 className="font-medium text-sm mb-2">Palette d'épices</h4>
+                  <ArticleImage src="/photos/spices.jpg" alt="Étal d’épices dans un marché de Marrakech" className="w-full h-48 object-cover rounded-lg" />
                   <SpiceColorPicker 
                     colors={["#C53030", "#B45309", "#047857", "#1E40AF"]}
                     activeColor={spiceColor}
@@ -247,10 +236,10 @@ const Marrakech = () => {
                   </div>
                 </div>
               </div>
-              <div className="rounded-xl overflow-hidden shadow-lg">
+              <div className="city-article-photo rounded-xl overflow-hidden shadow-lg">
                 <ArticleImage
-                  src="https://images.unsplash.com/photo-1579187707643-35646d22b596?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80" 
-                  alt="Cuisine de rue à Marrakech" 
+                  src="/photos/food.jpg"
+                  alt="Msemen et thé marocain"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -284,10 +273,10 @@ const Marrakech = () => {
                   </li>
                 </ul>
               </div>
-              <div className="rounded-xl overflow-hidden shadow-lg">
+              <div className="city-article-photo rounded-xl overflow-hidden shadow-lg">
                 <ArticleImage
-                  src="https://images.unsplash.com/photo-1560805966-c349181fca2e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80" 
-                  alt="Artisanat marocain" 
+                  src="/photos/craft.jpg"
+                  alt="Lanternes dans le souk de Marrakech"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -295,98 +284,9 @@ const Marrakech = () => {
           </TabsContent>
         </Tabs>
       </InteractiveSection>
-      
-      
-      <InteractiveSection
-        title="L'Art du Parfum"
-        subtitle="Découvrez les essences qui composent les fragrances emblématiques de Marrakech"
-        className="bg-morocco-red/10"
-      >
-        <div className="bg-white rounded-xl shadow-lg p-6 md:p-8">
-          <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
-            <div className="lg:col-span-3">
-              <h3 className="font-serif text-2xl font-semibold mb-4 text-morocco-red">
-                Les Parfumeurs de Marrakech
-              </h3>
-              <p className="text-gray-700 mb-4">
-                L'art du parfum est profondément enraciné dans la culture marocaine. Dans les souks de Marrakech, les parfumeurs traditionnels, appelés "attarine", créent des fragrances uniques à partir d'essences naturelles.
-              </p>
-              <p className="text-gray-700 mb-4">
-                De la rose de Dadès à l'ambre, en passant par le bois de cèdre et le musc, ces maîtres composent des parfums qui racontent des histoires et éveillent les sens.
-              </p>
-              
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 my-6">
-                {perfumes.map((perfume) => (
-                  <button type="button" aria-pressed={activePerfume === perfume.id}
-                    key={perfume.id}
-                    className={`rounded-lg p-4 cursor-pointer transition-all duration-300 
-                      ${activePerfume === perfume.id 
-                        ? "bg-morocco-red/10 border border-morocco-red shadow-md"
-                        : 'bg-gray-50 border border-gray-200 hover:bg-gray-100'}`}
-                    onClick={() => handlePerfumeClick(perfume.id)}
-                  >
-                    <div className="w-12 h-12 rounded-full mx-auto mb-2 flex items-center justify-center text-xl bg-morocco-red/10">
-                      ✿
-                    </div>
-                    <h4 className="text-center font-medium text-sm">
-                      {perfume.name}
-                    </h4>
-                  </button>
-                ))}
-              </div>
-              
-              {activePerfume && (
-                <div className="p-4 rounded-lg bg-morocco-red/10 border border-morocco-red/30 editorial-state mb-6">
-                  <h4 className="font-medium mb-2">
-                    {perfumes.find(p => p.id === activePerfume)?.name}
-                  </h4>
-                  <p className="text-sm text-gray-700">
-                    {perfumes.find(p => p.id === activePerfume)?.description}
-                  </p>
-                </div>
-              )}
-              
-            </div>
-            
-            <div className="lg:col-span-2 rounded-xl overflow-hidden">
-              <ArticleImage
-                src="https://images.unsplash.com/photo-1505575967455-40e256ab47e9?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
-                alt="Parfumerie traditionnelle"
-                className="w-full h-96 object-cover rounded-t-xl"
-              />
-              <div className="p-4 bg-morocco-sand/30">
-                <h4 className="font-serif text-lg font-semibold mb-2">
-                  Savoir-faire ancestral
-                </h4>
-                <p className="text-sm text-gray-700">
-                  Les techniques d'extraction des essences et de composition des parfums se transmettent de génération en génération. Chaque parfumeur détient ses propres secrets et recettes.
-                </p>
-                <div className="grid grid-cols-3 gap-2 mt-4">
-                  <div className="text-center">
-                    <div className="w-8 h-8 rounded-full bg-morocco-red/20 flex items-center justify-center mx-auto">
-                      <span className="text-morocco-red text-xs">10+</span>
-                    </div>
-                    <p className="text-xs mt-1">Essences</p>
-                  </div>
-                  <div className="text-center">
-                    <div className="w-8 h-8 rounded-full bg-morocco-red/20 flex items-center justify-center mx-auto">
-                      <span className="text-morocco-red text-xs">8h</span>
-                    </div>
-                    <p className="text-xs mt-1">Préparation</p>
-                  </div>
-                  <div className="text-center">
-                    <div className="w-8 h-8 rounded-full bg-morocco-red/20 flex items-center justify-center mx-auto">
-                      <span className="text-morocco-red text-xs">3+</span>
-                    </div>
-                    <p className="text-xs mt-1">Années</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </InteractiveSection>
-      
+
+      {/* Le même cadre d’atelier délègue la règle de jeu au composant de cette ville. */}
+      <CityWorkshop city="marrakech" />
       <CityNext city="marrakech" />
       </main>
       <Footer />

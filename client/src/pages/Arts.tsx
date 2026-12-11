@@ -1,11 +1,10 @@
-
+/* Dossier des arts : les panneaux regroupent techniques, savoir-faire et histoire, puis renvoient aux villes. */
 import React from "react";
 import { Link } from "react-router-dom";
 import ArticleImage from "@/components/ArticleImage";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { EditorialHeader } from "@/components/EditorialHeader";
-import { cityStories } from "@/components/cityStories";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card, CardContent } from "@/components/ui/card";
 
@@ -17,7 +16,7 @@ const Arts = () => {
       <main className="editorial-body editorial-page">
       <div className="editorial-wrap">
         <EditorialHeader label="Culture" title="Arts et savoir-faire"
-          image={cityStories.meknes.image} action={{ to: "#dossier", label: "Lire le dossier" }}>
+          image={{ src: "/photos/arts.jpg", caption: "La cour de la médersa Bou Inania à Fès" }} action={{ to: "#dossier", label: "Lire le dossier" }}>
           L'héritage artistique du Maroc à travers les âges et les techniques.
         </EditorialHeader>
       </div>
@@ -33,6 +32,7 @@ const Arts = () => {
           </p>
         </div>
         
+        {/* La valeur de chaque déclencheur correspond au panneau de même valeur ; Radix gère le clavier. */}
         <Tabs defaultValue="decorative" className="max-w-5xl mx-auto">
           <TabsList className="grid w-full grid-cols-3">
             <TabsTrigger value="decorative">Arts Décoratifs</TabsTrigger>
@@ -51,8 +51,8 @@ const Arts = () => {
                   </p>
                   <div className="rounded-lg overflow-hidden">
                     <ArticleImage
-                      src="https://images.unsplash.com/photo-1549137542-75e5c8402cc6?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
-                      alt="Zellige marocain" 
+                      src="/photos/zellige.jpg"
+                      alt="Motifs de zellige de la médersa Ben Youssef"
                       className="w-full h-64 object-cover"
                     />
                   </div>
@@ -68,8 +68,8 @@ const Arts = () => {
                   </p>
                   <div className="rounded-lg overflow-hidden">
                     <ArticleImage
-                      src="https://images.unsplash.com/photo-1613040809024-b4ef7ba99bc3?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
-                      alt="Tadelakt marocain" 
+                      src="/photos/tadelakt.jpg"
+                      alt="Échantillon de tadelakt ocre"
                       className="w-full h-64 object-cover"
                     />
                   </div>
@@ -85,8 +85,8 @@ const Arts = () => {
                   </p>
                   <div className="rounded-lg overflow-hidden">
                     <ArticleImage
-                      src="https://images.unsplash.com/photo-1618072596892-30de45e44444?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
-                      alt="Plâtre sculpté" 
+                      src="/photos/plaster.jpg"
+                      alt="Décor en plâtre sculpté à Fès"
                       className="w-full h-64 object-cover"
                     />
                   </div>
@@ -102,8 +102,8 @@ const Arts = () => {
                   </p>
                   <div className="rounded-lg overflow-hidden">
                     <ArticleImage
-                      src="https://images.unsplash.com/photo-1583329992148-318814286969?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
-                      alt="Calligraphie arabe" 
+                      src="/photos/calligraphy.jpg"
+                      alt="Détail d’une inscription calligraphiée"
                       className="w-full h-64 object-cover"
                     />
                   </div>
@@ -240,8 +240,8 @@ const Arts = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             <div className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
               <ArticleImage
-                src="/villes/fes.jpg"
-                alt="Médina de Fès"
+                src="/photos/fes.jpg"
+                alt="Vue panoramique de Fès"
                 className="w-full h-48 object-cover"
               />
               <div className="p-6">
@@ -257,8 +257,8 @@ const Arts = () => {
             
             <div className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
               <ArticleImage
-                src="/villes/meknes.jpg"
-                alt="Bab Mansour à Meknès"
+                src="/photos/meknes.jpg"
+                alt="La porte Bab Mansour à Meknès"
                 className="w-full h-48 object-cover"
               />
               <div className="p-6">
@@ -274,8 +274,8 @@ const Arts = () => {
             
             <div className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
               <ArticleImage
-                src="/villes/rabat.jpg"
-                alt="Kasbah des Oudayas à Rabat"
+                src="/photos/rabat.jpg"
+                alt="Les remparts de la kasbah des Oudayas à Rabat"
                 className="w-full h-48 object-cover"
               />
               <div className="p-6">
@@ -291,8 +291,8 @@ const Arts = () => {
             
             <div className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
               <ArticleImage
-                src="/villes/marrakech.jpg"
-                alt="Place Jemaa el-Fna à Marrakech"
+                src="/photos/marrakech.jpg"
+                alt="La place Jemaa el-Fna à Marrakech"
                 className="w-full h-48 object-cover"
               />
               <div className="p-6">

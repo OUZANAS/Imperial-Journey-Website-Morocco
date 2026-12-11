@@ -1,3 +1,4 @@
+/* La liste et le SVG reflètent la même étape sélectionnée ; les règles adaptent leur disposition à la largeur. */
 .circuit-layout { display: grid; grid-template-columns: minmax(0, .68fr) minmax(0, 1fr); gap: 1rem; }
 .circuit-steps { display: grid; gap: .65rem; align-content: start; }
 .circuit-steps button {

@@ -1,3 +1,4 @@
+/* Associe un déclencheur au contenu d’une fiche affichée au survol. */
 import * as React from "react"
 import * as HoverCardPrimitive from "@radix-ui/react-hover-card"
 

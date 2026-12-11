@@ -1,4 +1,4 @@
-
+/* Bannière configurable : hauteur et alignement sont traduits en classes de mise en page. */
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 

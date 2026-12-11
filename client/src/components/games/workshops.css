@@ -1,0 +1,67 @@
+/* Planches de jeu, repères de sélection et adaptation mobile. La position du fond représente la pièce du puzzle. */
+.city-workshop-link { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; padding-inline: .85rem; color: var(--city-accent); font-weight: 650; }
+.city-workshop-link:hover { text-decoration: underline; }
+.workshop {
+  scroll-margin-top: 5rem;
+  padding-block: clamp(2rem, 6vw, 5rem);
+  background: #f3eee2;
+  border-block: 1px solid var(--line);
+}
+.workshop-layout {
+  max-width: 1060px;
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  align-items: start;
+  gap: clamp(1.25rem, 5vw, 4rem);
+}
+.workshop-intro h2 { font: 600 clamp(2rem, 4.8vw, 4rem)/1.04 Georgia, serif; }
+.workshop-intro > p:not(.editorial-label) { margin: 1rem 0; line-height: 1.6; }
+.workshop-intro figure img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.workshop-intro figcaption { font-size: .8rem; color: var(--muted-ink); margin-top: .4rem; }
+.workshop-panel { padding: clamp(1rem, 3vw, 2rem); border: 1px solid var(--line); border-top: 4px solid var(--city-accent); background: #fffdf7; }
+.workshop-panel h3 { font-size: 1.65rem; line-height: 1.18; margin-bottom: 1rem; }
+.workshop-panel h4 { font-weight: 650; margin-block: 1rem .5rem; }
+.workshop button, .workshop summary { touch-action: manipulation; }
+.workshop button:focus-visible, .workshop summary:focus-visible { outline: 3px solid #165bc0; outline-offset: 2px; z-index: 1; }
+.tile-board, .gate-board { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; margin-inline: auto; width: 100%; border: 6px solid #ddcfb3; }
+.tile-board { max-width: 16rem; aspect-ratio: 1; background: #dacbb0; }
+.tile-board button, .gate-board button { position: relative; min-width: 0; }
+.tile-board button { overflow: hidden; background: #f9eed2; }
+.tile-board button span {
+  display: block; position: absolute; inset: 0;
+  background: radial-gradient(circle at 100% 100%, #dca64e 0 16%, #173f3e 17% 25%, #ebdfc2 26% 31%, #20776e 32% 50%, #204744 51% 54%, #f6ebca 55% 64%, #b98045 65% 68%, #173f3e 69% 79%, #f9eed2 80%);
+}
+@media (prefers-reduced-motion: no-preference) { .tile-board button span { transition: transform .18s ease-out; } }
+.tile-board button span::after {
+  content: ""; position: absolute; right: -23%; bottom: -23%; width: 46%; height: 46%; background: #dca64e;
+  clip-path: polygon(50% 0, 61% 24%, 85% 15%, 76% 39%, 100% 50%, 76% 61%, 85% 85%, 61% 76%, 50% 100%, 39% 76%, 15% 85%, 24% 61%, 0 50%, 24% 39%, 15% 15%, 39% 24%);
+}
+.gate-board { max-width: 26rem; aspect-ratio: 3 / 2; background: var(--line); }
+.gate-board button { background-image: url('/photos/meknes.jpg'); background-size: 200% 200%; }
+.gate-board button[aria-pressed=true] { box-shadow: inset 0 0 0 4px #ffcf73; }
+.gate-board button span { position: absolute; bottom: 5px; left: 5px; padding: .15rem .45rem; background: #342b1a; color: white; font-size: .8rem; }
+.workshop-status { margin-top: 1rem; font-weight: 600; color: var(--city-accent); }
+.workshop-result { margin-top: 1rem; padding: 1rem; background: var(--paper-deep); }
+.workshop-result h3 { font-size: 1.25rem; margin-bottom: .35rem; }
+.workshop-result .site-action { margin-top: .8rem; }
+.workshop-tools { margin-top: 1rem; padding-top: .4rem; border-top: 1px solid var(--line); display: flex; align-items: start; justify-content: space-between; gap: .8rem; }
+.workshop-tools details { flex: 1; }
+.workshop-tools button, .workshop-tools summary { font-weight: 600; min-height: 44px; font-size: .9rem; cursor: pointer; }
+.workshop-tools summary { padding-top: .7rem; }
+.workshop-tools button { display: inline-flex; align-items: center; gap: .4rem; }
+.letter-desk { display: grid; grid-template-columns: 1fr 1fr; border-block: 1px solid var(--line); background: #f4efe5; }
+.letter-desk > div { padding: .8rem; }
+.letter-desk b, .letter-options b { display: block; font: 400 2.4rem/1.5 Amiri, serif; text-align: center; }
+.letter-options, .perfume-layers, .perfume-options { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: 1rem; }
+.letter-options button, .perfume-layers button, .perfume-options button { padding: .5rem; flex: 1; min-height: 48px; border: 1px solid #bbaf98; background: #faf6ed; }
+.letter-options button { min-width: 44px; }
+.perfume-layers button { border-top: 4px solid #b99a60; }
+.perfume-layers small, .perfume-options span { display: block; }
+.perfume-layers button[aria-pressed=true], .perfume-options button[aria-pressed=true] { border-color: var(--city-accent); background: #f6e5da; }
+.perfume-layers button:disabled { color: #655e53; }
+.perfume-options button { text-align: left; padding: .75rem; }
+@media (max-width: 700px) {
+  .workshop-layout { grid-template-columns: minmax(0, 1fr); }
+  .workshop-intro figure img { max-height: 9rem; }
+  .city-meknes .workshop-intro figure img { max-height: 13rem; object-fit: contain; background: var(--paper-deep); }
+}

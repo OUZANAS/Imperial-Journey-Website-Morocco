@@ -1,4 +1,4 @@
-
+/* Dossier musical : traditions, instruments et festivals sont organisés en panneaux sélectionnables. */
 import React from "react";
 import { Link } from "react-router-dom";
 import ArticleImage from "@/components/ArticleImage";
@@ -16,7 +16,7 @@ const Music = () => {
       <main className="editorial-body editorial-page">
       <div className="editorial-wrap">
         <EditorialHeader label="Culture" title="Musiques du Maroc"
-          image={{ src: "https://images.unsplash.com/photo-1511192336575-5a79af67a629?ixlib=rb-1.2.1&auto=format&fit=crop&w=1500&q=80" }} action={{ to: "#dossier", label: "Lire le dossier" }}>
+          image={{ src: "/photos/musiclive.jpg", caption: "Des musiciens gnaoua à Tanger" }} action={{ to: "#dossier", label: "Lire le dossier" }}>
           L'âme sonore du Maroc : des rythmes ancestraux aux festivals contemporains.
         </EditorialHeader>
       </div>
@@ -33,6 +33,7 @@ const Music = () => {
           </p>
         </div>
         
+        {/* La valeur de chaque déclencheur correspond au panneau de même valeur ; Radix gère le clavier. */}
         <Tabs defaultValue="traditions" className="max-w-5xl mx-auto">
           <TabsList className="grid w-full grid-cols-3">
             <TabsTrigger value="traditions">Traditions Musicales</TabsTrigger>
@@ -53,8 +54,8 @@ const Music = () => {
                   </p>
                   <div className="rounded-lg overflow-hidden">
                     <ArticleImage
-                      src="https://images.unsplash.com/photo-1556379118-7034d926d258?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
-                      alt="Orchestre andalou" 
+                      src="/photos/orchestra.jpg"
+                      alt="Ensemble de musique andalouse"
                       className="w-full h-64 object-cover"
                     />
                   </div>
@@ -70,8 +71,8 @@ const Music = () => {
                   </p>
                   <div className="rounded-lg overflow-hidden">
                     <ArticleImage
-                      src="https://images.unsplash.com/photo-1517722014278-c256a91a6fba?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
-                      alt="Musicien gnaoua" 
+                      src="/photos/gnawa.jpg"
+                      alt="Un musicien gnaoua avec son instrument"
                       className="w-full h-64 object-cover"
                     />
                   </div>
@@ -88,8 +89,8 @@ const Music = () => {
                   </p>
                   <div className="rounded-lg overflow-hidden">
                     <ArticleImage
-                      src="https://images.unsplash.com/photo-1518622358385-8ea7d0794bf6?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
-                      alt="Danseurs amazighs" 
+                      src="/photos/dance.jpg"
+                      alt="Une troupe d’Ouarzazate au festival folklorique de Marrakech"
                       className="w-full h-64 object-cover"
                     />
                   </div>
@@ -106,8 +107,8 @@ const Music = () => {
                   </p>
                   <div className="rounded-lg overflow-hidden">
                     <ArticleImage
-                      src="https://images.unsplash.com/photo-1485811904074-04513843270c?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
-                      alt="Musiciens chaâbi" 
+                      src="/photos/chaabi.jpg"
+                      alt="La chanteuse Najat Aatabou"
                       className="w-full h-64 object-cover"
                     />
                   </div>
@@ -120,10 +121,10 @@ const Music = () => {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <div className="bg-white rounded-lg shadow p-6 hover:shadow-lg transition-shadow">
                 <h4 className="font-serif text-xl font-medium mb-3 text-center">Instruments à Cordes</h4>
-                <div className="rounded-full overflow-hidden w-32 h-32 mx-auto mb-4">
+                <div className="instrument-photo mx-auto mb-4">
                   <ArticleImage
-                    src="https://images.unsplash.com/photo-1631461205110-7b13e47f3000?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
-                    alt="Oud" 
+                    src="/photos/oud.jpg"
+                    alt="Un oud à caisse en forme de poire"
                     className="w-full h-full object-cover"
                   />
                 </div>
@@ -145,10 +146,10 @@ const Music = () => {
               
               <div className="bg-white rounded-lg shadow p-6 hover:shadow-lg transition-shadow">
                 <h4 className="font-serif text-xl font-medium mb-3 text-center">Instruments à Percussion</h4>
-                <div className="rounded-full overflow-hidden w-32 h-32 mx-auto mb-4">
+                <div className="instrument-photo mx-auto mb-4">
                   <ArticleImage
-                    src="https://images.unsplash.com/photo-1445985543470-41fba5c3144a?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
-                    alt="Bendir" 
+                    src="/photos/bendir.jpg"
+                    alt="Un tambour sur cadre bendir"
                     className="w-full h-full object-cover"
                   />
                 </div>
@@ -170,10 +171,10 @@ const Music = () => {
               
               <div className="bg-white rounded-lg shadow p-6 hover:shadow-lg transition-shadow">
                 <h4 className="font-serif text-xl font-medium mb-3 text-center">Instruments à Vent</h4>
-                <div className="rounded-full overflow-hidden w-32 h-32 mx-auto mb-4">
+                <div className="instrument-photo mx-auto mb-4">
                   <ArticleImage
-                    src="https://images.unsplash.com/photo-1527868368705-b13fb4f7977a?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
-                    alt="Nay" 
+                    src="/photos/nay.jpg"
+                    alt="Une flûte ney en roseau"
                     className="w-full h-full object-cover"
                   />
                 </div>
@@ -247,8 +248,8 @@ const Music = () => {
                   </p>
                   <div className="rounded-lg overflow-hidden mb-4">
                     <ArticleImage
-                      src="https://images.unsplash.com/photo-1564584217132-2271feaeb3c5?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
-                      alt="Festival de Fès" 
+                      src="/photos/sacred.jpg"
+                      alt="Ravi Shankar au festival des musiques sacrées de Fès"
                       className="w-full h-48 object-cover"
                     />
                   </div>
@@ -274,8 +275,8 @@ const Music = () => {
                   </p>
                   <div className="rounded-lg overflow-hidden mb-4">
                     <ArticleImage
-                      src="https://images.unsplash.com/photo-1499364615650-ec38552f4f34?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
-                      alt="Festival Gnaoua" 
+                      src="/photos/essaouira.jpg"
+                      alt="Des musiciens en concert au festival gnaoua d’Essaouira"
                       className="w-full h-48 object-cover"
                     />
                   </div>
@@ -301,8 +302,8 @@ const Music = () => {
                   </p>
                   <div className="rounded-lg overflow-hidden mb-4">
                     <ArticleImage
-                      src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
-                      alt="Festival Mawazine" 
+                      src="/photos/mawazine.jpg"
+                      alt="Concert au festival Mawazine"
                       className="w-full h-48 object-cover"
                     />
                   </div>
@@ -328,8 +329,8 @@ const Music = () => {
                   </p>
                   <div className="rounded-lg overflow-hidden mb-4">
                     <ArticleImage
-                      src="https://images.unsplash.com/photo-1506157786151-b8491531f063?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
-                      alt="Festival Timitar" 
+                      src="/photos/timitar.jpg"
+                      alt="La scène du festival Timitar"
                       className="w-full h-48 object-cover"
                     />
                   </div>
@@ -352,8 +353,8 @@ const Music = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             <div className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
               <ArticleImage
-                src="/villes/fes.jpg"
-                alt="Médina de Fès"
+                src="/photos/fes.jpg"
+                alt="Vue panoramique de Fès"
                 className="w-full h-48 object-cover"
               />
               <div className="p-6">
@@ -369,8 +370,8 @@ const Music = () => {
             
             <div className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
               <ArticleImage
-                src="/villes/meknes.jpg"
-                alt="Bab Mansour à Meknès"
+                src="/photos/meknes.jpg"
+                alt="La porte Bab Mansour à Meknès"
                 className="w-full h-48 object-cover"
               />
               <div className="p-6">
@@ -386,8 +387,8 @@ const Music = () => {
             
             <div className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
               <ArticleImage
-                src="/villes/rabat.jpg"
-                alt="Kasbah des Oudayas à Rabat"
+                src="/photos/rabat.jpg"
+                alt="Les remparts de la kasbah des Oudayas à Rabat"
                 className="w-full h-48 object-cover"
               />
               <div className="p-6">
@@ -403,8 +404,8 @@ const Music = () => {
             
             <div className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
               <ArticleImage
-                src="/villes/marrakech.jpg"
-                alt="Place Jemaa el-Fna à Marrakech"
+                src="/photos/marrakech.jpg"
+                alt="La place Jemaa el-Fna à Marrakech"
                 className="w-full h-48 object-cover"
               />
               <div className="p-6">

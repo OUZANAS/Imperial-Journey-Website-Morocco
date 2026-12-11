@@ -1,3 +1,4 @@
+/* Réserve la place d’un contenu en cours de chargement à l’aide d’un bloc animé. */
 import { cn } from "@/lib/utils"
 
 function Skeleton({

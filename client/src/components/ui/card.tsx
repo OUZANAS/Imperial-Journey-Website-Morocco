@@ -1,3 +1,4 @@
+/* Sépare le conteneur, le titre et le contenu des cartes utilisées dans les dossiers culturels. */
 import * as React from "react"
 
 import { cn } from "@/lib/utils"

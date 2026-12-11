@@ -1,3 +1,4 @@
+/* Compose le fil d’Ariane à partir de liens, de séparateurs et de la page courante. */
 import * as React from "react"
 import { Slot } from "@radix-ui/react-slot"
 import { ChevronRight, MoreHorizontal } from "lucide-react"

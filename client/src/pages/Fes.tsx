@@ -1,11 +1,11 @@
-
+/* Fès associe les onglets sur les métiers, les repères musicaux et la rosace interactive. */
 import React from "react";
 import ArticleImage from "@/components/ArticleImage";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import CityWorkshop from "@/components/games/CityWorkshop";
 import { CityIntro, CityNext } from "@/components/CityDetails";
 import InteractiveSection from "@/components/InteractiveSection";
-import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Link } from "react-router-dom";
 
@@ -87,6 +87,7 @@ const Fes = () => {
         title="Architecture Expliquée"
         subtitle="Découvrez l'art unique de la céramique zellige, du bois sculpté et des portes monumentales"
       >
+        {/* La valeur de chaque déclencheur correspond au panneau de même valeur ; Radix gère le clavier. */}
         <Tabs defaultValue="zellige" className="w-full">
           <TabsList className="grid w-full grid-cols-3 mb-8">
             <TabsTrigger value="zellige">Zellige</TabsTrigger>
@@ -121,10 +122,10 @@ const Fes = () => {
                   </li>
                 </ul>
               </div>
-              <div className="rounded-xl overflow-hidden shadow-lg">
+              <div className="city-article-photo rounded-xl overflow-hidden shadow-lg">
                 <ArticleImage
-                  src="https://images.unsplash.com/photo-1547995886-6dc09384c6e6?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80" 
-                  alt="Zellige marocain" 
+                  src="/photos/zellige.jpg"
+                  alt="Motifs de zellige de la médersa Ben Youssef"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -158,10 +159,10 @@ const Fes = () => {
                   </li>
                 </ul>
               </div>
-              <div className="rounded-xl overflow-hidden shadow-lg">
+              <div className="city-article-photo rounded-xl overflow-hidden shadow-lg">
                 <ArticleImage
-                  src="https://images.unsplash.com/photo-1548013146-72479768bada?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80" 
-                  alt="Bois sculpté marocain" 
+                  src="/photos/wood.jpg"
+                  alt="Décoration d’un panneau de bois peint"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -195,10 +196,10 @@ const Fes = () => {
                   </li>
                 </ul>
               </div>
-              <div className="rounded-xl overflow-hidden shadow-lg">
+              <div className="city-article-photo rounded-xl overflow-hidden shadow-lg">
                 <ArticleImage
-                  src="https://images.unsplash.com/photo-1532453288350-76a6e8d563f3?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80" 
-                  alt="Porte monumentale à Fès" 
+                  src="/photos/door.jpg"
+                  alt="La porte Bab Bou Jeloud à Fès"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -222,8 +223,8 @@ const Fes = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               <div className="rounded-xl overflow-hidden">
                 <ArticleImage
-                  src="https://images.unsplash.com/photo-1507217633297-c9815ce2f885?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80" 
-                  alt="Tanneries de Fès" 
+                  src="/photos/tannery.jpg"
+                  alt="Les bassins de la tannerie Chouara"
                   className="w-full h-64 object-cover"
                 />
                 <div className="bg-morocco-green p-6">
@@ -238,8 +239,8 @@ const Fes = () => {
               
               <div className="rounded-xl overflow-hidden">
                 <ArticleImage
-                  src="https://images.unsplash.com/photo-1573506254685-02bcf93236e0?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80" 
-                  alt="Artisanat du cuir" 
+                  src="/photos/leather.jpg"
+                  alt="Babouches de cuir coloré"
                   className="w-full h-64 object-cover"
                 />
                 <div className="bg-morocco-blue p-6">
@@ -310,16 +311,10 @@ const Fes = () => {
             <div className="bg-morocco-sand rounded-xl overflow-hidden shadow-md">
               <div className="p-6">
                 <h4 className="font-serif text-lg font-semibold mb-3">
-                  Mini Player
+                  Repères d’écoute
                 </h4>
                 <div className="space-y-4">
                   <div className="bg-white rounded-lg p-3 flex items-center shadow-sm">
-                    <div className="bg-morocco-green text-white rounded-full p-2 mr-3">
-                      <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                      </svg>
-                    </div>
                     <div>
                       <p className="text-sm font-medium">Nouba Raml al-Maya</p>
                       <p className="text-xs text-gray-500">Orchestre de Fès</p>
@@ -327,12 +322,6 @@ const Fes = () => {
                   </div>
                   
                   <div className="bg-white rounded-lg p-3 flex items-center shadow-sm">
-                    <div className="bg-morocco-green text-white rounded-full p-2 mr-3">
-                      <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                      </svg>
-                    </div>
                     <div>
                       <p className="text-sm font-medium">Nouba al-Istihlál</p>
                       <p className="text-xs text-gray-500">Ensemble Andalou</p>
@@ -340,12 +329,6 @@ const Fes = () => {
                   </div>
                   
                   <div className="bg-white rounded-lg p-3 flex items-center shadow-sm">
-                    <div className="bg-morocco-green text-white rounded-full p-2 mr-3">
-                      <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                      </svg>
-                    </div>
                     <div>
                       <p className="text-sm font-medium">Muwashshah Ya Ghusnu Naqâ</p>
                       <p className="text-xs text-gray-500">Mohamed Briouel</p>
@@ -363,6 +346,8 @@ const Fes = () => {
         <Link to="/arts" className="site-action">Découvrir les arts décoratifs ↗</Link>
       </section>
       
+      {/* Le même cadre d’atelier délègue la règle de jeu au composant de cette ville. */}
+      <CityWorkshop city="fes" />
       <CityNext city="fes" />
       </main>
       <Footer />

@@ -1,3 +1,4 @@
+/* Présente un message avec un titre, une description et une variante visuelle. */
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 

@@ -1,4 +1,4 @@
-
+/* RevealOnScroll observe la visibilité ; HoverEffect applique une classe au survol. */
 import React, { useEffect, useRef } from 'react';
 
 interface IntersectionObserverProps {

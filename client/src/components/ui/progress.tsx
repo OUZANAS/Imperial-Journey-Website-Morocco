@@ -1,3 +1,4 @@
+/* Transforme la valeur de progression en déplacement de l’indicateur. */
 import * as React from "react"
 import * as ProgressPrimitive from "@radix-ui/react-progress"
 

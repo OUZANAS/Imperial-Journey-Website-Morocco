@@ -1,4 +1,4 @@
-
+/* Carte de ville héritée : son identifiant détermine les couleurs et le lien vers la fiche. */
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 

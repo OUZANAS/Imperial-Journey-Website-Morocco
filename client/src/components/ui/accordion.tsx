@@ -1,3 +1,4 @@
+/* Associe une commande et son panneau repliable ; Radix gère les états ouvert et fermé. */
 import * as React from "react"
 import * as AccordionPrimitive from "@radix-ui/react-accordion"
 import { ChevronDown } from "lucide-react"

@@ -1,3 +1,4 @@
+/* Relie le contexte du champ React Hook Form à son libellé, son contrôle et son message d’erreur. */
 import * as React from "react"
 import * as LabelPrimitive from "@radix-ui/react-label"
 import { Slot } from "@radix-ui/react-slot"

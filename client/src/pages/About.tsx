@@ -1,4 +1,4 @@
-
+/* Les onglets séparent la mission, le projet et les ressources utiles au visiteur. */
 import React from "react";
 import { EditorialHeader } from "@/components/EditorialHeader";
 import Navbar from "@/components/Navbar";
@@ -14,11 +14,13 @@ const About = () => {
       <Navbar />
       
       <main className="editorial-body editorial-wrap editorial-page">
-        <EditorialHeader label="Le projet" title="À propos du circuit"
+        <EditorialHeader image={{ src: "/photos/about.jpg", caption: "Le patio de la médersa Ben Youssef à Marrakech" }}
+          label="Le projet" title="À propos du circuit"
           action={{ to: "/circuit", label: "Découvrir le circuit" }}>
           Un projet académique consacré au patrimoine culturel des villes impériales du Maroc.
         </EditorialHeader>
         <section className="mt-2">
+          {/* La valeur de chaque déclencheur correspond au panneau de même valeur ; Radix gère le clavier. */}
           <Tabs defaultValue="mission" className="max-w-5xl mx-auto">
             <TabsList className="grid w-full grid-cols-3">
               <TabsTrigger value="mission">Notre Mission</TabsTrigger>

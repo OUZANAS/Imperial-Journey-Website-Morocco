@@ -1,3 +1,4 @@
+/* Associe une valeur à la piste et au curseur du contrôle Radix. */
 import * as React from "react"
 import * as SliderPrimitive from "@radix-ui/react-slider"
 

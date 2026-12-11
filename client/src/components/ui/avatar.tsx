@@ -1,3 +1,4 @@
+/* Affiche une image de profil ou son contenu de remplacement. */
 import * as React from "react"
 import * as AvatarPrimitive from "@radix-ui/react-avatar"
 

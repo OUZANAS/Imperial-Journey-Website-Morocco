@@ -1,3 +1,4 @@
+/* Encadre la zone visible et ses barres de défilement. */
 import * as React from "react"
 import * as ScrollAreaPrimitive from "@radix-ui/react-scroll-area"
 

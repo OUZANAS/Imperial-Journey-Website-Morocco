@@ -1,3 +1,4 @@
+/* La signature du site est un lien d’accueil ; le menu peut aussi lui transmettre une action de fermeture. */
 import { Link } from "react-router-dom";
 import { Compass } from "lucide-react";
 

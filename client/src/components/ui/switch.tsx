@@ -1,3 +1,4 @@
+/* Représente un choix binaire par le déplacement du curseur. */
 import * as React from "react"
 import * as SwitchPrimitives from "@radix-ui/react-switch"
 

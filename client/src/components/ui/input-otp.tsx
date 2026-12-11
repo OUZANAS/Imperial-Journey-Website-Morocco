@@ -1,3 +1,4 @@
+/* Présente les caractères du code dans des cases reliées au contexte de saisie. */
 import * as React from "react"
 import { OTPInput, OTPInputContext } from "input-otp"
 import { Dot } from "lucide-react"

@@ -1,3 +1,4 @@
+/* Décline les éléments HTML du tableau avec des styles cohérents. */
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
