@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
-import type { ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 import EditorialPhoto from "./EditorialPhoto";
 
 export function EditorialHeader({ label, title, children, image, action }: {
@@ -10,6 +10,10 @@ export function EditorialHeader({ label, title, children, image, action }: {
   image?: { src: string; caption?: string; credit?: string };
   action?: { to: string; label: string };
 }) {
+  useEffect(() => {
+    document.title = `${title} — Voyage impérial`;
+  }, [title]);
+
   return (
     <section className={`editorial-header ${image ? "editorial-header-photo" : ""}`}>
       <div className="editorial-heading">

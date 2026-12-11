@@ -1,14 +1,12 @@
 
 import React, { useState } from "react";
+import ArticleImage from "@/components/ArticleImage";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { CityIntro, CityNext } from "@/components/CityDetails";
 import InteractiveSection from "@/components/InteractiveSection";
-import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Link } from "react-router-dom";
-import { ChevronLeft, ChevronRight } from "lucide-react";
 
 interface SpiceColorPickerProps {
   colors: string[];
@@ -167,7 +165,7 @@ const Marrakech = () => {
                 </ul>
               </div>
               <div className="rounded-xl overflow-hidden shadow-lg">
-                <img 
+                <ArticleImage
                   src="https://images.unsplash.com/photo-1465146344425-f00d5f5c8f07?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80" 
                   alt="Spectacles sur Jemaa el-Fna" 
                   className="w-full h-full object-cover"
@@ -177,7 +175,7 @@ const Marrakech = () => {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8">
               <div className="rounded-xl overflow-hidden shadow-lg">
-                <img 
+                <ArticleImage
                   src="https://images.unsplash.com/photo-1519110196045-43ad19b0c97e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80" 
                   alt="Musiciens traditionnels" 
                   className="w-full h-full object-cover"
@@ -250,7 +248,7 @@ const Marrakech = () => {
                 </div>
               </div>
               <div className="rounded-xl overflow-hidden shadow-lg">
-                <img 
+                <ArticleImage
                   src="https://images.unsplash.com/photo-1579187707643-35646d22b596?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80" 
                   alt="Cuisine de rue à Marrakech" 
                   className="w-full h-full object-cover"
@@ -287,7 +285,7 @@ const Marrakech = () => {
                 </ul>
               </div>
               <div className="rounded-xl overflow-hidden shadow-lg">
-                <img 
+                <ArticleImage
                   src="https://images.unsplash.com/photo-1560805966-c349181fca2e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80" 
                   alt="Artisanat marocain" 
                   className="w-full h-full object-cover"
@@ -351,7 +349,7 @@ const Marrakech = () => {
             </div>
             
             <div className="lg:col-span-2 rounded-xl overflow-hidden">
-              <img 
+              <ArticleImage
                 src="https://images.unsplash.com/photo-1505575967455-40e256ab47e9?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
                 alt="Parfumerie traditionnelle"
                 className="w-full h-96 object-cover rounded-t-xl"
@@ -389,94 +387,7 @@ const Marrakech = () => {
         </div>
       </InteractiveSection>
       
-      <section className="py-16 bg-gray-50">
-        <div className="container mx-auto px-4">
-          <div className="max-w-3xl mx-auto text-center">
-            <h2 className="font-serif text-3xl font-bold mb-6 text-gray-900">
-              Fin du Circuit Impérial
-            </h2>
-            <p className="text-gray-600 mb-8">
-              Vous avez terminé votre exploration des villes impériales du Maroc
-            </p>
-            
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              <Link to="/rabat">
-                <div className="bg-white rounded-xl shadow-md overflow-hidden transition-all duration-300 transform hover:-translate-y-1 hover:shadow-lg border-2 border-morocco-blue">
-                  <div className="relative h-40 overflow-hidden">
-                    <img
-                      src="https://images.unsplash.com/photo-1551038247-3d9af20df552?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80"
-                      alt="Rabat"
-                      className="object-cover w-full h-full transition-transform duration-700 hover:scale-110"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                    <div className="absolute bottom-0 left-0 right-0 p-4 flex justify-between items-center">
-                      <h3 className="text-white font-serif text-xl font-bold">
-                        Rabat
-                      </h3>
-                      <span className="bg-white/20 backdrop-blur-sm text-white text-sm py-1 px-3 rounded-full">
-                        Étape Précédente
-                      </span>
-                    </div>
-                  </div>
-                  <div className="p-4 flex justify-between items-center">
-                    <p className="font-serif font-medium text-gray-800">
-                      Capitale Moderne
-                    </p>
-                    <div className="text-morocco-blue">
-                      <ChevronLeft size={20} />
-                    </div>
-                  </div>
-                </div>
-              </Link>
-              
-              <Link to="/">
-                <div className="bg-white rounded-xl shadow-md overflow-hidden transition-all duration-300 transform hover:-translate-y-1 hover:shadow-lg border-2 border-morocco-green">
-                  <div className="relative h-40 overflow-hidden">
-                    <img
-                      src="https://images.unsplash.com/photo-1517821099606-cef63a9dcb9a?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80"
-                      alt="Accueil"
-                      className="object-cover w-full h-full transition-transform duration-700 hover:scale-110"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                    <div className="absolute bottom-0 left-0 right-0 p-4 flex justify-between items-center">
-                      <h3 className="text-white font-serif text-xl font-bold">
-                        Accueil
-                      </h3>
-                      <span className="bg-white/20 backdrop-blur-sm text-white text-sm py-1 px-3 rounded-full">
-                        Retour
-                      </span>
-                    </div>
-                  </div>
-                  <div className="p-4 flex justify-between items-center">
-                    <p className="font-serif font-medium text-gray-800">
-                      Circuit Impérial
-                    </p>
-                    <div className="text-morocco-green">
-                      <ChevronRight size={20} />
-                    </div>
-                  </div>
-                </div>
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="relative py-14">
-        <div className="absolute inset-0 bg-morocco-red/10" />
-        <div className="container mx-auto px-4 relative z-10">
-          <div className="flex flex-col md:flex-row justify-between gap-4 max-w-4xl mx-auto">
-            <Button asChild variant="outline" className="border-morocco-blue text-morocco-blue flex items-center gap-2">
-              <Link to="/rabat"><ChevronLeft size={20} /> Rabat</Link>
-            </Button>
-            <Button asChild className="bg-morocco-green hover:bg-morocco-green/90 text-white flex items-center gap-2">
-              <Link to="/">Retour accueil <ChevronRight size={20} /></Link>
-            </Button>
-          </div>
-        </div>
-      </section>
-      
-      <CityNext />
+      <CityNext city="marrakech" />
       </main>
       <Footer />
     </>

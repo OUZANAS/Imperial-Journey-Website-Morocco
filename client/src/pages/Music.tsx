@@ -1,5 +1,7 @@
 
 import React from "react";
+import { Link } from "react-router-dom";
+import ArticleImage from "@/components/ArticleImage";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { EditorialHeader } from "@/components/EditorialHeader";
@@ -50,7 +52,7 @@ const Music = () => {
                     et sa poésie raffinée.
                   </p>
                   <div className="rounded-lg overflow-hidden">
-                    <img 
+                    <ArticleImage
                       src="https://images.unsplash.com/photo-1556379118-7034d926d258?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
                       alt="Orchestre andalou" 
                       className="w-full h-64 object-cover"
@@ -67,7 +69,7 @@ const Music = () => {
                     dirigées par un maâlem (maître), combinent rythmes hypnotiques, danses et rituels de transe à visée thérapeutique.
                   </p>
                   <div className="rounded-lg overflow-hidden">
-                    <img 
+                    <ArticleImage
                       src="https://images.unsplash.com/photo-1517722014278-c256a91a6fba?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
                       alt="Musicien gnaoua" 
                       className="w-full h-64 object-cover"
@@ -85,7 +87,7 @@ const Music = () => {
                     l'ahwach mêle percussions puissantes et poésie improvisée.
                   </p>
                   <div className="rounded-lg overflow-hidden">
-                    <img 
+                    <ArticleImage
                       src="https://images.unsplash.com/photo-1518622358385-8ea7d0794bf6?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
                       alt="Danseurs amazighs" 
                       className="w-full h-64 object-cover"
@@ -103,7 +105,7 @@ const Music = () => {
                     il est omniprésent dans les célébrations familiales.
                   </p>
                   <div className="rounded-lg overflow-hidden">
-                    <img 
+                    <ArticleImage
                       src="https://images.unsplash.com/photo-1485811904074-04513843270c?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
                       alt="Musiciens chaâbi" 
                       className="w-full h-64 object-cover"
@@ -119,7 +121,7 @@ const Music = () => {
               <div className="bg-white rounded-lg shadow p-6 hover:shadow-lg transition-shadow">
                 <h4 className="font-serif text-xl font-medium mb-3 text-center">Instruments à Cordes</h4>
                 <div className="rounded-full overflow-hidden w-32 h-32 mx-auto mb-4">
-                  <img 
+                  <ArticleImage
                     src="https://images.unsplash.com/photo-1631461205110-7b13e47f3000?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
                     alt="Oud" 
                     className="w-full h-full object-cover"
@@ -144,7 +146,7 @@ const Music = () => {
               <div className="bg-white rounded-lg shadow p-6 hover:shadow-lg transition-shadow">
                 <h4 className="font-serif text-xl font-medium mb-3 text-center">Instruments à Percussion</h4>
                 <div className="rounded-full overflow-hidden w-32 h-32 mx-auto mb-4">
-                  <img 
+                  <ArticleImage
                     src="https://images.unsplash.com/photo-1445985543470-41fba5c3144a?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
                     alt="Bendir" 
                     className="w-full h-full object-cover"
@@ -169,7 +171,7 @@ const Music = () => {
               <div className="bg-white rounded-lg shadow p-6 hover:shadow-lg transition-shadow">
                 <h4 className="font-serif text-xl font-medium mb-3 text-center">Instruments à Vent</h4>
                 <div className="rounded-full overflow-hidden w-32 h-32 mx-auto mb-4">
-                  <img 
+                  <ArticleImage
                     src="https://images.unsplash.com/photo-1527868368705-b13fb4f7977a?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
                     alt="Nay" 
                     className="w-full h-full object-cover"
@@ -244,7 +246,7 @@ const Music = () => {
                     Il se déroule dans des lieux patrimoniaux de Fès, notamment Bab Al Makina et le Jardin Jnan Sbil.
                   </p>
                   <div className="rounded-lg overflow-hidden mb-4">
-                    <img 
+                    <ArticleImage
                       src="https://images.unsplash.com/photo-1564584217132-2271feaeb3c5?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
                       alt="Festival de Fès" 
                       className="w-full h-48 object-cover"
@@ -271,7 +273,7 @@ const Music = () => {
                     le blues et d'autres genres. Depuis 1998, il attire des musiciens du monde entier.
                   </p>
                   <div className="rounded-lg overflow-hidden mb-4">
-                    <img 
+                    <ArticleImage
                       src="https://images.unsplash.com/photo-1499364615650-ec38552f4f34?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
                       alt="Festival Gnaoua" 
                       className="w-full h-48 object-cover"
@@ -298,7 +300,7 @@ const Music = () => {
                     internationales que des artistes arabes et africains. Il propose également une programmation dédiée aux musiques traditionnelles.
                   </p>
                   <div className="rounded-lg overflow-hidden mb-4">
-                    <img 
+                    <ArticleImage
                       src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
                       alt="Festival Mawazine" 
                       className="w-full h-48 object-cover"
@@ -325,7 +327,7 @@ const Music = () => {
                     tout en proposant des rencontres avec des musiques du monde entier.
                   </p>
                   <div className="rounded-lg overflow-hidden mb-4">
-                    <img 
+                    <ArticleImage
                       src="https://images.unsplash.com/photo-1506157786151-b8491531f063?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
                       alt="Festival Timitar" 
                       className="w-full h-48 object-cover"
@@ -349,9 +351,9 @@ const Music = () => {
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             <div className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
-              <img 
-                src="https://images.unsplash.com/photo-1518878850348-137aa58cf030?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
-                alt="Musique à Fès" 
+              <ArticleImage
+                src="/villes/fes.jpg"
+                alt="Médina de Fès"
                 className="w-full h-48 object-cover"
               />
               <div className="p-6">
@@ -360,15 +362,15 @@ const Music = () => {
                   Capitale de la musique andalouse et des traditions soufies, avec son festival mondialement reconnu des Musiques Sacrées.
                 </p>
                 <div className="flex justify-end">
-                  <a href="/fes" className="text-morocco-blue hover:underline">Explorer Fès &rarr;</a>
+                  <Link to="/fes" className="text-morocco-blue hover:underline">Explorer Fès &rarr;</Link>
                 </div>
               </div>
             </div>
             
             <div className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
-              <img 
-                src="https://images.unsplash.com/photo-1543702440-74b472cc5f8f?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
-                alt="Musique à Meknès" 
+              <ArticleImage
+                src="/villes/meknes.jpg"
+                alt="Bab Mansour à Meknès"
                 className="w-full h-48 object-cover"
               />
               <div className="p-6">
@@ -377,15 +379,15 @@ const Music = () => {
                   Foyer du melhoun, poésie chantée urbaine, et de la hadra, musique spirituelle des confréries religieuses.
                 </p>
                 <div className="flex justify-end">
-                  <a href="/meknes" className="text-morocco-ochre hover:underline">Explorer Meknès &rarr;</a>
+                  <Link to="/meknes" className="text-morocco-ochre hover:underline">Explorer Meknès &rarr;</Link>
                 </div>
               </div>
             </div>
             
             <div className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
-              <img 
-                src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
-                alt="Musique à Rabat" 
+              <ArticleImage
+                src="/villes/rabat.jpg"
+                alt="Kasbah des Oudayas à Rabat"
                 className="w-full h-48 object-cover"
               />
               <div className="p-6">
@@ -394,15 +396,15 @@ const Music = () => {
                   Scène musicale contemporaine dynamique, accueillant le festival Mawazine et de nombreux concerts internationaux.
                 </p>
                 <div className="flex justify-end">
-                  <a href="/rabat" className="text-morocco-blue hover:underline">Explorer Rabat &rarr;</a>
+                  <Link to="/rabat" className="text-morocco-blue hover:underline">Explorer Rabat &rarr;</Link>
                 </div>
               </div>
             </div>
             
             <div className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
-              <img 
-                src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
-                alt="Musique à Marrakech" 
+              <ArticleImage
+                src="/villes/marrakech.jpg"
+                alt="Place Jemaa el-Fna à Marrakech"
                 className="w-full h-48 object-cover"
               />
               <div className="p-6">
@@ -411,7 +413,7 @@ const Music = () => {
                   Place Jemaa el-Fna, théâtre quotidien de performances musicales traditionnelles, et ville de nombreux festivals d'été.
                 </p>
                 <div className="flex justify-end">
-                  <a href="/marrakech" className="text-morocco-red hover:underline">Explorer Marrakech &rarr;</a>
+                  <Link to="/marrakech" className="text-morocco-red hover:underline">Explorer Marrakech &rarr;</Link>
                 </div>
               </div>
             </div>

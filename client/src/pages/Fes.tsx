@@ -1,5 +1,6 @@
 
 import React from "react";
+import ArticleImage from "@/components/ArticleImage";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { CityIntro, CityNext } from "@/components/CityDetails";
@@ -121,7 +122,7 @@ const Fes = () => {
                 </ul>
               </div>
               <div className="rounded-xl overflow-hidden shadow-lg">
-                <img 
+                <ArticleImage
                   src="https://images.unsplash.com/photo-1547995886-6dc09384c6e6?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80" 
                   alt="Zellige marocain" 
                   className="w-full h-full object-cover"
@@ -158,7 +159,7 @@ const Fes = () => {
                 </ul>
               </div>
               <div className="rounded-xl overflow-hidden shadow-lg">
-                <img 
+                <ArticleImage
                   src="https://images.unsplash.com/photo-1548013146-72479768bada?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80" 
                   alt="Bois sculpté marocain" 
                   className="w-full h-full object-cover"
@@ -195,7 +196,7 @@ const Fes = () => {
                 </ul>
               </div>
               <div className="rounded-xl overflow-hidden shadow-lg">
-                <img 
+                <ArticleImage
                   src="https://images.unsplash.com/photo-1532453288350-76a6e8d563f3?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80" 
                   alt="Porte monumentale à Fès" 
                   className="w-full h-full object-cover"
@@ -220,7 +221,7 @@ const Fes = () => {
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               <div className="rounded-xl overflow-hidden">
-                <img 
+                <ArticleImage
                   src="https://images.unsplash.com/photo-1507217633297-c9815ce2f885?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80" 
                   alt="Tanneries de Fès" 
                   className="w-full h-64 object-cover"
@@ -236,7 +237,7 @@ const Fes = () => {
               </div>
               
               <div className="rounded-xl overflow-hidden">
-                <img 
+                <ArticleImage
                   src="https://images.unsplash.com/photo-1573506254685-02bcf93236e0?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80" 
                   alt="Artisanat du cuir" 
                   className="w-full h-64 object-cover"
@@ -362,51 +363,7 @@ const Fes = () => {
         <Link to="/arts" className="site-action">Découvrir les arts décoratifs ↗</Link>
       </section>
       
-      <section className="py-16 bg-gray-50">
-        <div className="container mx-auto px-4">
-          <div className="max-w-3xl mx-auto text-center">
-            <h2 className="font-serif text-3xl font-bold mb-6 text-gray-900">
-              Continuez Votre Circuit
-            </h2>
-            <p className="text-gray-600 mb-8">
-              Poursuivez votre exploration des villes impériales du Maroc en découvrant la prochaine étape
-            </p>
-            
-            <Link to="/meknes">
-              <div className="bg-white rounded-xl shadow-md overflow-hidden transition-all duration-300 transform hover:-translate-y-1 hover:shadow-lg border-2 border-morocco-ochre">
-                <div className="relative h-40 overflow-hidden">
-                  <img
-                    src="https://images.unsplash.com/photo-1548013146-72479768bada?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80"
-                    alt="Meknès"
-                    className="object-cover w-full h-full transition-transform duration-700 hover:scale-110"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                  <div className="absolute bottom-0 left-0 right-0 p-4 flex justify-between items-center">
-                    <h3 className="text-white font-serif text-xl font-bold">
-                      Meknès
-                    </h3>
-                    <span className="bg-white/20 backdrop-blur-sm text-white text-sm py-1 px-3 rounded-full">
-                      Prochaine Étape
-                    </span>
-                  </div>
-                </div>
-                <div className="p-4 flex justify-between items-center">
-                  <p className="font-serif font-medium text-gray-800">
-                    La Ville des Palais
-                  </p>
-                  <div className="text-morocco-ochre">
-                    <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                      <path fillRule="evenodd" d="M12.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-2.293-2.293a1 1 0 010-1.414z" clipRule="evenodd" />
-                    </svg>
-                  </div>
-                </div>
-              </div>
-            </Link>
-          </div>
-        </div>
-      </section>
-      
-      <CityNext />
+      <CityNext city="fes" />
       </main>
       <Footer />
     </>

@@ -1,8 +1,11 @@
 
 import React from "react";
+import { Link } from "react-router-dom";
+import ArticleImage from "@/components/ArticleImage";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { EditorialHeader } from "@/components/EditorialHeader";
+import { cityStories } from "@/components/cityStories";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card, CardContent } from "@/components/ui/card";
 
@@ -14,7 +17,7 @@ const Arts = () => {
       <main className="editorial-body editorial-page">
       <div className="editorial-wrap">
         <EditorialHeader label="Culture" title="Arts et savoir-faire"
-          image={{ src: "https://images.unsplash.com/photo-1559293113-507d5e4c9ab3?ixlib=rb-1.2.1&auto=format&fit=crop&w=1500&q=80" }} action={{ to: "#dossier", label: "Lire le dossier" }}>
+          image={cityStories.meknes.image} action={{ to: "#dossier", label: "Lire le dossier" }}>
           L'héritage artistique du Maroc à travers les âges et les techniques.
         </EditorialHeader>
       </div>
@@ -47,7 +50,7 @@ const Arts = () => {
                     la maîtrise mathématique et artistique des artisans marocains.
                   </p>
                   <div className="rounded-lg overflow-hidden">
-                    <img 
+                    <ArticleImage
                       src="https://images.unsplash.com/photo-1549137542-75e5c8402cc6?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
                       alt="Zellige marocain" 
                       className="w-full h-64 object-cover"
@@ -64,7 +67,7 @@ const Arts = () => {
                     Sa finition satinée caractéristique est obtenue par polissage avec une pierre lisse.
                   </p>
                   <div className="rounded-lg overflow-hidden">
-                    <img 
+                    <ArticleImage
                       src="https://images.unsplash.com/photo-1613040809024-b4ef7ba99bc3?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
                       alt="Tadelakt marocain" 
                       className="w-full h-64 object-cover"
@@ -81,7 +84,7 @@ const Arts = () => {
                     et géométriques d'une finesse extraordinaire.
                   </p>
                   <div className="rounded-lg overflow-hidden">
-                    <img 
+                    <ArticleImage
                       src="https://images.unsplash.com/photo-1618072596892-30de45e44444?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
                       alt="Plâtre sculpté" 
                       className="w-full h-64 object-cover"
@@ -98,7 +101,7 @@ const Arts = () => {
                     développant un style unique dans les écoles coraniques des villes impériales.
                   </p>
                   <div className="rounded-lg overflow-hidden">
-                    <img 
+                    <ArticleImage
                       src="https://images.unsplash.com/photo-1583329992148-318814286969?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
                       alt="Calligraphie arabe" 
                       className="w-full h-64 object-cover"
@@ -236,9 +239,9 @@ const Arts = () => {
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             <div className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
-              <img 
-                src="https://images.unsplash.com/photo-1519977015486-a11339a6aea7?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
-                alt="Art à Fès" 
+              <ArticleImage
+                src="/villes/fes.jpg"
+                alt="Médina de Fès"
                 className="w-full h-48 object-cover"
               />
               <div className="p-6">
@@ -247,15 +250,15 @@ const Arts = () => {
                   Centre historique de la céramique et du zellige, avec ses ateliers traditionnels et son école renommée de miniature.
                 </p>
                 <div className="flex justify-end">
-                  <a href="/fes" className="text-morocco-blue hover:underline">Explorer Fès &rarr;</a>
+                  <Link to="/fes" className="text-morocco-blue hover:underline">Explorer Fès &rarr;</Link>
                 </div>
               </div>
             </div>
             
             <div className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
-              <img 
-                src="https://images.unsplash.com/photo-1528657249085-c4aa32f89aa9?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
-                alt="Art à Meknès" 
+              <ArticleImage
+                src="/villes/meknes.jpg"
+                alt="Bab Mansour à Meknès"
                 className="w-full h-48 object-cover"
               />
               <div className="p-6">
@@ -264,15 +267,15 @@ const Arts = () => {
                   Reconnue pour le travail du bois et la marqueterie, ainsi que pour ses ateliers de damasquinage et d'orfèvrerie.
                 </p>
                 <div className="flex justify-end">
-                  <a href="/meknes" className="text-morocco-ochre hover:underline">Explorer Meknès &rarr;</a>
+                  <Link to="/meknes" className="text-morocco-ochre hover:underline">Explorer Meknès &rarr;</Link>
                 </div>
               </div>
             </div>
             
             <div className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
-              <img 
-                src="https://images.unsplash.com/photo-1577048982768-5cb3e7ddfa23?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
-                alt="Art à Rabat" 
+              <ArticleImage
+                src="/villes/rabat.jpg"
+                alt="Kasbah des Oudayas à Rabat"
                 className="w-full h-48 object-cover"
               />
               <div className="p-6">
@@ -281,15 +284,15 @@ const Arts = () => {
                   Capitale de la calligraphie moderne et de la tapisserie, abritant le Musée National d'Art Contemporain.
                 </p>
                 <div className="flex justify-end">
-                  <a href="/rabat" className="text-morocco-blue hover:underline">Explorer Rabat &rarr;</a>
+                  <Link to="/rabat" className="text-morocco-blue hover:underline">Explorer Rabat &rarr;</Link>
                 </div>
               </div>
             </div>
             
             <div className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
-              <img 
-                src="https://images.unsplash.com/photo-1553602878-4ee3d49b7394?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
-                alt="Art à Marrakech" 
+              <ArticleImage
+                src="/villes/marrakech.jpg"
+                alt="Place Jemaa el-Fna à Marrakech"
                 className="w-full h-48 object-cover"
               />
               <div className="p-6">
@@ -298,7 +301,7 @@ const Arts = () => {
                   Carrefour artistique mêlant l'artisanat berbère traditionnel et l'art contemporain, avec ses galeries innovantes.
                 </p>
                 <div className="flex justify-end">
-                  <a href="/marrakech" className="text-morocco-red hover:underline">Explorer Marrakech &rarr;</a>
+                  <Link to="/marrakech" className="text-morocco-red hover:underline">Explorer Marrakech &rarr;</Link>
                 </div>
               </div>
             </div>

@@ -1,5 +1,6 @@
 
 import React, { useEffect, useState } from "react";
+import ArticleImage from "@/components/ArticleImage";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { CityIntro, CityNext } from "@/components/CityDetails";
@@ -7,8 +8,7 @@ import InteractiveSection from "@/components/InteractiveSection";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Link } from "react-router-dom";
-import { ChevronLeft, ChevronRight, Play, PauseCircle } from "lucide-react";
+import { Play, PauseCircle } from "lucide-react";
 
 const Rabat = () => {
   const [activeLetter, setActiveLetter] = useState<string | null>(null);
@@ -168,7 +168,7 @@ const Rabat = () => {
                 </ul>
               </div>
               <div className="rounded-xl overflow-hidden shadow-lg">
-                <img 
+                <ArticleImage
                   src="https://images.unsplash.com/photo-1542204165-65bf26472b9b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80" 
                   alt="Festival de cinéma à Rabat" 
                   className="w-full h-full object-cover"
@@ -205,7 +205,7 @@ const Rabat = () => {
                 </ul>
               </div>
               <div className="rounded-xl overflow-hidden shadow-lg">
-                <img 
+                <ArticleImage
                   src="https://images.unsplash.com/photo-1485846234645-a62644f84728?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80" 
                   alt="Studio de cinéma" 
                   className="w-full h-full object-cover"
@@ -242,7 +242,7 @@ const Rabat = () => {
                 </ul>
               </div>
               <div className="rounded-xl overflow-hidden shadow-lg">
-                <img 
+                <ArticleImage
                   src="https://images.unsplash.com/photo-1533928298208-27ff66555d8d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80" 
                   alt="Acteurs marocains" 
                   className="w-full h-full object-cover"
@@ -268,7 +268,7 @@ const Rabat = () => {
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-12">
               <div className="rounded-xl overflow-hidden">
-                <img 
+                <ArticleImage
                   src="https://images.unsplash.com/photo-1551038247-3d9af20df552?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80" 
                   alt="Tour Hassan Rabat" 
                   className="w-full h-64 object-cover"
@@ -284,7 +284,7 @@ const Rabat = () => {
               </div>
               
               <div className="rounded-xl overflow-hidden">
-                <img 
+                <ArticleImage
                   src="https://images.unsplash.com/photo-1503676382389-4809596d5290?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80" 
                   alt="Kasbah des Oudayas" 
                   className="w-full h-64 object-cover"
@@ -446,94 +446,7 @@ const Rabat = () => {
         </div>
       </InteractiveSection>
       
-      <section className="py-16 bg-gray-50">
-        <div className="container mx-auto px-4">
-          <div className="max-w-3xl mx-auto text-center">
-            <h2 className="font-serif text-3xl font-bold mb-6 text-gray-900">
-              Continuez Votre Circuit
-            </h2>
-            <p className="text-gray-600 mb-8">
-              Poursuivez votre exploration des villes impériales du Maroc
-            </p>
-            
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              <Link to="/meknes">
-                <div className="bg-white rounded-xl shadow-md overflow-hidden transition-all duration-300 transform hover:-translate-y-1 hover:shadow-lg border-2 border-morocco-ochre">
-                  <div className="relative h-40 overflow-hidden">
-                    <img
-                      src="https://images.unsplash.com/photo-1466721591366-2d5fba72006d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80"
-                      alt="Meknès"
-                      className="object-cover w-full h-full transition-transform duration-700 hover:scale-110"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                    <div className="absolute bottom-0 left-0 right-0 p-4 flex justify-between items-center">
-                      <h3 className="text-white font-serif text-xl font-bold">
-                        Meknès
-                      </h3>
-                      <span className="bg-white/20 backdrop-blur-sm text-white text-sm py-1 px-3 rounded-full">
-                        Étape Précédente
-                      </span>
-                    </div>
-                  </div>
-                  <div className="p-4 flex justify-between items-center">
-                    <p className="font-serif font-medium text-gray-800">
-                      La Ville des Palais
-                    </p>
-                    <div className="text-morocco-ochre">
-                      <ChevronLeft size={20} />
-                    </div>
-                  </div>
-                </div>
-              </Link>
-              
-              <Link to="/marrakech">
-                <div className="bg-white rounded-xl shadow-md overflow-hidden transition-all duration-300 transform hover:-translate-y-1 hover:shadow-lg border-2 border-morocco-red">
-                  <div className="relative h-40 overflow-hidden">
-                    <img
-                      src="https://images.unsplash.com/photo-1547995886-6dc09384c6e6?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80"
-                      alt="Marrakech"
-                      className="object-cover w-full h-full transition-transform duration-700 hover:scale-110"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                    <div className="absolute bottom-0 left-0 right-0 p-4 flex justify-between items-center">
-                      <h3 className="text-white font-serif text-xl font-bold">
-                        Marrakech
-                      </h3>
-                      <span className="bg-white/20 backdrop-blur-sm text-white text-sm py-1 px-3 rounded-full">
-                        Prochaine Étape
-                      </span>
-                    </div>
-                  </div>
-                  <div className="p-4 flex justify-between items-center">
-                    <p className="font-serif font-medium text-gray-800">
-                      Ville Ocre
-                    </p>
-                    <div className="text-morocco-red">
-                      <ChevronRight size={20} />
-                    </div>
-                  </div>
-                </div>
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="relative py-14">
-        <div className="absolute inset-0 bg-morocco-blue/10" />
-        <div className="container mx-auto px-4 relative z-10">
-          <div className="flex flex-col md:flex-row justify-between gap-4 max-w-4xl mx-auto">
-            <Button asChild variant="outline" className="border-morocco-ochre text-morocco-ochre flex items-center gap-2">
-              <Link to="/meknes"><ChevronLeft size={20} /> Meknès</Link>
-            </Button>
-            <Button asChild className="bg-morocco-red hover:bg-morocco-red/90 text-white flex items-center gap-2">
-              <Link to="/marrakech">Marrakech <ChevronRight size={20} /></Link>
-            </Button>
-          </div>
-        </div>
-      </section>
-      
-      <CityNext />
+      <CityNext city="rabat" />
       </main>
       <Footer />
     </>

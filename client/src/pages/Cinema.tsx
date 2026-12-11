@@ -1,5 +1,7 @@
 
 import React from "react";
+import { Link } from "react-router-dom";
+import ArticleImage from "@/components/ArticleImage";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { EditorialHeader } from "@/components/EditorialHeader";
@@ -142,7 +144,7 @@ const Cinema = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               <Card className="overflow-hidden">
                 <div className="relative h-64">
-                  <img 
+                  <ArticleImage
                     src="https://images.unsplash.com/photo-1579310962131-aa21f240d986?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
                     alt="Nabil Ayouch" 
                     className="w-full h-full object-cover"
@@ -180,7 +182,7 @@ const Cinema = () => {
               
               <Card className="overflow-hidden">
                 <div className="relative h-64">
-                  <img 
+                  <ArticleImage
                     src="https://images.unsplash.com/photo-1537884944318-390069bb8665?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
                     alt="Faouzi Bensaïdi" 
                     className="w-full h-full object-cover"
@@ -218,7 +220,7 @@ const Cinema = () => {
               
               <Card className="overflow-hidden">
                 <div className="relative h-64">
-                  <img 
+                  <ArticleImage
                     src="https://images.unsplash.com/photo-1607313861242-0dbe768b9b18?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
                     alt="Leila Marrakchi" 
                     className="w-full h-full object-cover"
@@ -252,7 +254,7 @@ const Cinema = () => {
               
               <Card className="overflow-hidden">
                 <div className="relative h-64">
-                  <img 
+                  <ArticleImage
                     src="https://images.unsplash.com/photo-1535016120720-40c646be5580?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
                     alt="Farida Benlyazid" 
                     className="w-full h-full object-cover"
@@ -295,7 +297,7 @@ const Cinema = () => {
               <div className="bg-gradient-to-r from-gray-100 to-gray-50 rounded-xl overflow-hidden shadow-lg">
                 <div className="grid grid-cols-1 md:grid-cols-3">
                   <div className="h-64 md:h-full">
-                    <img 
+                    <ArticleImage
                       src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
                       alt="Much Loved" 
                       className="w-full h-full object-cover"
@@ -335,7 +337,7 @@ const Cinema = () => {
               <div className="bg-gradient-to-r from-gray-100 to-gray-50 rounded-xl overflow-hidden shadow-lg">
                 <div className="grid grid-cols-1 md:grid-cols-3">
                   <div className="h-64 md:h-full">
-                    <img 
+                    <ArticleImage
                       src="https://images.unsplash.com/photo-1541600383005-565c949cf777?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
                       alt="Adam" 
                       className="w-full h-full object-cover"
@@ -375,7 +377,7 @@ const Cinema = () => {
               <div className="bg-gradient-to-r from-gray-100 to-gray-50 rounded-xl overflow-hidden shadow-lg">
                 <div className="grid grid-cols-1 md:grid-cols-3">
                   <div className="h-64 md:h-full">
-                    <img 
+                    <ArticleImage
                       src="https://images.unsplash.com/photo-1604218374640-5b554c1c69fe?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
                       alt="Horses of God" 
                       className="w-full h-full object-cover"
@@ -415,7 +417,7 @@ const Cinema = () => {
               <div className="bg-gradient-to-r from-gray-100 to-gray-50 rounded-xl overflow-hidden shadow-lg">
                 <div className="grid grid-cols-1 md:grid-cols-3">
                   <div className="h-64 md:h-full">
-                    <img 
+                    <ArticleImage
                       src="https://images.unsplash.com/photo-1521967694202-9694978762c4?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
                       alt="Sofia" 
                       className="w-full h-full object-cover"
@@ -469,8 +471,8 @@ const Cinema = () => {
                     internationales et promouvant le cinéma marocain sur la scène mondiale.
                   </p>
                   <div className="rounded-lg overflow-hidden mb-4">
-                    <img 
-                      src="https://images.unsplash.com/photo-1515634928627-2a4e0dae3ddf?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
+                    <ArticleImage
+                      src="https://images.unsplash.com/photo-1515634928627-2a4e0dae3ddf?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
                       alt="Festival de Marrakech" 
                       className="w-full h-48 object-cover"
                     />
@@ -496,7 +498,7 @@ const Cinema = () => {
                     Depuis 2008, il valorise la création documentaire et encourage les jeunes réalisateurs marocains.
                   </p>
                   <div className="rounded-lg overflow-hidden mb-4">
-                    <img 
+                    <ArticleImage
                       src="https://images.unsplash.com/photo-1568438350562-2eae6aa8abc0?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
                       alt="FIDADOC" 
                       className="w-full h-48 object-cover"
@@ -523,7 +525,7 @@ const Cinema = () => {
                     "La Momie", "Game of Thrones" et bien d'autres.
                   </p>
                   <div className="rounded-lg overflow-hidden">
-                    <img 
+                    <ArticleImage
                       src="https://images.unsplash.com/photo-1599484206589-e9e7c3132e6f?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
                       alt="Atlas Studios" 
                       className="w-full h-52 object-cover"
@@ -539,7 +541,7 @@ const Cinema = () => {
                     par les cinéastes du monde entier.
                   </p>
                   <div className="rounded-lg overflow-hidden">
-                    <img 
+                    <ArticleImage
                       src="https://images.unsplash.com/photo-1548019904-fb7d8e0a4f55?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
                       alt="Kasbah d'Aït Benhaddou" 
                       className="w-full h-52 object-cover"
@@ -588,9 +590,9 @@ const Cinema = () => {
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             <div className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
-              <img 
-                src="https://images.unsplash.com/photo-1579177881798-49efa0828685?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
-                alt="Cinéma à Fès" 
+              <ArticleImage
+                src="/villes/fes.jpg"
+                alt="Médina de Fès"
                 className="w-full h-48 object-cover"
               />
               <div className="p-6">
@@ -599,15 +601,15 @@ const Cinema = () => {
                   Sa médina labyrinthique, patrimoine mondial, a servi de décor à de nombreux films historiques et drames sociaux.
                 </p>
                 <div className="flex justify-end">
-                  <a href="/fes" className="text-morocco-blue hover:underline">Explorer Fès &rarr;</a>
+                  <Link to="/fes" className="text-morocco-blue hover:underline">Explorer Fès &rarr;</Link>
                 </div>
               </div>
             </div>
             
             <div className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
-              <img 
-                src="https://images.unsplash.com/photo-1560442436-398e174dad7a?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
-                alt="Cinéma à Meknès" 
+              <ArticleImage
+                src="/villes/meknes.jpg"
+                alt="Bab Mansour à Meknès"
                 className="w-full h-48 object-cover"
               />
               <div className="p-6">
@@ -616,15 +618,15 @@ const Cinema = () => {
                   Son architecture monumentale et ses grands espaces ont inspiré des récits historiques liés à l'héritage alaouite.
                 </p>
                 <div className="flex justify-end">
-                  <a href="/meknes" className="text-morocco-ochre hover:underline">Explorer Meknès &rarr;</a>
+                  <Link to="/meknes" className="text-morocco-ochre hover:underline">Explorer Meknès &rarr;</Link>
                 </div>
               </div>
             </div>
             
             <div className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
-              <img 
-                src="https://images.unsplash.com/photo-1540991825428-5b54b09f7338?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
-                alt="Cinéma à Rabat" 
+              <ArticleImage
+                src="/villes/rabat.jpg"
+                alt="Kasbah des Oudayas à Rabat"
                 className="w-full h-48 object-cover"
               />
               <div className="p-6">
@@ -633,15 +635,15 @@ const Cinema = () => {
                   Centre institutionnel du cinéma marocain, accueillant le CCM et divers studios de post-production.
                 </p>
                 <div className="flex justify-end">
-                  <a href="/rabat" className="text-morocco-blue hover:underline">Explorer Rabat &rarr;</a>
+                  <Link to="/rabat" className="text-morocco-blue hover:underline">Explorer Rabat &rarr;</Link>
                 </div>
               </div>
             </div>
             
             <div className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
-              <img 
-                src="https://images.unsplash.com/photo-1548706041-a73b4633b3d7?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
-                alt="Cinéma à Marrakech" 
+              <ArticleImage
+                src="/villes/marrakech.jpg"
+                alt="Place Jemaa el-Fna à Marrakech"
                 className="w-full h-48 object-cover"
               />
               <div className="p-6">
@@ -650,7 +652,7 @@ const Cinema = () => {
                   Épicentre du cinéma marocain avec son festival international annuel et ses nombreuses productions locales et étrangères.
                 </p>
                 <div className="flex justify-end">
-                  <a href="/marrakech" className="text-morocco-red hover:underline">Explorer Marrakech &rarr;</a>
+                  <Link to="/marrakech" className="text-morocco-red hover:underline">Explorer Marrakech &rarr;</Link>
                 </div>
               </div>
             </div>
