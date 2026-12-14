@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
-import { ArrowUpRight, BookOpen, ChevronDown, Menu, X } from "lucide-react";
+import { ArrowUpRight, Route, ChevronDown, Menu, X } from "lucide-react";
+import { savedTrip } from "@/lib/trip";
 import SiteBrand from "./SiteBrand";
 import { cities, culture } from "./navigation";
 
@@ -11,6 +12,7 @@ const groups = [
 ];
 
 const Navbar = () => {
+  const saved = savedTrip();
   const { pathname } = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [section, setSection] = useState("");
@@ -101,10 +103,11 @@ const Navbar = () => {
             </div>
           ))}
           <NavLink className="nav-item nav-carnet" to="/collection" onClick={closeMenus}>
-            <BookOpen size={17} aria-hidden="true" /> Carnet de voyage
+            Carnet de voyage
           </NavLink>
-          <NavLink className="site-action" to="/circuit" onClick={closeMenus}>
-            Circuit impérial <ArrowUpRight size={17} aria-hidden="true" />
+          <NavLink className="nav-item" to="/about" onClick={closeMenus}>À propos</NavLink>
+          <NavLink className="site-action" to={saved?.url ?? "/#planifier"} onClick={closeMenus}>
+            <Route size={18} aria-hidden="true" /> {saved ? "Mon voyage" : "Planifier mon voyage"}
           </NavLink>
         </div>
       </nav>

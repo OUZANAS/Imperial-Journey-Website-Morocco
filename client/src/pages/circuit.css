@@ -1,25 +1,38 @@
-/* La liste et le SVG reflètent la même étape sélectionnée ; les règles adaptent leur disposition à la largeur. */
-.circuit-layout { display: grid; grid-template-columns: minmax(0, .68fr) minmax(0, 1fr); gap: 1rem; }
-.circuit-steps { display: grid; gap: .65rem; align-content: start; }
-.circuit-steps button {
-  display: flex; align-items: center; text-align: left; gap: .9rem;
-  width: 100%; padding: .85rem; border: 1px solid var(--line);
-  background: #fffdf7; transition: background-color 160ms ease;
+/* Comparer les trois possibilités sans perdre le détail du parcours choisi. */
+.comparison { padding-block:clamp(40px,6vw,80px) }
+.row-title { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; margin:12px 0 26px }
+.row-title a,.selected-trip a { display:inline-flex; align-items:center; gap:8px; min-height:42px; color:var(--pine); font-weight:600 }
+.comparison .row-title :is(h1,h2) { margin:0 }
+.plan-tabs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px }
+.plan-tabs button { display:flex; flex-direction:column; gap:10px; text-align:left; padding:22px; background:white; border:1px solid var(--line); border-radius:18px; line-height:1.55 }
+.plan-tabs strong { color:var(--clay) }
+.plan-tabs span { font-size:.92rem; font-weight:550 }
+.plan-tabs small,.selected-trip p { color:var(--muted-ink) }
+.plan-tabs [aria-pressed=true] { background:var(--pine); color:white; border-color:var(--pine) }
+.plan-tabs [aria-pressed=true] strong { color:#ffdbac }
+.plan-tabs [aria-pressed=true] small { color:#ffffffcc }
+.plan-tabs button:hover { border-color:var(--clay) }
+.comparison h2 { font-size:clamp(1.8rem,3vw,2.6rem) }
+.selected-trip { margin:36px 0 }
+.selected-trip .row-title { margin-bottom:14px }
+.selected-trip p { font-size:.92rem; line-height:1.65 }
+.selected-trip li { display:grid; grid-template-columns:clamp(150px,22vw,260px) 1fr; gap:28px; align-items:center; padding:22px 0; border-top:1px solid var(--line) }
+.selected-trip ol { margin:22px 0 }
+.selected-trip img { width:100%; height:180px; object-fit:cover; border-radius:16px }
+.selected-trip b { font-size:.8rem; font-weight:650; color:var(--clay) }
+.selected-trip h3 a { font:600 1.9rem var(--display); gap:12px }
+.selected-trip a:hover,.row-title a:hover { color:var(--clay) }
+.selected-trip p + a { font-size:.86rem; margin-top:8px }
+@media(max-width:760px) {
+ .plan-tabs { grid-template-columns:1fr; gap:10px }
+ .plan-tabs button { padding:14px; gap:5px; font-size:.94rem }
+ .plan-tabs span,.selected-trip p { font-size:.85rem }
+ .comparison .row-title { gap:8px; margin-bottom:16px }
+ .selected-trip li { gap:12px; grid-template-columns:1fr }
+ .selected-trip img { height:145px }
+ .selected-trip .primary { margin-block:8px; width:100% }
 }
-.circuit-steps button:hover, .circuit-steps button[aria-pressed="true"] { background: var(--paper-deep); border-inline-start: 4px solid var(--city-accent); }
-.circuit-steps small { display: block; color: var(--muted-ink); margin-top: .2rem; }
-.step-number { display: grid; place-items: center; width: 2rem; height: 2rem; flex: 0 0 2rem; border-radius: 50%; background: var(--city-accent); color: white; }
-.circuit-map { padding: 1rem; background: #ebefe6; border: 1px solid var(--line); }
-.circuit-map svg { width: min(100%, 420px); display: block; margin: auto; }
-.circuit-map figcaption { font-size: .8rem; color: var(--muted-ink); }
-.circuit-line { fill: none; stroke: var(--fes); stroke-width: 2; stroke-dasharray: 4 4; }
-.circuit-map circle { fill: #fffdf7; stroke: var(--city-accent); stroke-width: 2; transition: fill 160ms ease; }
-.circuit-map text { fill: var(--ink); font-size: 12px; font-weight: 650; }
-.circuit-map g[data-selected="true"] circle { fill: var(--city-accent); }
-.circuit-map g[data-selected="true"] text:not(.circuit-map-label) { fill: white; }
-.circuit-map .circuit-map-label { font-size: 13px; }
-.circuit-detail { grid-column: 1 / -1; }
-.circuit-detail ul { list-style: disc; padding-inline-start: 1.2rem; margin-bottom: 1rem; }
-.circuit-play { min-height: 44px; margin-top: .5rem; text-decoration: underline; text-underline-offset: 3px; }
-@media (prefers-reduced-motion: reduce) { .circuit-play { display: none; } }
-@media (max-width: 640px) { .circuit-layout { grid-template-columns: 1fr; } }
+
+#comparer,#programme { scroll-margin-top:88px }
+.selected-trip .forget { min-height:42px; text-decoration:underline; text-underline-offset:3px }
+.selected-trip .compare-again { font-size:.9rem }

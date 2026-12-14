@@ -1,5 +1,8 @@
 /* Feuille globale : couches Tailwind, variables de thème, navigation, animations et préférences de mouvement. */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap');
+@font-face { font-family:Inter; font-weight:100 900; font-display:swap; src:url("/fonts/inter-latin-wght-normal.woff2") format("woff2") }
+@font-face { font-family:"Playfair Display"; font-weight:400 900; font-display:swap; src:url("/fonts/playfair-display-latin-wght-normal.woff2") format("woff2") }
+@font-face { font-family:"Playfair Display"; font-weight:400 900; font-style:italic; font-display:swap; src:url("/fonts/playfair-display-latin-wght-italic.woff2") format("woff2") }
+@font-face { font-family:Amiri; font-display:swap; src:url("/fonts/amiri-arabic-400-normal.woff2") format("woff2") }
 
 @tailwind base;
 @tailwind components;

@@ -1,5 +1,6 @@
 /* Les chemins content déterminent les classes détectées ; le thème étend les couleurs et les animations. */
 
+import animate from "tailwindcss-animate";
 import type { Config } from "tailwindcss";
 
 export default {
@@ -116,5 +117,5 @@ export default {
 			}
 		}
 	},
-	plugins: [require("tailwindcss-animate")],
+	plugins: [animate],
 } satisfies Config;

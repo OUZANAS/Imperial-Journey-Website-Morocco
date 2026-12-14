@@ -1,62 +1,63 @@
-/* Accueil : les cartes sont construites à partir des villes et des dossiers culturels partagés. */
-import { Link } from "react-router-dom";
-import { ArrowUpRight } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Gamepad2, MapPin, Sparkle } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { EditorialHeader } from "@/components/EditorialHeader";
-import EditorialPhoto from "@/components/EditorialPhoto";
-import { cityStories } from "@/components/cityStories";
+import Planner from "@/components/Planner";
+import ArticleImage from "@/components/ArticleImage";
+import { cityIds, cityStories } from "@/components/cityStories";
 import { culture } from "@/components/navigation";
 
-const culturePhotos: Record<string, string> = {
-  "/arts": "/photos/zellige.jpg",
-  "/music": "/photos/musiclive.jpg",
-  "/cinema": "/photos/cinema.jpg",
-};
+const covers = ["marrakech", "chefchaouen", "tanger", "essaouira"] as const;
 
 export default function Index() {
-  return (
-    <>
-      <Navbar />
-      <main className="editorial-page">
-        <div className="editorial-wrap">
-          <EditorialHeader label="Carnet culturel du Maroc" title="Quatre villes, un Maroc impérial"
-            image={{ src: "/photos/cover.jpg", caption: "Vue illustrée des toits d’une médina marocaine" }} action={{ to: "/circuit", label: "Découvrir le circuit" }}>
-            De la médina de Fès aux places de Marrakech, découvrez les villes impériales à travers leur patrimoine, leurs arts et leurs traditions.
-          </EditorialHeader>
-          <section className="editorial-section" aria-labelledby="home-cities">
-            <p className="editorial-label">Les villes</p>
-            <h2 id="home-cities">Quatre escales, quatre caractères</h2>
-            <div className="editorial-grid city-grid">
-              {Object.entries(cityStories).map(([slug, city]) => (
-                <Link key={slug} to={`/${slug}`} className={`editorial-card city-${slug}`}>
-                  <EditorialPhoto src={city.image.src} />
-                  <div className="editorial-card-body">
-                    <h3>{city.name}</h3><p>{city.reason}</p>
-                    <span className="editorial-link">Explorer {city.name} <ArrowUpRight size={15} aria-hidden="true" /></span>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </section>
-          <section className="editorial-section" aria-labelledby="home-culture">
-            <p className="editorial-label">Culture</p>
-            <h2 id="home-culture">Les gestes, les sons, les images</h2>
-            <div className="editorial-grid culture-grid">
-              {culture.map(({ label, to, detail }) => (
-                <Link key={to} to={to} className="editorial-card">
-                  <EditorialPhoto src={culturePhotos[to]} />
-                  <div className="editorial-card-body">
-                    <h3>{label}</h3><p>{detail}</p>
-                    <span className="editorial-link">Lire le dossier <ArrowUpRight size={15} aria-hidden="true" /></span>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </section>
+  const [slide, setSlide] = useState(0);
+  const { search } = useLocation();
+  useEffect(() => { document.title = "Rihla — Composez votre voyage au Maroc"; }, []);
+  const current = cityStories[covers[slide]];
+  return <>
+    <Navbar />
+    <main>
+      <section className="cover">
+        <img key={slide} src={slide ? "/photos/" + current.photo + ".jpg" : "/rihla.webp"} alt="" fetchPriority="high" />
+        <div className="shell cover-inner">
+          <div className="eyebrow"><Sparkle size={16} fill="currentColor" /> Voyage sur mesure</div>
+          <h1>Le Maroc,<br /><em>à votre rythme.</em></h1>
+          <p>Choisissez votre point de départ et la durée de votre séjour. Découvrez trois itinéraires à votre image.</p>
+          <div className="slide-controls">
+            <Link to={"/" + covers[slide]} aria-live="polite"><MapPin size={16} />{current.name}</Link>
+            <button aria-label="Photo précédente" onClick={() => setSlide((slide + covers.length - 1) % covers.length)}><ArrowLeft /></button>
+            <button aria-label="Photo suivante" onClick={() => setSlide((slide + 1) % covers.length)}><ArrowRight /></button>
+          </div>
         </div>
-      </main>
-      <Footer />
-    </>
-  );
+      </section>
+      <div className="shell">
+        <Planner key={search} />
+        <section id="villes" className="discover">
+          <div className="eyebrow">Destinations</div>
+          <h2>Explorez les villes</h2>
+          <div className="destinations">{cityIds.map(id => {
+            const c = cityStories[id];
+            return <article key={id}>
+              <Link to={"/" + id} className="postcard">
+                <ArticleImage src={"/photos/" + c.photo + ".jpg"} alt="" sizes="(max-width: 700px) 50vw, 25vw" />
+                <div><h3>{c.name}</h3><p>{c.heading}</p></div><ArrowUpRight />
+              </Link>
+              <Link className="game-link" to={"/" + id + "#atelier"} aria-label={"Jouer à " + c.name + " · " + c.game}>
+                <Gamepad2 size={18} />{c.game}<ArrowRight size={15} />
+              </Link>
+            </article>;
+          })}</div>
+        </section>
+        <section className="discover culture-list">
+          <div className="eyebrow">Culture</div><h2>Au-delà des villes</h2>
+          <div>{culture.map(({ to, label, detail }, i) => <Link key={to} to={to}>
+            <ArticleImage src={"/photos/" + ["arts","musiclive","cinema"][i] + ".jpg"} alt="" />
+            <h3>{label} <ArrowUpRight /></h3><p>{detail}</p>
+          </Link>)}</div>
+        </section>
+      </div>
+    </main>
+    <Footer />
+  </>;
 }

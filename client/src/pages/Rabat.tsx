@@ -12,75 +12,9 @@ const Rabat = () => {
     <>
       <Navbar />
       
-      <main className="editorial-body">
+      <main className="editorial-body city-rabat">
       <CityIntro city="rabat" />
       
-      <section id="explore" className="py-16 bg-morocco-blue/10">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto">
-            <div className="bg-white rounded-xl shadow-lg p-6 md:p-8 mb-12">
-              <h2 className="font-serif text-3xl font-bold mb-4 text-gray-900 border-b border-gray-200 pb-4">
-                Journal de Bord - La Capitale
-              </h2>
-              
-              <div className="flex flex-col md:flex-row items-center md:items-start gap-6 py-4">
-                <div className="w-full md:w-1/3 text-center">
-                  <div className="mb-4">
-                    <div className="inline-block rounded-full bg-morocco-blue/20 p-4">
-                      <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8 text-morocco-blue" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
-                      </svg>
-                    </div>
-                  </div>
-                  <h3 className="font-serif text-xl font-semibold text-gray-900">Où Sommes-Nous</h3>
-                  <p className="text-gray-600 mt-2">
-                    Troisième étape du circuit impérial, capitale administrative du Royaume.
-                  </p>
-                </div>
-                
-                <div className="w-full md:w-1/3 text-center">
-                  <div className="mb-4">
-                    <div className="inline-block rounded-full bg-morocco-blue/20 p-4">
-                      <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8 text-morocco-blue" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                      </svg>
-                    </div>
-                  </div>
-                  <h3 className="font-serif text-xl font-semibold text-gray-900">À Découvrir</h3>
-                  <p className="text-gray-600 mt-2">
-                    Tour Hassan, Kasbah des Oudayas, patrimoine et modernité cinématographique.
-                  </p>
-                </div>
-                
-                <div className="w-full md:w-1/3 text-center">
-                  <div className="mb-4">
-                    <div className="inline-block rounded-full bg-morocco-blue/20 p-4">
-                      <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8 text-morocco-blue" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
-                      </svg>
-                    </div>
-                  </div>
-                  <h3 className="font-serif text-xl font-semibold text-gray-900">Expériences</h3>
-                  <p className="text-gray-600 mt-2">
-                    Calligraphie arabe, cinéma marocain et architecture andalou-mauresque.
-                  </p>
-                </div>
-              </div>
-            </div>
-            
-            <div className="aspect-w-16 aspect-h-9 mb-12">
-              <iframe
-                className="w-full h-[400px] rounded-xl shadow-lg"
-                src="https://www.youtube.com/embed/sPlUc-O5RJQ"
-                title="Découvrir Rabat"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-              ></iframe>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <InteractiveSection
         title="La Capitale du Cinéma Marocain"
         subtitle="Un pôle culturel en pleine croissance avec de nombreux festivals et productions"

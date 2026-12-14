@@ -10,8 +10,8 @@ const footerGroups = [
   {
     label: "Préparer le voyage",
     links: [
-      { label: "Circuit impérial", to: "/circuit" },
-      { label: "Carnet de voyage · aperçu", to: "/collection" },
+      { label: "Mon itinéraire", to: "/circuit" },
+      { label: "Carnet de voyage", to: "/collection" },
       { label: "À propos du projet", to: "/about" },
     ],
   },
@@ -22,9 +22,9 @@ const Footer = () => (
     <div className="footer-inner">
       <div className="footer-intro">
         <SiteBrand />
-        <p>Découvrez le patrimoine vivant de Fès, Meknès, Rabat et Marrakech.</p>
-        <Link to="/circuit" className="site-action">
-          Découvrir le circuit <ArrowUpRight size={17} aria-hidden="true" />
+        <p>Huit villes du Maroc, huit jeux et un voyage à composer librement.</p>
+        <Link to="/#planifier" className="site-action">
+          Planifier mon voyage <ArrowUpRight size={17} aria-hidden="true" />
         </Link>
       </div>
       <nav className="footer-links" aria-label="Navigation de pied de page">
@@ -38,7 +38,7 @@ const Footer = () => (
         ))}
       </nav>
       <div className="footer-note">
-        <span>© {new Date().getFullYear()} Voyage impérial</span>
+        <span>© {new Date().getFullYear()} Rihla</span>
         <a href="/credits-photos.html">Crédits des images</a>
         <span>Projet culturel et académique</span>
       </div>
