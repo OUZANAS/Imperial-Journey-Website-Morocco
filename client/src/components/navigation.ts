@@ -1,10 +1,9 @@
-/* Le tableau cities définit aussi l’ordre pédagogique utilisé pour passer au prochain atelier. */
-export const cities = [
-  { label: "Fès", to: "/fes", detail: "Médina et savoir-faire", accent: "fes" },
-  { label: "Meknès", to: "/meknes", detail: "Portes et palais", accent: "meknes" },
-  { label: "Rabat", to: "/rabat", detail: "Patrimoine et Atlantique", accent: "rabat" },
-  { label: "Marrakech", to: "/marrakech", detail: "Souks et jardins", accent: "marrakech" },
-];
+import { cityIds, cityStories } from "./cityStories";
+
+// Le menu suit l’ordre d’exposition de l’accueil. Chaque voyage a son propre ordre.
+export const cities = cityIds.map(accent => ({
+  label: cityStories[accent].name, to: "/" + accent, detail: cityStories[accent].heading, accent,
+}));
 
 export const culture = [
   { label: "Arts et artisanat", to: "/arts", detail: "Matières, gestes et motifs" },

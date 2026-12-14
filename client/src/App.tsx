@@ -4,6 +4,7 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { CityPage } from "./components/CityDetails";
 import Index from "./pages/Index";
 import Fes from "./pages/Fes";
 import Meknes from "./pages/Meknes";
@@ -22,17 +23,15 @@ import Collection from "./pages/Collection";
 const queryClient = new QueryClient();
 
 const SiteRoutes = () => {
-  const { pathname, hash } = useLocation();
-  // Après une navigation vers #atelier, le jeu existe dans le DOM et peut recevoir le focus.
+  const { hash, key } = useLocation();
+  // La clé change également lorsqu’on reprend le même lien après avoir défilé.
   useEffect(() => {
-    if (hash === "#atelier") {
-      const atelier = document.getElementById("atelier");
-      atelier?.focus({ preventScroll: true });
-      atelier?.scrollIntoView({ block: "start" });
-    } else if (!hash) {
-      window.scrollTo({ top: 0, behavior: "instant" });
-    }
-  }, [pathname, hash]);
+    const target = document.getElementById(hash.slice(1));
+    if (target) {
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ block: "start" });
+    } else window.scrollTo({ top: 0, behavior: "instant" });
+  }, [key, hash]);
 
   return (
       <Routes>
@@ -41,6 +40,8 @@ const SiteRoutes = () => {
         <Route path="/meknes" element={<Meknes />} />
         <Route path="/rabat" element={<Rabat />} />
         <Route path="/marrakech" element={<Marrakech />} />
+        {(["tanger", "chefchaouen", "casablanca", "essaouira"] as const).map(city =>
+          <Route key={city} path={"/" + city} element={<CityPage key={city} city={city} />} />)}
         <Route path="/arts" element={<Arts />} />
         <Route path="/music" element={<Music />} />
         <Route path="/cinema" element={<Cinema />} />

@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+import { cityStories, type City } from "@/components/cityStories";
 import { useState } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -105,6 +107,10 @@ const attractions = [
     category: "Artisanat",
     description: "Collection de tapis traditionnels berbères et techniques de tissage."
   },
+  ...(["tanger", "chefchaouen", "essaouira", "casablanca"] as City[]).flatMap((id, i) =>
+    cityStories[id].places.map(([name, description], j) => ({
+      id: 100 + i * 3 + j, name, description, city: cityStories[id].name, category: "Balade",
+    }))),
 ];
 
 // Set élimine les doublons afin que chaque catégorie apparaisse une seule fois dans la liste.
@@ -136,9 +142,9 @@ export default function Collection() {
       <Navbar />
       <main className="editorial-wrap editorial-page">
         <EditorialHeader image={{ src: "/photos/collection.jpg", caption: "La galerie couverte du souk Semmarine à Marrakech" }}
-          label="Carnet de voyage · aperçu" title="Les lieux à découvrir"
+          label="Carnet de voyage" title="Les lieux à découvrir"
           action={{ to: "#repertoire", label: "Consulter le répertoire" }}>
-          Repérez les monuments et les expériences qui vous intéressent. La sauvegarde des visites sera disponible dans une prochaine phase.
+          Repérez les monuments et les expériences qui vous intéressent. Ouvrez le guide de chaque ville pour préparer votre séjour.
         </EditorialHeader>
         <section className="editorial-section" id="repertoire" aria-labelledby="catalog-title">
           <h2 id="catalog-title">Répertoire des découvertes</h2>
@@ -165,6 +171,7 @@ export default function Collection() {
                       <span className="editorial-label">{entry.city} · {entry.category}</span>
                       <h3>{entry.name}</h3>
                       <p>{entry.description}</p>
+                      <Link className="editorial-link" to={"/" + accent}>Explorer {entry.city} →</Link>
                     </article>
                   </li>
                 );

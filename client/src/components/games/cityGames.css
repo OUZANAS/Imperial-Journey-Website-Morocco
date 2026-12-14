@@ -1,0 +1,43 @@
+/* Les couleurs des villes sont aussi reprises sur le plateau et les actions de leur guide. */
+.city-chefchaouen, [data-city=chefchaouen] { --city-accent:#2057a4 }
+.city-essaouira, [data-city=essaouira] { --city-accent:#086d77 }
+.city-tanger, [data-city=tanger] { --city-accent:#245487 }
+.city-casablanca, [data-city=casablanca] { --city-accent:#865025 }
+.workshop:focus { outline:none }
+.workshop { background:color-mix(in srgb, var(--city-accent) 6%, var(--paper)) }
+.workshop-panel, .workshop-intro img { border-radius:18px }
+.workshop-intro h2, .workshop-panel h3 { font-family:Georgia,serif }
+.workshop-intro h2 { font-size:clamp(2rem,4vw,3.5rem) }
+.workshop-intro .tutorial-link, .show-beats { display:inline-flex; align-items:center; gap:8px; min-height:44px; color:var(--city-accent); font-weight:650; margin-bottom:12px }
+.workshop-intro .tutorial-link:hover { text-decoration:underline }
+.workshop dialog { margin:auto; width:min(92vw,650px); background:var(--paper); border-radius:18px; color:var(--ink) }
+.workshop dialog::backdrop { background:#131e22bf }
+.workshop dialog div { display:flex; justify-content:space-between; align-items:center; padding:10px 16px }
+.workshop dialog button { padding:10px }
+.workshop video { display:block; width:100%; max-height:74dvh; background:#183b36 }
+body:has(dialog[open]) { overflow:hidden }
+.pairs,.sea,.directions,.beats,.blue-ramp,.swatches { display:grid; gap:8px; margin:14px auto; grid-template-columns:repeat(4,1fr) }
+.pairs button,.directions button,.beats button,.swatches button,.blue-ramp span,.sea span { min-height:48px; display:grid; place-items:center; background:#f1e9da; color:var(--city-accent); border-radius:10px; font-weight:700 }
+.pairs button { aspect-ratio:1; border:1px solid #c29760; box-shadow:inset 0 0 0 4px #fff6db }
+.pairs button[data-seen=true],.beats button[data-lit=true] { color:white; background:var(--city-accent) }
+.pairs svg,.beats svg { width:52%; height:auto }
+.sea { max-width:290px; gap:4px }
+.sea span { aspect-ratio:1.15; background:#daeff7 }
+.sea .lucide-waves { color:#8fc8dd; width:18px }
+.sea .lucide-mountain { color:#766756; fill:#b89469 }
+.sea .lucide-sailboat,.sea .lucide-tower-control { color:#a53a1a; width:32px; height:32px }
+.directions { max-width:290px }
+.beats { grid-template-columns:repeat(3,1fr) }
+.beats button { border-radius:50%; aspect-ratio:1; align-content:center; gap:6px; background:#c9ebe3 }
+.blue-ramp,.swatches { grid-template-columns:repeat(5,1fr) }
+.swatches button { border-radius:60px 60px 6px 6px; height:clamp(84px,12vw,135px); border:1px solid #79797952 }
+.swatches button:disabled { color:white; opacity:.45 }
+.swatches svg { background:#122b4a; border-radius:50% }
+.pairs button:enabled:hover,.directions button:enabled:hover,.beats button:enabled:hover,.swatches button:enabled:hover { outline:2px solid var(--city-accent); outline-offset:2px }
+@media (max-width:760px) {
+  .workshop-intro figure { display:none }
+  .city-meknes .workshop-intro figure { display:block }
+  .city-meknes .workshop-intro figure img { max-height:140px; object-fit:contain }
+  .workshop-layout { grid-template-columns:1fr; gap:10px }
+  .workshop-panel { min-width:0 }
+}

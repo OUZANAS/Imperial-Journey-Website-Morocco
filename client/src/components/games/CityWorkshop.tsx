@@ -1,13 +1,19 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, RotateCcw } from "lucide-react";
+import { Blues, Pairs, Rhythm, Strait } from "./CityGames";
+import { ArrowRight, RotateCcw, CirclePlay, X } from "lucide-react";
 import ArticleImage from "../ArticleImage";
 import { cities } from "../navigation";
 import { GatePuzzle, LetterStudio, PerfumeStudio, TileStudio } from "./Workshops";
 import "./workshops.css";
+import "./cityGames.css";
 
 // Chaque clé de ville réunit la consigne, le jeu à rendre, son indice et la leçon de fin.
 const workshops = {
+  tanger: { title: "Cap sur le détroit", photo: "baie", caption: "Le littoral de Tanger", instruction: "Guidez le voilier jusqu’au phare avec les boutons ou les flèches du clavier. Contournez les rochers.", hint: "Partez vers la droite et trouvez un passage dans les deux rangées centrales.", lesson: "Le phare du cap Spartel sert de repère aux navires à l’entrée occidentale du détroit de Gibraltar.", Game: Strait },
+  chefchaouen: { title: "Les murs de Chaouen", photo: "bleu", caption: "Les nuances de bleu d’une ruelle de Chefchaouen", instruction: "Retrouvez le dégradé des façades. Touchez les cinq nuances de bleu de la plus claire à la plus sombre.", hint: "Commencez par le bleu presque blanc et terminez par le bleu nuit.", lesson: "La clarté d’une couleur varie avec la lumière. Dans les ruelles du Rif, l’ombre ajoute encore des nuances au bleu des murs.", Game: Blues },
+  casablanca: { title: "Façades en miroir", photo: "casablanca", caption: "La silhouette de Casablanca", instruction: "Retournez deux cartes à la fois. Retrouvez les quatre paires de motifs inspirés des façades Art déco.", hint: "Repérez les numéros des cartes et retenez le premier emplacement de chaque motif.", lesson: "Les éventails, les rayons de soleil et les losanges font partie du vocabulaire géométrique de l’Art déco.", Game: Pairs },
+  essaouira: { title: "La pulsation de Mogador", photo: "skala", caption: "La Skala du port d’Essaouira", instruction: "Observez les cinq pulsations lumineuses. Rejouez-les dans le même ordre, à votre rythme.", hint: "Retenez les numéros des touches qui s’allument. Vous pouvez revoir la séquence avant de jouer.", lesson: "Dans la musique gnaoua, les qraqeb, des castagnettes métalliques, marquent la pulsation autour du guembri.", Game: Rhythm },
   fes: { title: "La rosace de Fès", photo: "zellige", caption: "Zellige de la médersa Ben Youssef, à Marrakech", instruction: "Tournez les quatre carreaux pour réunir leurs arcs au centre et former une rosace.", hint: "Sur chaque carreau, la petite pointe dorée doit se trouver au coin le plus proche du centre.", lesson: "Un seul motif répété par quarts de tour suffit à créer une composition à symétrie de rotation.", Game: TileStudio },
   meknes: { title: "Les fragments de Bab Mansour", photo: "meknes", caption: "La porte Bab Mansour à Meknès", instruction: "Observez la photo, puis choisissez deux fragments pour échanger leurs places et reconstituer la façade.", hint: "Cherchez le ciel sur les deux fragments du haut. Alignez ensuite le passage central et les colonnes de part et d’autre.", lesson: "L’axe du grand passage et la ligne du sol aident à lire l’organisation de la façade de Bab Mansour.", Game: GatePuzzle },
   rabat: { title: "Rabat, lettre à lettre", photo: "calligraphy", caption: "Détail d’une inscription calligraphiée", instruction: "Composez الرباط, le nom arabe de Rabat. Partez de la droite du modèle et choisissez les lettres dans leur ordre de lecture.", hint: "Les six lettres sont alif, lām, rā’, bā’, alif et ṭā’. Le même bouton alif sert deux fois.", lesson: "Les lettres arabes se lisent de droite à gauche. Certaines changent de forme quand elles se lient à leurs voisines.", Game: LetterStudio },
@@ -29,7 +35,8 @@ export default function CityWorkshop({ city }: { city: WorkshopCity }) {
   }, [complete, round]);
   const { title, photo, caption, instruction, hint, lesson, Game } = workshops[city];
   const index = cities.findIndex(entry => entry.accent === city);
-  const next = cities[index + 1];
+  const tutorial = useRef<HTMLDialogElement>(null);
+  const video = useRef<HTMLVideoElement>(null);
   return (
     <section id="atelier" tabIndex={-1} className={`workshop city-${city}`} aria-labelledby="atelier-title">
       <div className="editorial-wrap workshop-layout">
@@ -37,6 +44,19 @@ export default function CityWorkshop({ city }: { city: WorkshopCity }) {
           <p className="editorial-label">Atelier de {cities[index].label}</p>
           <h2 id="atelier-title">{title}</h2>
           <p>{instruction}</p>
+          <button className="tutorial-link" type="button" onClick={() => {
+            tutorial.current?.showModal();
+            const clip = video.current;
+            if (clip) {
+              clip.currentTime = 0;
+              void clip.play().catch(() => { /* Les commandes natives restent disponibles. */ });
+            }
+          }}><CirclePlay size={20} /> Comment jouer ?</button>
+          <dialog ref={tutorial} aria-label="Comment jouer ?" onClose={() => video.current?.pause()}
+            onClick={e => { if (e.target === e.currentTarget) tutorial.current?.close(); }}>
+            <div><strong>{title}</strong><button aria-label="Fermer" onClick={() => tutorial.current?.close()}><X /></button></div>
+            <video ref={video} controls playsInline muted preload="none" src={`/tutoriels/${city}.mp4`} aria-label={instruction} />
+          </dialog>
           <figure>
             <ArticleImage src={`/photos/${photo}.jpg`} alt={city === "meknes" ? "Modèle de la porte avec son passage central, sa partie supérieure et le sol au premier plan" : ""} />
             <figcaption>{caption}</figcaption>
@@ -47,8 +67,8 @@ export default function CityWorkshop({ city }: { city: WorkshopCity }) {
           {complete && (
             <div className="workshop-result">
               <h3 ref={resultHeading} tabIndex={-1}>À retenir</h3><p>{lesson}</p>
-              <Link className="site-action" to={next ? `${next.to}#atelier` : "/circuit"}>
-                {next ? `Atelier suivant · ${next.label}` : "Revoir le circuit"} <ArrowRight size={16} aria-hidden="true" />
+              <Link className="site-action" to="/#villes">
+                Choisir un autre jeu <ArrowRight size={16} aria-hidden="true" />
               </Link>
             </div>
           )}

@@ -13,7 +13,7 @@ export function EditorialHeader({ label, title, children, image, action, seconda
   secondaryAction?: { href: string; label: string };
 }) {
   useEffect(() => {
-    document.title = `${title} — Voyage impérial`;
+    document.title = `${title} — Rihla`;
   }, [title]);
 
   return (

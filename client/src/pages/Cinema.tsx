@@ -1,6 +1,6 @@
 /* Dossier cinéma : un onglet sélectionne la chronologie, les cinéastes, les films ou les festivals et studios. */
 import React from "react";
-import { Link } from "react-router-dom";
+import CultureCities from "@/components/CultureCities";
 import ArticleImage from "@/components/ArticleImage";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -585,81 +585,7 @@ const Cinema = () => {
         </Tabs>
       </div>
       
-      <section className="bg-morocco-red/10 py-16">
-        <div className="container mx-auto px-4">
-          <h2 className="text-3xl font-serif font-bold mb-10 text-center">Le Cinéma à travers les Villes</h2>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
-              <ArticleImage
-                src="/photos/fes.jpg"
-                alt="Vue panoramique de Fès"
-                className="w-full h-48 object-cover"
-              />
-              <div className="p-6">
-                <h3 className="font-serif text-xl font-semibold mb-2">Fès</h3>
-                <p className="text-gray-700 mb-4">
-                  Sa médina labyrinthique, patrimoine mondial, a servi de décor à de nombreux films historiques et drames sociaux.
-                </p>
-                <div className="flex justify-end">
-                  <Link to="/fes" className="text-morocco-blue hover:underline">Explorer Fès &rarr;</Link>
-                </div>
-              </div>
-            </div>
-            
-            <div className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
-              <ArticleImage
-                src="/photos/meknes.jpg"
-                alt="La porte Bab Mansour à Meknès"
-                className="w-full h-48 object-cover"
-              />
-              <div className="p-6">
-                <h3 className="font-serif text-xl font-semibold mb-2">Meknès</h3>
-                <p className="text-gray-700 mb-4">
-                  Son architecture monumentale et ses grands espaces ont inspiré des récits historiques liés à l'héritage alaouite.
-                </p>
-                <div className="flex justify-end">
-                  <Link to="/meknes" className="text-morocco-ochre hover:underline">Explorer Meknès &rarr;</Link>
-                </div>
-              </div>
-            </div>
-            
-            <div className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
-              <ArticleImage
-                src="/photos/rabat.jpg"
-                alt="Les remparts de la kasbah des Oudayas à Rabat"
-                className="w-full h-48 object-cover"
-              />
-              <div className="p-6">
-                <h3 className="font-serif text-xl font-semibold mb-2">Rabat</h3>
-                <p className="text-gray-700 mb-4">
-                  Centre institutionnel du cinéma marocain, accueillant le CCM et divers studios de post-production.
-                </p>
-                <div className="flex justify-end">
-                  <Link to="/rabat" className="text-morocco-blue hover:underline">Explorer Rabat &rarr;</Link>
-                </div>
-              </div>
-            </div>
-            
-            <div className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
-              <ArticleImage
-                src="/photos/marrakech.jpg"
-                alt="La place Jemaa el-Fna à Marrakech"
-                className="w-full h-48 object-cover"
-              />
-              <div className="p-6">
-                <h3 className="font-serif text-xl font-semibold mb-2">Marrakech</h3>
-                <p className="text-gray-700 mb-4">
-                  Épicentre du cinéma marocain avec son festival international annuel et ses nombreuses productions locales et étrangères.
-                </p>
-                <div className="flex justify-end">
-                  <Link to="/marrakech" className="text-morocco-red hover:underline">Explorer Marrakech &rarr;</Link>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <CultureCities theme="cinema" />
       
       </main>
       <Footer />
