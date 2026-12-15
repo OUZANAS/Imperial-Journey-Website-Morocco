@@ -5,12 +5,13 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Planner from "@/components/Planner";
 import ArticleImage from "@/components/ArticleImage";
-import { cityIds, cityStories } from "@/components/cityStories";
+import { useCatalog } from "@/hooks/useCatalog";
 import { culture } from "@/components/navigation";
 
 const covers = ["marrakech", "chefchaouen", "tanger", "essaouira"] as const;
 
 export default function Index() {
+  const { cityIds, cityStories } = useCatalog();
   const [slide, setSlide] = useState(0);
   const { search } = useLocation();
   useEffect(() => { document.title = "Rihla — Composez votre voyage au Maroc"; }, []);

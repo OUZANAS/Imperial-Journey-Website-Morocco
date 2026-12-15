@@ -3,23 +3,39 @@ import { Link, Navigate, useSearchParams, useNavigate } from "react-router-dom";
 import { ArrowRight, Check, Gamepad2, Pencil, Bookmark } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { cityStories } from "@/components/cityStories";
-import { dayLabel, parseTrip, savedTrip, saveTrip, suggestions, tripQuery } from "@/lib/trip";
+import { useCatalog } from "@/hooks/useCatalog";
+import { useSavedTrip } from "@/hooks/useSavedTrip";
+import { useSuggestions } from "@/hooks/useSuggestions";
+import { samePlan } from "@/lib/savedTrip";
+import { dayLabel, parseTrip, tripChoice, tripQuery } from "@/lib/trip";
 import "./circuit.css";
 
 export default function Circuit() {
   const [params] = useSearchParams();
   const navigate = useNavigate();
   const trip = useMemo(() => parseTrip(params), [params]);
-  const plans = useMemo(() => trip ? suggestions(trip) : [], [trip]);
-  const [saved, setSaved] = useState(savedTrip);
+  const { cityStories } = useCatalog();
+  const { plans: proposals, preview, refresh } = useSuggestions(trip);
+  const { saved, revision, status, pending, save, remove, retry, loadLatest } = useSavedTrip();
+  const [review, setReview] = useState("");
   const index = [1, 2].includes(Number(params.get("option"))) ? Number(params.get("option")) : 0;
   useEffect(() => { document.title = "Mes itinéraires — Rihla"; }, []);
+  if (!trip && !params.size && !saved && status === "checking") {
+    return <><Navbar /><main className="shell comparison" role="status">Recherche de votre voyage…</main><Footer /></>;
+  }
   if (!trip) return <Navigate replace to={!params.size && saved ? saved.url : "/#planifier"} />;
-  const plan = plans[index];
   const query = tripQuery(trip);
-  const current = query + "&option=" + index;
-  const active = saved?.url === "/circuit" + current;
+  const current = tripChoice(trip, index);
+  const active = saved?.url === current.url;
+  const reviewing = active && status === "review" && review === preview?.tag;
+  // La fiche enregistrée reste fidèle à la visite choisie, même après une mise à jour du guide.
+  const plans = proposals.map((item, i) =>
+    !reviewing && saved?.index === i && tripQuery(saved.trip) === query ? saved.plan : item);
+  const plan = plans[index];
+  const keep = () => {
+    setReview("");
+    void save({ ...current, plan }, samePlan(plan, proposals[index]) ? preview : undefined);
+  };
   // Sur téléphone, le programme se trouve sous trois cartes empilées.
   const choose = (i: number) => {
     const anchor = window.matchMedia("(max-width: 760px)").matches ? "#programme" : "";
@@ -41,11 +57,27 @@ export default function Circuit() {
       </div>
       <section id="programme" className="selected-trip" aria-live="polite">
         <div className="row-title"><h2>{plan.title}</h2>
-          <button className="primary" disabled={active} onClick={() => { saveTrip(current); setSaved(savedTrip()); }}>
-            {active ? <><Check />Itinéraire enregistré</> : <><Bookmark />Garder ce voyage</>}
+          <button className="primary" disabled={active && !reviewing} onClick={keep}>
+            {active && !reviewing ? <><Check />Itinéraire enregistré</> : <><Bookmark />Garder ce voyage</>}
           </button></div>
         {active && <p>Retrouvez ce parcours dans « Mon voyage » sur ce navigateur.{" "}
-          <button className="forget" onClick={() => { saveTrip(""); setSaved(null); }}>Retirer ce voyage</button>
+          {!revision && !pending && <><button className="forget" onClick={keep}>Synchroniser ce voyage</button>{" "}</>}
+          <button className="forget" onClick={remove}>Retirer ce voyage</button>
+        </p>}
+        {pending && status === "offline" && <p role="status">
+          {pending === "remove" ? "Voyage retiré de ce navigateur. Suppression sur le serveur en attente."
+            : "Voyage conservé sur ce navigateur. Synchronisation en attente."}{" "}
+          <button className="forget" onClick={retry}>Réessayer</button>
+        </p>}
+        {status === "conflict" && <p role="status">Votre voyage a changé dans un autre onglet.{" "}
+          <button className="forget" onClick={loadLatest}>Charger la dernière version</button>
+        </p>}
+        {active && status === "review" && <p role="status">
+          {reviewing ? "Vérifiez le nouveau parcours avant de l’enregistrer." : <>Les propositions ont changé.{" "}
+            <button className="forget" onClick={async () => {
+              const result = await refresh();
+              if (result.isSuccess) setReview(result.data.preview.tag);
+            }}>Revoir les propositions</button></>}
         </p>}
         {plan.distance > 0 && <p>Environ {plan.distance} km à vol d’oiseau entre les étapes. Vérifiez les trajets et les horaires avant de partir.</p>}
         <ol>{plan.legs.map(({ city, first, last, place }) => {

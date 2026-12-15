@@ -1,0 +1,184 @@
+[
+  {
+    "citySlug": "fes",
+    "slug": "bab-boujloud",
+    "name": "Porte Bab Boujloud",
+    "description": "La porte bleue emblématique de la médina de Fès, construite en 1913.",
+    "category": "Monument"
+  },
+  {
+    "citySlug": "fes",
+    "slug": "medersa-bou-inania",
+    "name": "Medersa Bou Inania",
+    "description": "École coranique fondée en 1351, chef-d'œuvre de l'architecture mérinide.",
+    "category": "Monument"
+  },
+  {
+    "citySlug": "fes",
+    "slug": "tanneries-chouara",
+    "name": "Tanneries Chouara",
+    "description": "Les tanneries millénaires où se perpétue la tradition du cuir marocain.",
+    "category": "Artisanat"
+  },
+  {
+    "citySlug": "fes",
+    "slug": "place-nejjarine",
+    "name": "Place Nejjarine",
+    "description": "Place ornée d'une magnifique fontaine et entourée d'ateliers de menuisiers.",
+    "category": "Monument"
+  },
+  {
+    "citySlug": "meknes",
+    "slug": "bab-mansour",
+    "name": "Bab Mansour",
+    "description": "La plus imposante porte du Maroc, construite sous le règne de Moulay Ismaïl.",
+    "category": "Monument"
+  },
+  {
+    "citySlug": "meknes",
+    "slug": "grenier-heri-es-souani",
+    "name": "Grenier Heri es-Souani",
+    "description": "Anciennes écuries royales et greniers souterrains à l'architecture impressionnante.",
+    "category": "Monument"
+  },
+  {
+    "citySlug": "rabat",
+    "slug": "tour-hassan",
+    "name": "Tour Hassan",
+    "description": "Minaret inachevé du XIIe siècle et emblème de la capitale marocaine.",
+    "category": "Monument"
+  },
+  {
+    "citySlug": "rabat",
+    "slug": "kasbah-des-oudayas",
+    "name": "Kasbah des Oudayas",
+    "description": "Ancienne forteresse offrant une vue imprenable sur l'océan Atlantique.",
+    "category": "Monument"
+  },
+  {
+    "citySlug": "rabat",
+    "slug": "musee-mohammed-vi",
+    "name": "Musée Mohammed VI",
+    "description": "Musée d'art moderne et contemporain inauguré en 2014.",
+    "category": "Culture"
+  },
+  {
+    "citySlug": "marrakech",
+    "slug": "koutoubia",
+    "name": "Koutoubia",
+    "description": "Minaret emblématique de Marrakech, construit au XIIe siècle.",
+    "category": "Monument"
+  },
+  {
+    "citySlug": "marrakech",
+    "slug": "place-jemaa-el-fna",
+    "name": "Place Jemaa el-Fna",
+    "description": "Place historique et animation permanente, inscrite au patrimoine de l'UNESCO.",
+    "category": "Culture"
+  },
+  {
+    "citySlug": "marrakech",
+    "slug": "palais-bahia",
+    "name": "Palais Bahia",
+    "description": "Joyau architectural du XIXe siècle avec jardins et cours intérieures.",
+    "category": "Monument"
+  },
+  {
+    "citySlug": "marrakech",
+    "slug": "jardins-majorelle",
+    "name": "Jardins Majorelle",
+    "description": "Oasis urbaine créée par Jacques Majorelle et sauvée par Yves Saint Laurent.",
+    "category": "Culture"
+  },
+  {
+    "citySlug": "marrakech",
+    "slug": "musee-du-tapis",
+    "name": "Musée du Tapis",
+    "description": "Collection de tapis traditionnels berbères et techniques de tissage.",
+    "category": "Artisanat"
+  },
+  {
+    "citySlug": "tanger",
+    "slug": "grand-socco",
+    "name": "Grand Socco",
+    "description": "Commencez sur la place puis passez de la ville moderne aux premières échoppes de la médina.",
+    "category": "Balade"
+  },
+  {
+    "citySlug": "tanger",
+    "slug": "kasbah-de-tanger",
+    "name": "Kasbah de Tanger",
+    "description": "Remontez les ruelles vers les remparts pour voir la baie depuis les hauteurs.",
+    "category": "Balade"
+  },
+  {
+    "citySlug": "tanger",
+    "slug": "cap-spartel",
+    "name": "Cap Spartel",
+    "description": "Prévoyez une sortie hors du centre pour rejoindre le phare et les sentiers au-dessus de l’Atlantique.",
+    "category": "Balade"
+  },
+  {
+    "citySlug": "chefchaouen",
+    "slug": "place-outa-el-hammam",
+    "name": "Place Outa el Hammam",
+    "description": "Observez le contraste entre la terre ocre de la kasbah et les murs bleus de la médina.",
+    "category": "Balade"
+  },
+  {
+    "citySlug": "chefchaouen",
+    "slug": "ruelles-de-la-medina",
+    "name": "Ruelles de la médina",
+    "description": "Cherchez les dégradés de bleu sur les marches et les portes. Demandez avant de photographier une habitation.",
+    "category": "Balade"
+  },
+  {
+    "citySlug": "chefchaouen",
+    "slug": "ras-el-ma",
+    "name": "Ras el-Ma",
+    "description": "Longez les ruelles vers la source pour retrouver la fraîcheur de l’eau à la sortie de la médina.",
+    "category": "Balade"
+  },
+  {
+    "citySlug": "essaouira",
+    "slug": "port-de-peche",
+    "name": "Port de pêche",
+    "description": "Regardez le retour des barques depuis le quai en laissant le passage aux pêcheurs.",
+    "category": "Balade"
+  },
+  {
+    "citySlug": "essaouira",
+    "slug": "medina-de-mogador",
+    "name": "Médina de Mogador",
+    "description": "Repérez le bois de thuya dans les ateliers et écoutez les disques de musique gnaoua chez les disquaires.",
+    "category": "Balade"
+  },
+  {
+    "citySlug": "essaouira",
+    "slug": "skala-du-port",
+    "name": "Skala du port",
+    "description": "Suivez la ligne des remparts pour cadrer les façades blanches entre le ciel et l’océan.",
+    "category": "Balade"
+  },
+  {
+    "citySlug": "casablanca",
+    "slug": "mosquee-hassan-ii",
+    "name": "Mosquée Hassan II",
+    "description": "Depuis le front de mer, observez les lignes du minaret et le reflet du ciel sur les tuiles.",
+    "category": "Balade"
+  },
+  {
+    "citySlug": "casablanca",
+    "slug": "boulevard-mohammed-v",
+    "name": "Boulevard Mohammed V",
+    "description": "Partez du Marché central et cherchez les motifs répétés des balcons et des façades Art déco.",
+    "category": "Balade"
+  },
+  {
+    "citySlug": "casablanca",
+    "slug": "corniche-ain-diab",
+    "name": "Corniche Aïn Diab",
+    "description": "Rejoignez la promenade en fin de journée pour regarder les vagues se briser sur la côte.",
+    "category": "Balade"
+  }
+]

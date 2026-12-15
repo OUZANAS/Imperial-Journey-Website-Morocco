@@ -18,11 +18,13 @@ import Cinema from "./pages/Cinema";
 import Circuit from "./pages/Circuit";
 import About from "./pages/About";
 import Collection from "./pages/Collection";
+import { useJourneySync } from "./hooks/useSavedTrip";
 
 // Un seul client de cache est partagé entre les rendus du fournisseur React Query.
 const queryClient = new QueryClient();
 
 const SiteRoutes = () => {
+  useJourneySync();
   const { hash, key } = useLocation();
   // La clé change également lorsqu’on reprend le même lien après avoir défilé.
   useEffect(() => {

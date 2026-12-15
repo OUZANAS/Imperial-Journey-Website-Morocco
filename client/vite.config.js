@@ -15,6 +15,10 @@ export default defineConfig(({ mode }) => {
         "@": fileURLToPath(new URL("./src", import.meta.url)),
       },
     },
+    build: {
+      // Mettre en cache séparément les bibliothèques de requêtes et de validation.
+      rollupOptions: { output: { manualChunks: { validation: ["zod"], queries: ["@tanstack/react-query"] } } },
+    },
     server: {
       port: 5173,
       strictPort: true,

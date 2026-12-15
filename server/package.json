@@ -5,11 +5,18 @@
   "type": "module",
   "scripts": {
     "dev": "node --watch server.js",
-    "start": "node server.js"
+    "start": "node server.js",
+    "db:init": "node scripts/init-models.js",
+    "seed": "node scripts/seed.js",
+    "test": "node --test",
+    "test:catalog": "node --test integration/catalog.js",
+    "test:journeys": "node --test integration/journeys.js"
   },
   "dependencies": {
+    "cookie": "^0.7.2",
     "cors": "^2.8.6",
     "dotenv": "^17.4.2",
-    "express": "^5.3.0"
+    "express": "^5.3.0",
+    "mongoose": "^9.13.5"
   }
 }

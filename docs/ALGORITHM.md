@@ -1,28 +1,38 @@
-# Imperial Route Optimizer
+# How the planner chooses three itineraries
 
-This design is scheduled for Phase 5. The existing Circuit animation follows a preset drawing.
+The [shared planner](../shared/planner.mjs) takes a validated trip and an ordered catalog of eight cities. The React client requests all three proposals from the [journey API](API.md#journeys) and uses the same calculation locally while waiting or during an outage. Express reads the guides from MongoDB and recalculates before saving a selection.
 
-With latitude `φ` and longitude `λ` in radians, use the Haversine formula:
+## Choose the cities
+
+Keep the departure fixed. A stay in one city visits only the departure. When the traveler specifies stops, visit exactly those additional cities once each, in the order that best fits the ranking below. With no stops and no single-city request, add `min(7, floor(days / 2))` cities from the other seven.
+
+Generate every possible order of the additional cities. Routes end at the last stop. For a pool of `m` cities and `k` stops there are `m! / (m − k)!` orders, at most 5,040. One city gives a single route with zero distance.
+
+## Rank the routes
+
+For each pair of consecutive city centers, compute the Haversine distance in kilometers with latitude `φ` and longitude `λ` in radians.
 
 ```text
 a = sin²((φ₂ − φ₁) / 2) + cos(φ₁) × cos(φ₂) × sin²((λ₂ − λ₁) / 2)
-distance = 2 × 6371 × asin(sqrt(a))
+distance = 2 × 6371 × asin(sqrt(min(1, a)))
 ```
 
-Clamp `a` to the interval from 0 to 1 to account for rounding. The output is an approximate geographical distance in kilometers along Earth's surface. It cannot describe roads, traffic or journey time.
+Sum the distances along each route, then round the total to the nearest kilometer. Sort in ascending order. Ties retain the enumeration order from the catalog or the supplied list of stops. These distances are geographical estimates and exclude road conditions, timetables and traffic.
 
-```text
-validate the selected IDs, fixed start, coordinates and round-trip flag
-preserve the supplied order of the other cities as the baseline
-generate all permutations of the other cities
-for each permutation:
-    prepend the departure and append it again for a round trip with multiple cities
-    sum consecutive legs and keep the shortest candidate
-return route, legs, original distance, savings and number of candidates
-```
+Choose the shortest route for each distinct set of cities until there are three choices. If fewer sets are possible, fill the remaining places with other orders ranked by distance. If there are fewer than three routes, cycle through the available ones.
 
-For example, with fixed departure A and supplied order A–C–B, let the illustrative leg distances be A–C = 8 km, A–B = 3 km and B–C = 6 km. The original route is 14 km and A–B–C is 9 km. Two candidates are evaluated, saving 5 km or about 35.7%. If a return is requested, both totals become 17 km. Keep the earlier candidate for ties using a consistent floating-point tolerance.
+## Assign days and visits
 
-Reject missing or duplicate IDs, a departure outside the selection, invalid coordinates and selections outside the four-city catalog. One city yields one order and zero legs, including with the return option. Savings percentage is zero when the baseline is zero.
+Allocate `floor(days / numberOfCities)` days to each city. Give one additional day to successive cities until all days are assigned. Start distributing extra days at the first city for option 0, the second for option 1 and the third for option 2, wrapping around as needed. Each city contributes the highlight at the same index as the option. Even a single-city trip offers three visits.
 
-For `n` selected cities, `k = n − 1` are permuted. Materializing all orders and scanning each route takes `Θ(n × k!)` time and `Θ(n × k!)` space for the planned implementation. Recursion contributes `O(n)` stack depth. Recheck these bounds once the code exists. At `n = 4`, only six candidates need evaluation.
+## Example
+
+For [six days starting in Tanger](http://localhost:5173/circuit?depart=tanger&jours=6), the planner considers 210 orders of three additional cities and produces the following results with the seed data.
+
+| Option | Route | Days per city | Distance |
+| --- | --- | --- | --- |
+| 0 · Les incontournables | Tanger → Chefchaouen → Fès → Meknès | 2, 2, 1, 1 | 265 km |
+| 1 · Au fil des ruelles | Tanger → Chefchaouen → Meknès → Rabat | 1, 2, 2, 1 | 347 km |
+| 2 · Les belles échappées | Tanger → Chefchaouen → Rabat → Casablanca | 1, 1, 2, 2 | 363 km |
+
+The [server tests](../server/tests/planner.test.js) check these routes, single-city visits, manual stops and all eight cities. The [client tests](../client/trip.test.mjs) check durations, all departures and shareable links.

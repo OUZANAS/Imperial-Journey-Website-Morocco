@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { Blues, Pairs, Rhythm, Strait } from "./CityGames";
 import { ArrowRight, RotateCcw, CirclePlay, X } from "lucide-react";
 import ArticleImage from "../ArticleImage";
-import { cities } from "../navigation";
+import { useCatalog } from "@/hooks/useCatalog";
 import { GatePuzzle, LetterStudio, PerfumeStudio, TileStudio } from "./Workshops";
 import "./workshops.css";
 import "./cityGames.css";
@@ -34,14 +34,14 @@ export default function CityWorkshop({ city }: { city: WorkshopCity }) {
     else if (round > 0) playArea.current?.focus();
   }, [complete, round]);
   const { title, photo, caption, instruction, hint, lesson, Game } = workshops[city];
-  const index = cities.findIndex(entry => entry.accent === city);
+  const { cityStories } = useCatalog();
   const tutorial = useRef<HTMLDialogElement>(null);
   const video = useRef<HTMLVideoElement>(null);
   return (
     <section id="atelier" tabIndex={-1} className={`workshop city-${city}`} aria-labelledby="atelier-title">
       <div className="editorial-wrap workshop-layout">
         <header className="workshop-intro">
-          <p className="editorial-label">Atelier de {cities[index].label}</p>
+          <p className="editorial-label">Atelier de {cityStories[city].name}</p>
           <h2 id="atelier-title">{title}</h2>
           <p>{instruction}</p>
           <button className="tutorial-link" type="button" onClick={() => {

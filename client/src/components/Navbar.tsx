@@ -1,18 +1,19 @@
 import { useEffect, useRef, useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import { ArrowUpRight, Route, ChevronDown, Menu, X } from "lucide-react";
-import { savedTrip } from "@/lib/trip";
+import { useSavedTrip } from "@/hooks/useSavedTrip";
 import SiteBrand from "./SiteBrand";
-import { cities, culture } from "./navigation";
+import { culture } from "./navigation";
+import { useCatalog } from "@/hooks/useCatalog";
 
 // Les menus déroulants reprennent les mêmes destinations que les liens du pied de page.
-const groups = [
-  { id: "villes", label: "Villes", links: cities },
-  { id: "culture", label: "Culture", links: culture },
-];
-
 const Navbar = () => {
-  const saved = savedTrip();
+  const { cities } = useCatalog();
+  const groups = [
+    { id: "villes", label: "Villes", links: cities },
+    { id: "culture", label: "Culture", links: culture },
+  ];
+  const { saved } = useSavedTrip();
   const { pathname } = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [section, setSection] = useState("");

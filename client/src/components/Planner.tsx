@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { ArrowRight, CalendarDays, ChevronDown, MapPin, MapPinned } from "lucide-react";
-import { cityIds, cityStories, isCity, type City } from "./cityStories";
+import { isCity, type City } from "./cityStories";
+import { useCatalog } from "@/hooks/useCatalog";
 import { dayLabel, parseTrip, tripQuery } from "@/lib/trip";
 
 export default function Planner() {
+  const { cityIds, cityStories } = useCatalog();
   const [params] = useSearchParams();
   const initial = parseTrip(params);
   const [start, setStart] = useState<City | "">(initial?.start ?? "");

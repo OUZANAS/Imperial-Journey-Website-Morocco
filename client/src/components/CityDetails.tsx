@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight, Gamepad2, MapPin, Play, Route } from "lucide-react";
-import { cityStories, type City } from "./cityStories";
-import { savedTrip, suggestions, tripQuery } from "@/lib/trip";
+import type { City } from "./cityStories";
+import { useCatalog } from "@/hooks/useCatalog";
+import { tripQuery } from "@/lib/trip";
+import { useSavedTrip } from "@/hooks/useSavedTrip";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
 import CityWorkshop from "./games/CityWorkshop";
@@ -14,6 +16,7 @@ const filmPhotos: Record<City, string> = {
 };
 
 export function CityIntro({ city }: { city: City }) {
+  const { cityStories } = useCatalog();
   const c = cityStories[city];
   const [play, setPlay] = useState(false);
   useEffect(() => { document.title = c.name + " · " + c.heading + " — Rihla"; }, [c]);
@@ -56,8 +59,9 @@ export function CityIntro({ city }: { city: City }) {
 }
 
 export function CityNext({ city }: { city: City }) {
-  const saved = savedTrip();
-  const legs = saved ? suggestions(saved.trip)[saved.index].legs : [];
+  const { cityStories } = useCatalog();
+  const { saved } = useSavedTrip();
+  const legs = saved?.plan.legs ?? [];
   const pos = legs.findIndex(leg => leg.city === city);
   const next = pos >= 0 ? legs[pos + 1]?.city : undefined;
   return <section className="shell editorial-next">

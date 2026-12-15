@@ -1,7 +1,8 @@
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import ArticleImage from "./ArticleImage";
-import { cityIds, cityStories, type City } from "./cityStories";
+import type { City } from "./cityStories";
+import { useCatalog } from "@/hooks/useCatalog";
 
 // Un angle de visite par dossier, pour que chaque guide soit accessible depuis les trois thèmes.
 const themes = {
@@ -41,6 +42,7 @@ const themes = {
 } satisfies Record<string, Record<City | "heading", string>>;
 
 export default function CultureCities({ theme }: { theme: keyof typeof themes }) {
+  const { cityIds, cityStories } = useCatalog();
   const entry = themes[theme];
   return <section className="shell discover">
     <div className="eyebrow">Huit escales</div>
