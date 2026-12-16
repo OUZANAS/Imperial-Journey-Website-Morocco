@@ -37,6 +37,7 @@ type SidebarContext = {
 
 const SidebarContext = React.createContext<SidebarContext | null>(null)
 
+/** Donne aux commandes et aux panneaux accès à la même instance de SidebarProvider. */
 function useSidebar() {
   const context = React.useContext(SidebarContext)
   if (!context) {
@@ -67,6 +68,7 @@ const SidebarProvider = React.forwardRef<
     ref
   ) => {
     const isMobile = useIsMobile()
+    // Le tiroir mobile a son propre état. Le fermer laisse intact le choix de présentation sur grand écran.
     const [openMobile, setOpenMobile] = React.useState(false)
 
     // This is the internal state of the sidebar.
@@ -75,6 +77,7 @@ const SidebarProvider = React.forwardRef<
     const open = openProp ?? _open
     const setOpen = React.useCallback(
       (value: boolean | ((value: boolean) => boolean)) => {
+        // Le parent peut fournir une valeur ou une fonction qui inverse l’état courant.
         const openState = typeof value === "function" ? value(open) : value
         if (setOpenProp) {
           setOpenProp(openState)
@@ -89,6 +92,7 @@ const SidebarProvider = React.forwardRef<
     )
 
     // Helper to toggle the sidebar.
+    // Sur téléphone, le raccourci agit sur le tiroir. Sur ordinateur, il réduit ou déploie la barre latérale.
     const toggleSidebar = React.useCallback(() => {
       return isMobile
         ? setOpenMobile((open) => !open)
@@ -108,6 +112,7 @@ const SidebarProvider = React.forwardRef<
       }
 
       window.addEventListener("keydown", handleKeyDown)
+      // Retire l’ancien raccourci si le changement de largeur modifie la commande active.
       return () => window.removeEventListener("keydown", handleKeyDown)
     }, [toggleSidebar])
 
@@ -115,6 +120,7 @@ const SidebarProvider = React.forwardRef<
     // This makes it easier to style the sidebar with Tailwind classes.
     const state = open ? "expanded" : "collapsed"
 
+    // Mémorise les valeurs partagées pour limiter les mises à jour des consommateurs du contexte.
     const contextValue = React.useMemo<SidebarContext>(
       () => ({
         state,
@@ -191,6 +197,7 @@ const Sidebar = React.forwardRef<
       )
     }
 
+    // Le panneau mobile utilise une fenêtre latérale qui se ferme indépendamment de la version de bureau.
     if (isMobile) {
       return (
         <Sheet open={openMobile} onOpenChange={setOpenMobile} {...props}>
@@ -650,6 +657,7 @@ const SidebarMenuSkeleton = React.forwardRef<
   }
 >(({ className, showIcon = false, ...props }, ref) => {
   // Random width between 50 to 90%.
+  // La largeur aléatoire du texte de chargement reste constante pendant la vie de cette ligne.
   const width = React.useMemo(() => {
     return `${Math.floor(Math.random() * 40) + 50}%`
   }, [])

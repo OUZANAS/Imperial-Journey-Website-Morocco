@@ -5,6 +5,7 @@ import { Toaster as Sonner } from "sonner"
 type ToasterProps = React.ComponentProps<typeof Sonner>
 
 const Toaster = ({ ...props }: ToasterProps) => {
+  // Sans thème explicite, les notifications Sonner suivent la préférence du système.
   const { theme = "system" } = useTheme()
 
   return (

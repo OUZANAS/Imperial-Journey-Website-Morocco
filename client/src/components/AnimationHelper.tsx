@@ -21,12 +21,15 @@ export const RevealOnScroll: React.FC<IntersectionObserverProps> = ({
   const ref = useRef<HTMLDivElement>(null);
   
   useEffect(() => {
+    // Le navigateur signale les changements de visibilité sans exécuter un calcul à chaque défilement.
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
+            // Décale l’apparition du contenu et vérifie à nouveau la référence après le délai.
             setTimeout(() => {
               if (ref.current) {
+                // Découpe la liste de classes pour ajouter séparément chaque nom à classList.
                 ref.current.classList.add(...animationClass.split(' '));
               }
             }, delay);
@@ -36,6 +39,7 @@ export const RevealOnScroll: React.FC<IntersectionObserverProps> = ({
       { threshold, rootMargin }
     );
     
+    // Conserve le nœud observé pour pouvoir le détacher même si la référence change entre deux rendus.
     const currentRef = ref.current;
     
     if (currentRef) {

@@ -26,13 +26,16 @@ const ParallaxBackground: React.FC<ParallaxBackgroundProps> = ({
       if (!containerRef.current) return;
       
       const rect = containerRef.current.getBoundingClientRect();
+      // Le décor est partiellement visible tant que son bas dépasse le haut de la fenêtre et que son haut reste à l’écran.
       const isInView = rect.top < window.innerHeight && rect.bottom > 0;
       
       if (isInView) {
         setIsVisible(true);
         const scrollPosition = window.scrollY;
+        // Convertit la position du bloc dans la fenêtre en position dans la page pour calculer le déplacement relatif.
         const elementOffset = rect.top + scrollPosition;
         const relativeScroll = scrollPosition - elementOffset;
+        // Une force de 30 déplace l’arrière-plan de 30 pixels pour 100 pixels de déplacement relatif.
         setOffsetY(relativeScroll * (strength / 100));
       }
     };
@@ -40,6 +43,7 @@ const ParallaxBackground: React.FC<ParallaxBackgroundProps> = ({
     window.addEventListener("scroll", handleScroll);
     handleScroll(); // Initialize on mount
     
+    // Retire l’ancien gestionnaire au démontage ou lorsque la force du défilement change.
     return () => window.removeEventListener("scroll", handleScroll);
   }, [strength]);
 

@@ -21,6 +21,7 @@ const Arts = () => {
         </EditorialHeader>
       </div>
       
+      {/* L’action « Lire le dossier » de l’en-tête amène directement à cette section de la page. */}
       <div id="dossier" className="container mx-auto px-4 py-12">
         <div className="max-w-4xl mx-auto mb-12 text-center">
           <h2 className="text-3xl font-serif font-bold mb-4">
@@ -233,6 +234,7 @@ const Arts = () => {
         </Tabs>
       </div>
       
+      {/* Le thème arts sélectionne une idée de visite par ville tout en conservant l’ordre du catalogue. */}
       <CultureCities theme="arts" />
       
       </main>

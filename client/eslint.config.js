@@ -19,7 +19,9 @@ export default tseslint.config(
       "react-refresh": reactRefresh,
     },
     rules: {
+      // Contrôle les appels de hooks React et les dépendances des effets.
       ...reactHooks.configs.recommended.rules,
+      // Fast Refresh vérifie que les modules de composants ne mélangent pas leurs exports avec des fonctions utilitaires.
       "react-refresh/only-export-components": [
         "warn",
         { allowConstantExport: true },

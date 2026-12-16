@@ -5,6 +5,7 @@ import type { City } from "./cityStories";
 import { useCatalog } from "@/hooks/useCatalog";
 
 // Un angle de visite par dossier, pour que chaque guide soit accessible depuis les trois thèmes.
+// Le contrôle satisfies exige une accroche par ville et un titre pour chacun des thèmes.
 const themes = {
   arts: {
     heading: "Les gestes et les matières",
@@ -43,10 +44,12 @@ const themes = {
 
 export default function CultureCities({ theme }: { theme: keyof typeof themes }) {
   const { cityIds, cityStories } = useCatalog();
+  // Le dossier choisit les textes, tandis que le catalogue fournit les noms, les photos et l’ordre des villes.
   const entry = themes[theme];
   return <section className="shell discover">
     <div className="eyebrow">Huit escales</div>
     <h2>{entry.heading}</h2>
+    {/* Un même guide reste accessible depuis Arts, Musique et Cinéma avec une description propre au thème. */}
     <div className="destinations">
       {cityIds.map(id => <article key={id}>
         <Link className="culture-city" to={"/" + id}>

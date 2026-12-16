@@ -14,6 +14,7 @@ interface CityCardProps {
 }
 
 const CityCard = ({ city }: CityCardProps) => {
+  // Le premier modèle de carte associe une couleur aux quatre villes initiales et prévoit une bordure neutre sinon.
   const getBorderColor = () => {
     switch (city.id) {
       case "fes":
@@ -62,6 +63,7 @@ const CityCard = ({ city }: CityCardProps) => {
           {city.title}
         </h4>
         <p className="text-gray-600 mb-4 line-clamp-3">{city.description}</p>
+        {/* Le même identifiant sert à choisir la couleur et à ouvrir la route du guide. */}
         <Link to={`/${city.id}`}>
           <Button className={`w-full ${getButtonColor()} text-white`}>
             Découvrir

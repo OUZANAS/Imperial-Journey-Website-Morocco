@@ -16,6 +16,7 @@ const clientUrl = "http://localhost:5173";
 let server;
 let base;
 
+/** Démarre ou redémarre l’API sur un port libre en la reconnectant à la même base temporaire. */
 async function start() {
   await connectDatabase(uri);
   server = createApp({ clientUrl }).listen(0, "127.0.0.1");
@@ -23,29 +24,34 @@ async function start() {
   base = `http://127.0.0.1:${server.address().port}/api/journeys`;
 }
 
+/** Attend la fermeture du serveur HTTP en conservant la base pour le test de redémarrage. */
 async function closeServer() {
   if (server?.listening) await new Promise(resolve => server.close(resolve));
 }
 
+// Prépare les index et charge les guides nécessaires au calcul des voyages.
 before(async () => {
   await start();
   await Promise.all([City.init(), Journey.init()]);
   await City.insertMany(guides.map((city, i) => ({ ...city, displayOrder: i + 1 })));
 });
 
+// Vérifie le nom de la base active avant de supprimer la base temporaire créée pour ces tests.
 after(async () => {
   try {
     await closeServer();
     const db = mongoose.connection.db;
+    // La suppression ne concerne que la base dont le nom a été généré au début de cette exécution.
     if (db && db.databaseName === database) await db.dropDatabase();
   } finally {
     await mongoose.disconnect();
   }
 });
 
-// Un pot de cookies distinct par visiteur, comme dans deux profils de navigateur.
+/** Simule un profil de navigateur qui conserve son propre cookie entre les requêtes. */
 function visitor() {
   let cookie;
+  // Envoie le cookie courant puis mémorise celui que le serveur renvoie après une écriture.
   return async function request(method, body, headers = {}) {
     const path = method === "POST" ? "/optimize" : "/current";
     const response = await fetch(base + path, {
@@ -58,12 +64,13 @@ function visitor() {
     if (issued) {
       assert.match(issued, /HttpOnly/i);
       assert.match(issued, /SameSite=Lax/i);
+      // Pour la requête suivante, le navigateur renvoie seulement la paire nom=valeur du cookie.
       cookie = issued.split(";")[0];
     }
     return {
       status: response.status,
       headers: response.headers,
-      data: response.status === 204 ? null : await response.json(),
+      data: response.status === 204 ? null : await response.json(), // Une réponse 204 a un corps vide.
     };
   };
 }
@@ -85,16 +92,19 @@ test("Calculer un voyage ne sauvegarde rien, puis le choix survit à un redémar
   };
   const saved = await first("PUT", selected);
   assert.equal(saved.status, 201);
+  // Le choix d’indice 1 doit restituer précisément la deuxième proposition affichée.
   assert.deepEqual(saved.data.legs, plans.data[1].legs);
   assert.equal(saved.data.distance, 347);
   assert.equal(saved.data.revision, 0);
   assert.ok(!("_id" in saved.data) && !("ownerDigest" in saved.data));
   assert.equal((await second("GET")).data, null);
   assert.equal(await Journey.countDocuments(), 1);
+  // Répéter le même PUT doit conserver la révision et les dates de la première sauvegarde.
   const retry = await first("PUT", selected);
   assert.equal(retry.status, 200);
   assert.deepEqual(retry.data, saved.data);
 
+  // Redémarre l’API sans perdre le cookie pour vérifier que MongoDB conserve le voyage entre deux connexions.
   await closeServer();
   await mongoose.disconnect();
   await start();
@@ -109,6 +119,7 @@ test("Calculer un voyage ne sauvegarde rien, puis le choix survit à un redémar
   assert.equal(updated.data.distance, 0);
   assert.equal(updated.data.legs[0].place.name, "Tannerie Chouara");
   assert.equal(await Journey.countDocuments(), 1);
+  // Après le remplacement, l’ancienne révision ne doit plus permettre de modifier ou de supprimer le voyage.
   assert.equal((await first("PUT", selected, { "If-Match": oldTag })).status, 412);
   assert.equal((await first("DELETE", undefined, { "If-Match": oldTag })).status, 412);
   assert.deepEqual((await first("GET")).data, updated.data);
@@ -157,6 +168,7 @@ test("Une modification du catalogue ne remplace pas le voyage affiché sans nouv
     assert.deepEqual(restored.data, saved.data);
     assert.equal(restored.headers.get("etag"), revision);
 
+    // Une nouvelle comparaison fournit l’empreinte du parcours corrigé et autorise la sauvegarde.
     const fresh = await request("POST", trip);
     assert.notEqual(fresh.headers.get("etag"), previewTag);
     const updated = await request("PUT", selection, {
@@ -181,9 +193,11 @@ test("Deux onglets ne peuvent pas remplacer la même révision en parallèle", a
   assert.equal(duplicate.status, 412);
 
   const headers = { "If-Match": saved.headers.get("etag") };
+  // Lance deux sauvegardes sur la même révision, comme si deux onglets validaient des choix différents.
   const attempts = await Promise.all([1, 2].map(selectedOption =>
     request("PUT", { ...selection, selectedOption }, headers)));
   const winner = attempts.find(result => result.status === 200);
+  // Le conflit peut être détecté à la lecture par le contrôleur (412) ou à l’écriture par Mongoose (409).
   const conflict = attempts.find(result => result.status === 409 || result.status === 412);
   assert.ok(winner && conflict);
   assert.equal(conflict.headers.has("set-cookie"), false);
@@ -222,6 +236,7 @@ test("Les voyages expirés deviennent invisibles avant le nettoyage par MongoDB"
   assert.equal(result.status, 201);
   const indexes = await Journey.collection.indexes();
   assert.ok(indexes.some(index => index.key.expiresAt && index.expireAfterSeconds === 0));
+  // Une date passée permet de vérifier le filtre expiresAt sans attendre la suppression périodique de MongoDB.
   await Journey.updateOne({ start: trip.start }, { $set: { expiresAt: new Date(0) } });
   assert.equal((await request("GET")).data, null);
 });

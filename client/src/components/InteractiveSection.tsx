@@ -17,6 +17,7 @@ const InteractiveSection = ({
   className,
   inverted = false,
 }: InteractiveSectionProps) => {
+  // La variante inverted adapte le contraste du fond et des textes. children reçoit le contenu du guide.
   return (
     <section
       className={cn(

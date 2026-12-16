@@ -19,15 +19,18 @@ const database = "rihla_browser_" + randomUUID();
 const backend = createServer();
 let db, site, origin, browser;
 
+// Le test relie un navigateur, un vrai serveur Express et une base MongoDB temporaire.
 before(async () => {
   db = await connectDatabase("mongodb://127.0.0.1:27017/" + database);
   await Journey.init();
+  // Les deux collections reprennent le catalogue validé par le même code que le script de peuplement.
   for (const { Model, rows } of await prepareCatalog()) {
     await Model.init();
     await Model.insertMany(rows);
   }
   backend.listen(0, "127.0.0.1");
   await once(backend, "listening");
+  // Vite sert la version compilée et relaie les requêtes /api au port attribué au serveur de test.
   site = await preview({
     configFile: false, logLevel: "error",
     preview: { host: "127.0.0.1", port: 0, proxy: { "/api": "http://127.0.0.1:" + backend.address().port } },
@@ -45,17 +48,20 @@ after(async () => {
     await browser?.close();
     site?.httpServer.close();
     backend.close();
+    // La comparaison du nom protège les autres bases lors du nettoyage, y compris si le démarrage échoue.
     if (db?.connection.db?.databaseName === database) await db.connection.db.dropDatabase();
   } finally {
     await db?.disconnect();
   }
 });
 
+/** Ouvre un profil isolé à la largeur demandée et vérifie les erreurs JavaScript à la fermeture. */
 async function openPage(t, width = 1280) {
   const context = await browser.newContext({ viewport: { width, height: 850 }, baseURL: origin });
   const errors = [];
   context.setDefaultTimeout(8000);
   context.on("page", page => page.on("pageerror", error => errors.push(error.message)));
+  // Les requêtes externes sont bloquées pour que les scénarios dépendent uniquement du site local.
   await context.route("**/*", route => route.request().url().startsWith(origin + "/") ? route.continue() : route.abort());
   t.after(async () => {
     await context.close();
@@ -66,6 +72,7 @@ async function openPage(t, width = 1280) {
 
 const circuit = "/circuit?depart=tanger&jours=6";
 const current = "/api/journeys/current";
+// Prépare l’attente avant le clic pour ne pas manquer une réponse HTTP rapide.
 const write = (page, method) => page.waitForResponse(response =>
   response.url().endsWith(current) && response.request().method() === method && response.ok());
 
@@ -83,6 +90,7 @@ test("Planifier, sauvegarder, retrouver le voyage depuis MongoDB, le remplacer e
   assert.equal((await calculation).status(), 200);
   await page.locator(".plan-tabs button").nth(1).click();
   await page.getByText(/Environ 347 km/).waitFor();
+  // Plusieurs composants lisent les mêmes données. Le cache partagé doit éviter les appels en double.
   for (const path of ["/api/cities", "/api/attractions", "/api/journeys/optimize"]) {
     assert.equal(calls.filter(item => item === path).length, 1);
   }
@@ -94,6 +102,7 @@ test("Planifier, sauvegarder, retrouver le voyage depuis MongoDB, le remplacer e
   assert.equal((await Journey.findOne()).distance, 347);
   await page.locator(".selected-trip h3 a").first().click();
   await page.locator(".city-itinerary-links a[href='/chefchaouen']").waitFor();
+  // Efface la copie locale en conservant le cookie pour prouver que la restauration passe par le serveur.
   await page.evaluate(() => localStorage.clear());
   await page.goto("/circuit");
   await page.waitForURL(origin + circuit + "&option=1");
@@ -116,6 +125,7 @@ test("Le catalogue et les propositions réagissent aux corrections dans MongoDB"
   const page = await openPage(t, 820);
   const original = await City.findOne({ slug: "tanger" });
   const first = await Attraction.findOne({ displayOrder: 1 });
+  // Rétablit les données originales même si une assertion échoue après la correction simulée.
   t.after(async () => {
     await City.updateOne({ slug: "tanger" }, { heading: original.heading, "places.0.name": original.places[0].name });
     await Attraction.updateOne({ displayOrder: 1 }, { name: first.name });
@@ -138,6 +148,7 @@ test("Le catalogue et les propositions réagissent aux corrections dans MongoDB"
 
 test("Sur mobile, un retrait hors ligne reste prioritaire après rechargement", async t => {
   const page = await openPage(t, 390);
+  // Interrompt seulement le trafic de l’API. Les pages restent accessibles avec leurs données intégrées.
   await page.route("**/api/**", route => route.abort());
   await page.goto(circuit);
   await page.locator(".plan-tabs button").last().click();
@@ -170,6 +181,7 @@ test("Chaque guide conserve son jeu et son tutoriel sans charger YouTube à l’
   page.on("request", request => {
     if (request.url().includes("youtube")) external.push(request.url());
   });
+  // Ouvre chaque guide à l’ancre de l’atelier pour vérifier son jeu sans démarrer la vidéo distante.
   for (const { slug } of await City.find().lean()) {
     await page.goto("/" + slug + "#atelier");
     await page.locator("#atelier .workshop-panel").waitFor();
@@ -189,6 +201,7 @@ test("Un ancien lien reste local et un second onglet suit la sauvegarde explicit
   await page.locator(".site-nav a.site-action").click();
   await page.getByText("Synchroniser ce voyage").waitFor();
   assert.equal(await Journey.countDocuments(), 0);
+  // Le second onglet partage les cookies et localStorage avec le premier dans le même contexte de navigation.
   const tab = await page.context().newPage();
   await tab.goto(origin + "/fes");
   await tab.locator(".site-nav a.site-action").filter({ hasText: "Mon voyage" }).waitFor({ timeout: 5000 });
@@ -205,6 +218,7 @@ test("Un ancien lien reste local et un second onglet suit la sauvegarde explicit
 
 test("Un catalogue invalide et une comparaison incomplète laissent le site utilisable", async t => {
   const page = await openPage(t);
+  // Simule des réponses HTTP reçues avec succès mais rejetées par les contrôles de contenu du client.
   await page.route("**/api/cities", route => route.fulfill({ json: [], headers: { "X-Catalog-Version": "1" } }));
   await page.route("**/api/journeys/optimize", route => route.fulfill({ json: [{ legs: [] }] }));
   await page.goto(circuit);
@@ -220,6 +234,7 @@ test("Un changement entre comparaison et sauvegarde demande de revoir le parcour
   await page.goto(circuit);
   await page.waitForLoadState("networkidle");
   const city = await City.findOne({ slug: "tanger" });
+  // Modifie le guide entre la consultation et l’écriture pour forcer une nouvelle comparaison des propositions.
   const rename = name => City.updateOne({ slug: "tanger" }, { "places.0.name": name });
   t.after(async () => { await rename(city.places[0].name); });
   await rename("Nouveau départ");
@@ -243,6 +258,7 @@ if (baseline) {
     test("Comparaison visuelle à " + width + " px", async t => {
       const currentPage = await openPage(t, width);
       const previous = await openPage(t, width);
+      // La deuxième page utilise le HTML et les fichiers compilés de référence, mais les mêmes données que la première.
       await previous.route(origin + "/**", route => {
         const path = new URL(route.request().url()).pathname;
         if (route.request().isNavigationRequest()) return route.fulfill({ path: join(baseline, "index.html") });
@@ -254,12 +270,14 @@ if (baseline) {
         await page.locator("main").waitFor();
         await page.evaluate(async () => {
           await document.fonts.ready;
+          // Attend le décodage des images, même hors écran, pour éviter de comparer deux chargements inachevés.
           await Promise.all(Array.from(document.images, image => {
             image.loading = "eager";
             return image.decode();
           }));
         });
         await page.waitForLoadState("networkidle");
+        // Capture aussi les positions et dimensions pour repérer une différence de mise en page indépendamment des pixels.
         const layout = await page.evaluate(() => ({
           text: document.body.innerText,
           elements: [...document.querySelectorAll("#root *")].map(element => {
@@ -273,6 +291,7 @@ if (baseline) {
       for (const path of ["/", "/collection", circuit + "&option=1", "/tanger", "/arts"]) {
         const [before, after] = await Promise.all([capture(previous, path), capture(currentPage, path)]);
         assert.deepEqual(after.layout, before.layout, "Mise en page différente sur " + path);
+        // En cas de différence visuelle, conserve les deux captures afin de localiser l’écart.
         if (!before.image.equals(after.image)) {
           differences.push(path);
           const folder = join("node_modules", ".cache", "rihla-comparison", width + "-" + (path.split("?")[0].slice(1) || "home"));

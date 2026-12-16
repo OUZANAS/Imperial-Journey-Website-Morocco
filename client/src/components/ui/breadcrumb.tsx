@@ -46,6 +46,7 @@ const BreadcrumbLink = React.forwardRef<
     asChild?: boolean
   }
 >(({ asChild, className, ...props }, ref) => {
+  // asChild permet de conserver la navigation d’un Link React Router tout en appliquant le style du fil d’Ariane.
   const Comp = asChild ? Slot : "a"
 
   return (

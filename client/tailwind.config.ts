@@ -4,11 +4,13 @@ import animate from "tailwindcss-animate";
 import type { Config } from "tailwindcss";
 
 export default {
+	// La classe dark sur un ancêtre active les variantes de thème sombre.
 	darkMode: ["class"],
 	content: [
 		"./pages/**/*.{ts,tsx}",
 		"./components/**/*.{ts,tsx}",
 		"./app/**/*.{ts,tsx}",
+		// Les pages et les composants React se trouvent sous src. Tailwind y repère les classes à générer.
 		"./src/**/*.{ts,tsx}",
 	],
 	prefix: "",
@@ -21,6 +23,7 @@ export default {
 			}
 		},
 		extend: {
+			// Les couleurs utilitaires comme bg-background lisent les variables CSS définies dans index.css.
 			colors: {
 				border: 'hsl(var(--border))',
 				input: 'hsl(var(--input))',
@@ -108,6 +111,7 @@ export default {
 					'100%': { transform: 'translateY(0)', opacity: '1' }
 				}
 			},
+			// Associe chaque animation à ses étapes, sa durée et son rythme afin de l’appliquer par une classe.
 			animation: {
 				'accordion-down': 'accordion-down 0.2s ease-out',
 				'accordion-up': 'accordion-up 0.2s ease-out',

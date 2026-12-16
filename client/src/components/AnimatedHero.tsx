@@ -27,6 +27,7 @@ const AnimatedHero: React.FC<AnimatedHeroProps> = ({
   alignment = "center",
   parallaxStrength = 30,
 }) => {
+  // Applique ensemble l’alignement du texte et celui des éléments du conteneur flexible.
   const getAlignment = () => {
     switch (alignment) {
       case "left": return "text-left items-start";
@@ -43,6 +44,7 @@ const AnimatedHero: React.FC<AnimatedHeroProps> = ({
       overlay={overlay}
       strength={parallaxStrength}
     >
+      {/* Les délais croissants font apparaître le titre, le texte puis l’action dans cet ordre. */}
       <div className={`container mx-auto px-4 h-full flex flex-col justify-center ${getAlignment()}`}>
         <h1 
           className="font-serif font-bold text-4xl md:text-5xl lg:text-6xl text-white mb-4 max-w-3xl animate-fade-in"

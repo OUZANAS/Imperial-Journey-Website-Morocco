@@ -24,12 +24,17 @@ import { useJourneySync } from "./hooks/useSavedTrip";
 const queryClient = new QueryClient();
 
 const SiteRoutes = () => {
+  // Le routeur reste monté entre deux pages. Une seule écoute suffit pour synchroniser le voyage du navigateur.
   useJourneySync();
+  // hash indique la section à atteindre, par exemple #atelier. key identifie la navigation dans l’historique.
   const { hash, key } = useLocation();
   // La clé change également lorsqu’on reprend le même lien après avoir défilé.
   useEffect(() => {
+    // Retire le # pour chercher l’élément une fois la nouvelle page rendue.
     const target = document.getElementById(hash.slice(1));
+    // Une ancre valide mène à la section demandée. Les autres navigations reviennent en haut de page.
     if (target) {
+      // Sépare le focus clavier du défilement pour éviter que le navigateur déplace deux fois la page.
       target.focus({ preventScroll: true });
       target.scrollIntoView({ block: "start" });
     } else window.scrollTo({ top: 0, behavior: "instant" });
@@ -42,6 +47,7 @@ const SiteRoutes = () => {
         <Route path="/meknes" element={<Meknes />} />
         <Route path="/rabat" element={<Rabat />} />
         <Route path="/marrakech" element={<Marrakech />} />
+        {/* Ces quatre villes utilisent le même guide. La clé de la ville réinitialise le lecteur et le jeu au changement de guide. */}
         {(["tanger", "chefchaouen", "casablanca", "essaouira"] as const).map(city =>
           <Route key={city} path={"/" + city} element={<CityPage key={city} city={city} />} />)}
         <Route path="/arts" element={<Arts />} />
@@ -50,7 +56,7 @@ const SiteRoutes = () => {
         <Route path="/circuit" element={<Circuit />} />
         <Route path="/about" element={<About />} />
         <Route path="/collection" element={<Collection />} />
-        {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+        {/* Le chemin générique affiche l’écran de récupération si aucune page ne correspond à l’URL. */}
         <Route path="*" element={<NotFound />} />
       </Routes>
   );
@@ -62,6 +68,7 @@ const App = () => (
     <TooltipProvider>
       <Toaster />
       <Sonner />
+      {/* BrowserRouter suit l’adresse et l’historique du navigateur pour remplacer la page sans recharger le site. */}
       <BrowserRouter>
         <SiteRoutes />
       </BrowserRouter>

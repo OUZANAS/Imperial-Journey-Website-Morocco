@@ -23,12 +23,14 @@
 .workshop-panel h4 { font-weight: 650; margin-block: 1rem .5rem; }
 .workshop button, .workshop summary { touch-action: manipulation; }
 .workshop button:focus-visible, .workshop summary:focus-visible { outline: 3px solid #165bc0; outline-offset: 2px; z-index: 1; }
+/* Les carreaux de Fès et les fragments de Meknès utilisent le même plateau de deux lignes et deux colonnes. */
 .tile-board, .gate-board { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; margin-inline: auto; width: 100%; border: 6px solid #ddcfb3; }
 .tile-board { max-width: 16rem; aspect-ratio: 1; background: #dacbb0; }
 .tile-board button, .gate-board button { position: relative; min-width: 0; }
 .tile-board button { overflow: hidden; background: #f9eed2; }
 .tile-board button span {
   display: block; position: absolute; inset: 0;
+  /* Les arcs sont centrés sur le coin inférieur droit. TileStudio fait pivoter le motif par quarts de tour. */
   background: radial-gradient(circle at 100% 100%, #dca64e 0 16%, #173f3e 17% 25%, #ebdfc2 26% 31%, #20776e 32% 50%, #204744 51% 54%, #f6ebca 55% 64%, #b98045 65% 68%, #173f3e 69% 79%, #f9eed2 80%);
 }
 @media (prefers-reduced-motion: no-preference) { .tile-board button span { transition: transform .18s ease-out; } }
@@ -37,6 +39,7 @@
   clip-path: polygon(50% 0, 61% 24%, 85% 15%, 76% 39%, 100% 50%, 76% 61%, 85% 85%, 61% 76%, 50% 100%, 39% 76%, 15% 85%, 24% 61%, 0 50%, 24% 39%, 15% 15%, 39% 24%);
 }
 .gate-board { max-width: 26rem; aspect-ratio: 3 / 2; background: var(--line); }
+/* La photo occupe deux fois la largeur et la hauteur d’une case. backgroundPosition en sélectionne un quart. */
 .gate-board button { background-image: url('/photos/meknes.jpg'); background-size: 200% 200%; }
 .gate-board button[aria-pressed=true] { box-shadow: inset 0 0 0 4px #ffcf73; }
 .gate-board button span { position: absolute; bottom: 5px; left: 5px; padding: .15rem .45rem; background: #342b1a; color: white; font-size: .8rem; }
@@ -57,6 +60,7 @@
 .letter-options button { min-width: 44px; }
 .perfume-layers button { border-top: 4px solid #b99a60; }
 .perfume-layers small, .perfume-options span { display: block; }
+/* Les notes et les couches choisies prennent la couleur du guide quand React active aria-pressed. */
 .perfume-layers button[aria-pressed=true], .perfume-options button[aria-pressed=true] { border-color: var(--city-accent); background: #f6e5da; }
 .perfume-layers button:disabled { color: #655e53; }
 .perfume-options button { text-align: left; padding: .75rem; }

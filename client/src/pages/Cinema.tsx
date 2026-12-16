@@ -22,6 +22,7 @@ const Cinema = () => {
         </EditorialHeader>
       </div>
       
+      {/* Le lien #dossier place le lecteur au début du contenu organisé en onglets. */}
       <div id="dossier" className="container mx-auto px-4 py-12">
         <div className="max-w-4xl mx-auto mb-12 text-center">
           <h2 className="text-3xl font-serif font-bold mb-4">
@@ -585,6 +586,7 @@ const Cinema = () => {
         </Tabs>
       </div>
       
+      {/* La grille utilise les villes du catalogue et les descriptions consacrées au cinéma. */}
       <CultureCities theme="cinema" />
       
       </main>

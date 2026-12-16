@@ -6,6 +6,7 @@ export default function About() {
   return <>
     <Navbar />
     <main className="editorial-wrap editorial-page">
+      {/* L’action ouvre l’accueil sur le formulaire grâce à l’ancre #planifier traitée dans App.tsx. */}
       <EditorialHeader label="À propos de Rihla" title="Un voyage à composer" action={{ to: "/#planifier", label: "Préparer mon voyage" }}
         image={{ src: "/photos/about.jpg" }}>
         Rihla signifie « voyage » en arabe. Ce projet culturel et académique vous invite à parcourir le Maroc à travers les gestes de ses artisans, ses paysages et ses musiques.

@@ -34,6 +34,7 @@ const InputOTPSlot = React.forwardRef<
   React.ComponentPropsWithoutRef<"div"> & { index: number }
 >(({ index, className, ...props }, ref) => {
   const inputOTPContext = React.useContext(OTPInputContext)
+  // Chaque case représente une position du même champ. Le contexte donne son caractère et la position du curseur.
   const { char, hasFakeCaret, isActive } = inputOTPContext.slots[index]
 
   return (

@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/toast"
 
 export function Toaster() {
+  // Le hook abonne cet affichage global aux notifications ajoutées depuis les différents composants.
   const { toasts } = useToast()
 
   return (
@@ -28,6 +29,7 @@ export function Toaster() {
           </Toast>
         )
       })}
+      {/* Le conteneur reste monté même si la liste des notifications est vide. */}
       <ToastViewport />
     </ToastProvider>
   )

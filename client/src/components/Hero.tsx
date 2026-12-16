@@ -23,6 +23,7 @@ const Hero = ({
   height = "large",
   alignment = "center",
 }: HeroProps) => {
+  // La hauteur minimale dépend de la fenêtre. Par exemple, 40vh occupe 40 % de sa hauteur.
   const getHeight = () => {
     switch (height) {
       case "small":
@@ -38,6 +39,7 @@ const Hero = ({
     }
   };
 
+  // Ces classes alignent le texte et les éléments enfants sur le même bord du bandeau.
   const getAlignment = () => {
     switch (alignment) {
       case "left":

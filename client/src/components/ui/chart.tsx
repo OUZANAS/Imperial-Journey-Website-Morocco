@@ -23,6 +23,7 @@ type ChartContextProps = {
 
 const ChartContext = React.createContext<ChartContextProps | null>(null)
 
+/** Récupère les couleurs et les libellés communs au graphique, à sa légende et à son infobulle. */
 function useChart() {
   const context = React.useContext(ChartContext)
 
@@ -42,6 +43,7 @@ const ChartContainer = React.forwardRef<
     >["children"]
   }
 >(({ id, className, children, config, ...props }, ref) => {
+  // Un identifiant par graphique limite la portée des variables de couleur aux bonnes séries.
   const uniqueId = React.useId()
   const chartId = `chart-${id || uniqueId.replace(/:/g, "")}`
 
@@ -67,6 +69,7 @@ const ChartContainer = React.forwardRef<
 ChartContainer.displayName = "Chart"
 
 const ChartStyle = ({ id, config }: { id: string; config: ChartConfig }) => {
+  // Les séries sans couleur déclarée peuvent garder la couleur fournie par la bibliothèque.
   const colorConfig = Object.entries(config).filter(
     ([_, config]) => config.theme || config.color
   )
@@ -75,6 +78,7 @@ const ChartStyle = ({ id, config }: { id: string; config: ChartConfig }) => {
     return null
   }
 
+  // Construit une règle CSS par thème et par graphique en utilisant la configuration des séries.
   return (
     <style
       dangerouslySetInnerHTML={{
@@ -132,6 +136,7 @@ const ChartTooltipContent = React.forwardRef<
   ) => {
     const { config } = useChart()
 
+    // Conserve le libellé calculé tant que les données survolées et les options de formatage restent identiques.
     const tooltipLabel = React.useMemo(() => {
       if (hideLabel || !payload?.length) {
         return null
@@ -168,6 +173,7 @@ const ChartTooltipContent = React.forwardRef<
       labelKey,
     ])
 
+    // Évite de laisser une infobulle vide si la souris quitte les données.
     if (!active || !payload?.length) {
       return null
     }
@@ -316,6 +322,7 @@ const ChartLegendContent = React.forwardRef<
 ChartLegendContent.displayName = "ChartLegend"
 
 // Helper to extract item config from a payload.
+/** Résout la clé d’une série dans les données transmises par Recharts ou dans leur objet payload imbriqué. */
 function getPayloadConfigFromPayload(
   config: ChartConfig,
   payload: unknown,

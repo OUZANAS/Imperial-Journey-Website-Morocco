@@ -4,6 +4,7 @@
 @font-face { font-family:"Playfair Display"; font-weight:400 900; font-style:italic; font-display:swap; src:url("/fonts/playfair-display-latin-wght-italic.woff2") format("woff2") }
 @font-face { font-family:Amiri; font-display:swap; src:url("/fonts/amiri-arabic-400-normal.woff2") format("woff2") }
 
+/* Tailwind génère successivement les styles de base, les composants et les classes utilitaires. */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -112,9 +113,11 @@
 body { background: var(--paper); color: var(--ink); font-family: Inter, sans-serif; }
 h1, h2, h3, h4, h5, h6 { letter-spacing: -.035em; }
 a, button { -webkit-tap-highlight-color: transparent; }
+/* Le focus visible permet de repérer un lien ou un bouton pendant la navigation au clavier. */
 a:focus-visible, button:focus-visible { outline: 3px solid #b5563f; outline-offset: 3px; }
 .site-header {
   --shell-accent: #78541f;
+  /* Le bandeau reste visible au défilement. Les sections ciblées par une ancre prévoient son encombrement. */
   position: sticky;
   top: 0;
   z-index: 50;
@@ -257,6 +260,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid #b5563f; outline-offs
   font-size: .75rem;
 }
 
+/* Sous ce seuil, le bouton de Navbar remplace la barre de liens ouverte en permanence. */
 @media (max-width: 780px) {
   .site-nav { min-height: 68px; gap: 12px; }
   .menu-toggle { display: inline-flex; }
@@ -272,6 +276,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid #b5563f; outline-offs
     border-bottom: 1px solid var(--line);
     box-shadow: 0 14px 28px #24251f1f;
   }
+  /* Le changement de mobileOpen dans Navbar.tsx se traduit par cet attribut data-open. */
   .nav-links[data-open="true"] { display: grid; gap: 8px; }
   .nav-item { width: 100%; justify-content: space-between; }
   .nav-carnet { justify-content: flex-start; }
@@ -288,6 +293,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid #b5563f; outline-offs
 .editorial-image { overflow: hidden; }
 .editorial-image img { transition: transform 350ms ease; }
 .editorial-image:hover img { transform: scale(1.035); }
+/* Respecte le réglage système de réduction des mouvements, y compris pour les transitions et le défilement. */
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto!important; animation-duration: .01ms!important; animation-iteration-count: 1!important; transition-duration: .01ms!important; } }
 
 @layer base {

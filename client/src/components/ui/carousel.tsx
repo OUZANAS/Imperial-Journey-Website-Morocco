@@ -31,6 +31,7 @@ type CarouselContextProps = {
 
 const CarouselContext = React.createContext<CarouselContextProps | null>(null)
 
+/** Partage la navigation et l’orientation avec les diapositives et les boutons du même carrousel. */
 function useCarousel() {
   const context = React.useContext(CarouselContext)
 
@@ -57,6 +58,7 @@ const Carousel = React.forwardRef<
     },
     ref
   ) => {
+    // La référence attache Embla au conteneur et l’API permet de déplacer les diapositives.
     const [carouselRef, api] = useEmblaCarousel(
       {
         ...opts,
@@ -67,6 +69,7 @@ const Carousel = React.forwardRef<
     const [canScrollPrev, setCanScrollPrev] = React.useState(false)
     const [canScrollNext, setCanScrollNext] = React.useState(false)
 
+    // Recalcule les directions encore disponibles pour désactiver les commandes aux extrémités.
     const onSelect = React.useCallback((api: CarouselApi) => {
       if (!api) {
         return
@@ -84,6 +87,7 @@ const Carousel = React.forwardRef<
       api?.scrollNext()
     }, [api])
 
+    // Utilise les mêmes déplacements pour les flèches du clavier et les boutons.
     const handleKeyDown = React.useCallback(
       (event: React.KeyboardEvent<HTMLDivElement>) => {
         if (event.key === "ArrowLeft") {
@@ -97,6 +101,7 @@ const Carousel = React.forwardRef<
       [scrollPrev, scrollNext]
     )
 
+    // Expose éventuellement l’instance au composant parent dès qu’Embla est prêt.
     React.useEffect(() => {
       if (!api || !setApi) {
         return
@@ -110,6 +115,7 @@ const Carousel = React.forwardRef<
         return
       }
 
+      // Actualise les commandes au démarrage, lors d’une réinitialisation et à chaque changement de sélection.
       onSelect(api)
       api.on("reInit", onSelect)
       api.on("select", onSelect)

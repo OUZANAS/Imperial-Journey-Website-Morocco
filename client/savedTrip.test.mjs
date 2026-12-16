@@ -13,6 +13,7 @@ const choice = { ...tripChoice(trip, 1), plan: plans[1] };
 const preview = { tag: "comparison", catalogVersion: 1, plannerVersion: 1 };
 const remote = { ...choice, tag: "r1" };
 
+/** Simule localStorage en mémoire pour isoler les tests du navigateur et des autres voyages. */
 function memory() {
   const values = new Map();
   return {
@@ -32,6 +33,7 @@ test("Le catalogue incomplet, dupliqué ou mal formé est écarté", () => {
 
 test("Un voyage antérieur reste local jusqu’à la synchronisation explicite", async () => {
   const storage = memory();
+  // L’ancien format conserve uniquement le lien et ne contient aucune révision du serveur.
   storage.setItem("rihla.trip", choice.query);
   let writes = 0;
   const store = createTripStore(storage, {
@@ -48,8 +50,10 @@ test("Un voyage antérieur reste local jusqu’à la synchronisation explicite",
 });
 
 test("Une réponse lente ne peut écraser un choix plus récent, même sans stockage", async () => {
+  // La promesse est résolue à la demande pour reproduire une réponse réseau qui arrive après un nouveau choix.
   const firstRead = Promise.withResolvers();
   let reads = 0;
+  // Ces accès qui lèvent une erreur simulent un navigateur où le stockage est interdit.
   const blocked = { getItem() { throw Error(); }, setItem() { throw Error(); } };
   const store = createTripStore(blocked, {
     loadJourney: () => ++reads === 1 ? firstRead.promise : Promise.resolve(null),
@@ -72,6 +76,7 @@ test("Un retrait demandé pendant la sauvegarde utilise la révision reçue", as
     deleteJourney: async tag => { assert.equal(tag, remote.tag); current = null; },
   });
   const saving = store.save(choice, preview);
+  // Laisse la sauvegarde commencer avant de simuler le deuxième clic, puis libère la réponse du PUT.
   await Promise.resolve();
   const removing = store.remove();
   assert.equal(store.getSnapshot().saved, null);
@@ -90,6 +95,7 @@ test("Une suppression différée laisse intacte la nouvelle révision d’un aut
   await store.sync();
   await store.remove();
   assert.equal(store.getSnapshot().status, "offline");
+  // Le nouvel état relit la suppression en attente et découvre que la révision sur le serveur a changé.
   const restored = createTripStore(storage, { loadJourney: async () => ({ ...remote, tag: "r2" }) });
   await restored.sync();
   assert.equal(restored.getSnapshot().status, "conflict");
@@ -101,6 +107,7 @@ test("Une suppression différée laisse intacte la nouvelle révision d’un aut
 test("Un voyage hors ligne modifié dans le catalogue nécessite une nouvelle validation", async () => {
   const store = createTripStore(memory(), {
     loadJourney: async () => null,
+    // Le titre modifié suffit à rendre la nouvelle proposition différente de celle conservée hors ligne.
     optimize: async () => ({ plans: plans.map(plan => ({ ...plan, title: "Modifié" })), preview }),
   });
   await store.save(choice);
@@ -109,6 +116,7 @@ test("Un voyage hors ligne modifié dans le catalogue nécessite une nouvelle va
 });
 
 test("La reprise après une réponse perdue accepte une sauvegarde déjà effectuée", async () => {
+  // Si la lecture retrouve le même parcours, elle suffit à confirmer la sauvegarde sans un deuxième PUT.
   const store = createTripStore(memory(), { loadJourney: async () => remote });
   await store.save(choice, preview);
   assert.equal(store.getSnapshot().revision, remote.tag);

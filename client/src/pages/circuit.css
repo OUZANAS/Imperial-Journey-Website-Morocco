@@ -8,6 +8,7 @@
 .plan-tabs strong { color:var(--clay) }
 .plan-tabs span { font-size:.92rem; font-weight:550 }
 .plan-tabs small,.selected-trip p { color:var(--muted-ink) }
+/* La sélection de la carte dans Circuit.tsx pilote à la fois le style et l’état annoncé aux lecteurs d’écran. */
 .plan-tabs [aria-pressed=true] { background:var(--pine); color:white; border-color:var(--pine) }
 .plan-tabs [aria-pressed=true] strong { color:#ffdbac }
 .plan-tabs [aria-pressed=true] small { color:#ffffffcc }
@@ -16,6 +17,7 @@
 .selected-trip { margin:36px 0 }
 .selected-trip .row-title { margin-bottom:14px }
 .selected-trip p { font-size:.92rem; line-height:1.65 }
+/* clamp borne la taille de la photo et laisse le reste de la ligne à la description de l’étape. */
 .selected-trip li { display:grid; grid-template-columns:clamp(150px,22vw,260px) 1fr; gap:28px; align-items:center; padding:22px 0; border-top:1px solid var(--line) }
 .selected-trip ol { margin:22px 0 }
 .selected-trip img { width:100%; height:180px; object-fit:cover; border-radius:16px }
@@ -23,6 +25,7 @@
 .selected-trip h3 a { font:600 1.9rem var(--display); gap:12px }
 .selected-trip a:hover,.row-title a:hover { color:var(--clay) }
 .selected-trip p + a { font-size:.86rem; margin-top:8px }
+/* Ce seuil correspond au matchMedia de choose() dans Circuit.tsx. Les trois cartes sont alors empilées. */
 @media(max-width:760px) {
  .plan-tabs { grid-template-columns:1fr; gap:10px }
  .plan-tabs button { padding:14px; gap:5px; font-size:.94rem }
@@ -33,6 +36,7 @@
  .selected-trip .primary { margin-block:8px; width:100% }
 }
 
+/* Laisse une place à l’en-tête lors des allers-retours entre la comparaison et le programme. */
 #comparer,#programme { scroll-margin-top:88px }
 .selected-trip .forget { min-height:42px; text-decoration:underline; text-underline-offset:3px }
 .selected-trip .compare-again { font-size:.9rem }

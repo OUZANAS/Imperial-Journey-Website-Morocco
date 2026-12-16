@@ -27,6 +27,7 @@ const FormFieldContext = React.createContext<FormFieldContextValue>(
   {} as FormFieldContextValue
 )
 
+// Le contexte transmet le nom du champ aux composants de libellé, de saisie et de message.
 const FormField = <
   TFieldValues extends FieldValues = FieldValues,
   TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>
@@ -45,6 +46,7 @@ const useFormField = () => {
   const itemContext = React.useContext(FormItemContext)
   const { getFieldState, formState } = useFormContext()
 
+  // React Hook Form fournit l’état de validation propre au champ demandé.
   const fieldState = getFieldState(fieldContext.name, formState)
 
   if (!fieldContext) {
@@ -75,6 +77,7 @@ const FormItem = React.forwardRef<
   HTMLDivElement,
   React.HTMLAttributes<HTMLDivElement>
 >(({ className, ...props }, ref) => {
+  // L’identifiant commun sert de base aux identifiants du contrôle, de la description et de l’erreur.
   const id = React.useId()
 
   return (
@@ -108,6 +111,7 @@ const FormControl = React.forwardRef<
 >(({ ...props }, ref) => {
   const { error, formItemId, formDescriptionId, formMessageId } = useFormField()
 
+  // aria-describedby ajoute le message d’erreur aux indications lues quand le champ devient invalide.
   return (
     <Slot
       ref={ref}
@@ -146,6 +150,7 @@ const FormMessage = React.forwardRef<
   React.HTMLAttributes<HTMLParagraphElement>
 >(({ className, children, ...props }, ref) => {
   const { error, formMessageId } = useFormField()
+  // Le message renvoyé par la validation est prioritaire sur le contenu fourni au composant.
   const body = error ? String(error?.message) : children
 
   if (!body) {

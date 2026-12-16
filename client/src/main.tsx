@@ -5,4 +5,5 @@ import './index.css'
 import './editorial.css'
 import './rihla.css'
 
+// Le premier rendu de App installe le routeur et le cache partagé pour toutes les pages.
 createRoot(document.getElementById("root")!).render(<App />);

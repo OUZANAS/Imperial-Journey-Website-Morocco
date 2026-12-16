@@ -29,6 +29,7 @@ const OptimizedImage: React.FC<OptimizedImageProps> = ({
   const [imgError, setImgError] = useState(false);
   
   const handleError = () => {
+    // Si l’image de secours échoue aussi, ce contrôle empêche une boucle de téléchargements.
     if (!imgError && imgSrc !== fallbackSrc) {
       console.log(`Image failed to load: ${imgSrc}, falling back to: ${fallbackSrc}`);
       setImgError(true);
@@ -41,6 +42,7 @@ const OptimizedImage: React.FC<OptimizedImageProps> = ({
   
   return (
     <div className={`relative overflow-hidden ${className}`} style={{ width, height }}>
+      {/* Le voile de chargement disparaît dès que la photo est prête ou qu’une erreur déclenche l’image de secours. */}
       {blur && !isLoaded && !imgError && !isSvg && (
         <div 
           className="absolute inset-0 bg-gray-200 animate-pulse" 

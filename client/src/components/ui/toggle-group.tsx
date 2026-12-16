@@ -6,6 +6,7 @@ import { type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 import { toggleVariants } from "./toggle-variants"
 
+// Le contexte transmet une taille et une variante communes à tous les boutons du groupe.
 const ToggleGroupContext = React.createContext<
   VariantProps<typeof toggleVariants>
 >({
@@ -43,6 +44,7 @@ const ToggleGroupItem = React.forwardRef<
       ref={ref}
       className={cn(
         toggleVariants({
+          // La variante du groupe est prioritaire lorsqu’elle est définie.
           variant: context.variant || variant,
           size: context.size || size,
         }),

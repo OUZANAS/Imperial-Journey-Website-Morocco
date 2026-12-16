@@ -7,6 +7,7 @@ test("Le catalogue conserve les huit guides, leurs 24 balades et les 26 fiches d
   assert.deepEqual(cities.rows.map(row => row.slug), [
     "marrakech", "chefchaouen", "fes", "essaouira", "tanger", "rabat", "casablanca", "meknes",
   ]);
+  // flatMap rassemble les trois balades de chaque guide pour les compter séparément des lieux du répertoire.
   assert.equal(cities.rows.flatMap(city => city.places).length, 24);
   assert.equal(attractions.rows.length, 26);
   assert.equal(cities.rows[2].arabic, "فاس");
@@ -35,10 +36,12 @@ test("Une deuxième exécution conserve les identifiants, les dates et les champ
   for (const list of lists) {
     const initial = planUpserts(list, []);
     assert.equal(initial.length, list.rows.length);
+    // Simule les documents après le premier import pour vérifier qu’un second passage ne les réécrit pas.
     const stored = initial.map(({ updateOne }, index) => {
       assert.equal(updateOne.upsert, true);
       return { ...updateOne.filter, ...updateOne.update.$set, _id: index, updatedAt: new Date(), visitMinutes: 30 };
     });
+    // Inverser l’ordre des documents vérifie que la comparaison repose sur leurs clés et leurs champs.
     assert.deepEqual(planUpserts(list, stored.reverse()), []);
   }
 });
@@ -52,6 +55,7 @@ test("Une correction de texte réutilise la clé du lieu et une position occupé
   const { filter, update } = changes[0].updateOne;
   assert.deepEqual(filter, { citySlug: "fes", slug: "bab-boujloud" });
   assert.equal(update.$set.name, first.name);
+  // Le slug sert à retrouver la fiche. Le changement de titre doit laisser cette clé intacte.
   assert.equal("slug" in update.$set, false);
   assert.throws(() => planUpserts(directory, [{ ...first, slug: "autre-lieu" }]), /displayOrder/);
 });

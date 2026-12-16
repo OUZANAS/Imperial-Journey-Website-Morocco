@@ -11,6 +11,7 @@ export type CalendarProps = React.ComponentProps<typeof DayPicker>;
 function Calendar({
   className,
   classNames,
+  // Affiche par défaut les jours des mois voisins qui complètent les semaines du calendrier.
   showOutsideDays = true,
   ...props
 }: CalendarProps) {

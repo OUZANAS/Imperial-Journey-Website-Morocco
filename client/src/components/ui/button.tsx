@@ -14,6 +14,7 @@ export interface ButtonProps
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant, size, asChild = false, ...props }, ref) => {
+    // Avec asChild, Slot applique les attributs du bouton à l’enfant, par exemple un lien de navigation.
     const Comp = asChild ? Slot : "button"
     return (
       <Comp

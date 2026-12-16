@@ -15,9 +15,11 @@ const filmPhotos: Record<City, string> = {
   marrakech: "spices", rabat: "tower", fes: "tannery", meknes: "granary",
 };
 
+/** Construit la présentation, les balades et le lecteur vidéo à partir du guide de la ville. */
 export function CityIntro({ city }: { city: City }) {
   const { cityStories } = useCatalog();
   const c = cityStories[city];
+  // Le clic sur la vidéo remplace la vignette locale par le lecteur. Le lien vers le jeu le ferme.
   const [play, setPlay] = useState(false);
   useEffect(() => { document.title = c.name + " · " + c.heading + " — Rihla"; }, [c]);
   return <>
@@ -30,6 +32,7 @@ export function CityIntro({ city }: { city: City }) {
         <div className="guide-links">
           <Link className="primary" to="#atelier" onClick={() => setPlay(false)}><Gamepad2 size={19} />Jouer · {c.game}</Link>
           <Link to="#film" onClick={() => setPlay(true)}><Play size={17} />Voir la vidéo</Link>
+          {/* « Partir d’ici » préremplit le formulaire avec cette ville et cinq jours de séjour. */}
           <Link to={"/" + tripQuery({ start: city, days: 5, stops: [] }) + "#planifier"}><Route size={17} />Partir d’ici</Link>
         </div>
       </div>
@@ -38,6 +41,7 @@ export function CityIntro({ city }: { city: City }) {
       <div>
         <div className="eyebrow">Trois idées de balade</div>
         <h2>{c.heading}</h2>
+        {/* Le schéma du catalogue a converti chaque balade en paire [nom, description]. */}
         <ol>{c.places.map(([name, detail], i) => <li key={name}>
           <span>0{i + 1}</span><div><h3>{name}</h3><p>{detail}</p></div>
         </li>)}</ol>
@@ -58,11 +62,14 @@ export function CityIntro({ city }: { city: City }) {
   </>;
 }
 
+/** Propose la ville suivante dans l’ordre réel du voyage enregistré, si cette étape existe. */
 export function CityNext({ city }: { city: City }) {
   const { cityStories } = useCatalog();
   const { saved } = useSavedTrip();
   const legs = saved?.plan.legs ?? [];
+  // findIndex renvoie -1 si la ville consultée ne fait pas partie du voyage.
   const pos = legs.findIndex(leg => leg.city === city);
+  // À la dernière étape, l’accès optionnel donne undefined et le bouton revient au planificateur.
   const next = pos >= 0 ? legs[pos + 1]?.city : undefined;
   return <section className="shell editorial-next">
     <h2>{next ? "La suite de votre voyage" : "Où aller ensuite ?"}</h2>
@@ -76,6 +83,7 @@ export function CityNext({ city }: { city: City }) {
   </section>;
 }
 
+/** Assemble les guides qui partagent la même structure autour d’un atelier propre à chaque ville. */
 export function CityPage({ city }: { city: City }) {
   return <>
     <Navbar />

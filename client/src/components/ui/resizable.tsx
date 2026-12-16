@@ -19,6 +19,7 @@ const ResizablePanelGroup = ({
 
 const ResizablePanel = ResizablePrimitive.Panel
 
+// La poignée reste utilisable lorsque withHandle masque son icône. Le sens du groupe détermine son orientation.
 const ResizableHandle = ({
   withHandle,
   className,

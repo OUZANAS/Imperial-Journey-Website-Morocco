@@ -11,13 +11,16 @@ const searchText = (value: string) => value.trim().toLocaleLowerCase("fr").norma
 
 export default function Collection() {
   const { cities, cityStories, attractions } = useCatalog();
+  // Un Set conserve une seule occurrence de chaque catégorie, dans l’ordre de première apparition.
   const categories = [...new Set(attractions.map(entry => entry.category))];
   const [query, setQuery] = useState("");
   const [city, setCity] = useState("");
   const [category, setCategory] = useState("");
+  // Normalise le texte saisi une fois par rendu, puis le compare aux fiches déjà chargées dans le navigateur.
   const keyword = searchText(query);
   // Une entrée doit satisfaire tous les filtres actifs. Le texte porte sur son nom et sa description.
   const results = attractions.filter((entry) =>
+    // Une valeur vide laisse passer toutes les villes ou toutes les catégories.
     (!city || entry.citySlug === city) &&
     (!category || entry.category === category) &&
     searchText(`${entry.name} ${entry.description}`).includes(keyword)
@@ -42,6 +45,7 @@ export default function Collection() {
         <section className="editorial-section" id="repertoire" aria-labelledby="catalog-title">
           <h2 id="catalog-title">Répertoire des découvertes</h2>
           <div className="catalog-filters">
+            {/* Ces champs contrôlés mettent à jour l’état React à chaque saisie, sans nouvel appel à l’API. */}
             <label>Rechercher<input type="search" value={query} placeholder="Ex. Bab Mansour" onChange={(event) => setQuery(event.target.value)} /></label>
             <div><label htmlFor="filter-city">Ville</label><select id="filter-city" value={city} onChange={(event) => setCity(event.target.value)}>
               <option value="">Toutes les villes</option>
@@ -53,10 +57,12 @@ export default function Collection() {
             </select></div>
             <button type="button" className="catalog-reset" onClick={reset}>Réinitialiser</button>
           </div>
+          {/* Le compteur annonce le résultat du filtrage aux lecteurs d’écran sans déplacer le focus. */}
           <p role="status" className="catalog-count">{results.length} {results.length === 1 ? "lieu trouvé" : "lieux trouvés"}</p>
           {results.length > 0 ? (
             <ul className="editorial-grid catalog-grid">
               {results.map((entry) => {
+                // Le champ citySlug du lieu donne accès au nom de la ville et à sa couleur dans la grille.
                 const accent = entry.citySlug;
                 const name = cityStories[accent].name;
                 return (

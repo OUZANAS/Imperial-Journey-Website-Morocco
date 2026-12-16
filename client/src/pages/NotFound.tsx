@@ -3,6 +3,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { EditorialHeader } from "@/components/EditorialHeader";
 
+// Le chemin générique * de React Router affiche cette page pour une adresse inconnue du site.
 export default function NotFound() {
   return (
     <>

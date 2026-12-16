@@ -19,6 +19,7 @@ const footerGroups = [
 
 const Footer = () => {
   const { cities } = useCatalog();
+  // Les liens issus du catalogue précèdent les rubriques fixes et reprennent l’ordre des villes dans le menu.
   const groups = [{ label: "Villes", links: cities }, ...footerGroups];
   return (
     <footer className="site-footer">

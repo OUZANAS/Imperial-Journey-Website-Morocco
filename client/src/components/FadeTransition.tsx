@@ -19,8 +19,10 @@ const FadeTransition: React.FC<FadeTransitionProps> = ({
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
+    // À chaque changement de keyId, masque le nouveau contenu le temps de préparer sa transition d’opacité.
     setVisible(false);
     const timeout = setTimeout(() => setVisible(true), delay);
+    // Annule le délai précédent pour éviter qu’un changement rapide ne révèle le contenu trop tôt.
     return () => clearTimeout(timeout);
   }, [keyId, delay]);
 

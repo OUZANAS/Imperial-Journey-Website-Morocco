@@ -3,6 +3,7 @@ import * as React from "react"
 
 import { cn } from "@/lib/utils"
 
+// forwardRef conserve l’accès au conteneur HTML et cn permet aux pages de personnaliser ses classes.
 const Card = React.forwardRef<
   HTMLDivElement,
   React.HTMLAttributes<HTMLDivElement>
@@ -57,6 +58,7 @@ const CardDescription = React.forwardRef<
 ))
 CardDescription.displayName = "CardDescription"
 
+// Les dossiers culturels passent le corps de la carte dans children, transmis par les propriétés du conteneur.
 const CardContent = React.forwardRef<
   HTMLDivElement,
   React.HTMLAttributes<HTMLDivElement>

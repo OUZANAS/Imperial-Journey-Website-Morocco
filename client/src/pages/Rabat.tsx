@@ -13,6 +13,7 @@ const Rabat = () => {
       <Navbar />
       
       <main className="editorial-body city-rabat">
+      {/* Le guide commun charge les balades de Rabat avant les rubriques consacrées au cinéma. */}
       <CityIntro city="rabat" />
       
       <InteractiveSection
@@ -194,6 +195,7 @@ const Rabat = () => {
 
       {/* Le même cadre d’atelier délègue la règle de jeu au composant de cette ville. */}
       <CityWorkshop city="rabat" />
+      {/* Le bouton de fin adapte sa destination à l’étape qui suit Rabat dans le voyage. */}
       <CityNext city="rabat" />
       </main>
       <Footer />

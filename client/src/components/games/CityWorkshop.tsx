@@ -20,8 +20,10 @@ const workshops = {
   marrakech: { title: "Le parfum du souk", photo: "rose", caption: "Flacons et aspersoir pour l’eau de rose", instruction: "Créez un accord en trois notes. Choisissez ce que l’on découvre en premier, ce qui donne son caractère au parfum, puis ce qui reste.", hint: "La tête donne la première impression, le cœur développe le bouquet et le fond prolonge le sillage. Essayez les associations qui vous plaisent.", lesson: "La pyramide olfactive décrit l’évolution d’un parfum au fil du temps. Votre accord peut changer de caractère en remplaçant une seule note.", Game: PerfumeStudio },
 };
 
+// Les clés du tableau définissent les villes acceptées par le composant et évitent une deuxième liste à maintenir.
 export type WorkshopCity = keyof typeof workshops;
 
+/** Fournit le même cadre aux huit ateliers et laisse chaque jeu décider quand la manche est réussie. */
 export default function CityWorkshop({ city }: { city: WorkshopCity }) {
   // round sert de clé React : son changement remonte le jeu et réinitialise ses états locaux.
   const [round, setRound] = useState(0);
@@ -33,6 +35,7 @@ export default function CityWorkshop({ city }: { city: WorkshopCity }) {
     if (complete) resultHeading.current?.focus();
     else if (round > 0) playArea.current?.focus();
   }, [complete, round]);
+  // La propriété Game contient le composant React correspondant au slug, par exemple Strait pour Tanger.
   const { title, photo, caption, instruction, hint, lesson, Game } = workshops[city];
   const { cityStories } = useCatalog();
   const tutorial = useRef<HTMLDialogElement>(null);
@@ -45,13 +48,16 @@ export default function CityWorkshop({ city }: { city: WorkshopCity }) {
           <h2 id="atelier-title">{title}</h2>
           <p>{instruction}</p>
           <button className="tutorial-link" type="button" onClick={() => {
+            // Le dialogue natif garde le focus dans le tutoriel et permet de le fermer avec Échap.
             tutorial.current?.showModal();
             const clip = video.current;
             if (clip) {
+              // À chaque ouverture, la démonstration reprend au début, même si la précédente a été interrompue.
               clip.currentTime = 0;
               void clip.play().catch(() => { /* Les commandes natives restent disponibles. */ });
             }
           }}><CirclePlay size={20} /> Comment jouer ?</button>
+          {/* Fermer le dialogue met la vidéo en pause. Un clic dans les commandes du lecteur laisse le dialogue ouvert. */}
           <dialog ref={tutorial} aria-label="Comment jouer ?" onClose={() => video.current?.pause()}
             onClick={e => { if (e.target === e.currentTarget) tutorial.current?.close(); }}>
             <div><strong>{title}</strong><button aria-label="Fermer" onClick={() => tutorial.current?.close()}><X /></button></div>
@@ -63,6 +69,7 @@ export default function CityWorkshop({ city }: { city: WorkshopCity }) {
           </figure>
         </header>
         <div className="workshop-panel" ref={playArea} tabIndex={-1} role="group" aria-label={title}>
+          {/* Le jeu appelle onFinish après une réussite. Le parent révèle alors la leçon et le lien vers les autres villes. */}
           <Game key={round} round={round} onFinish={() => setComplete(true)} />
           {complete && (
             <div className="workshop-result">
@@ -73,6 +80,7 @@ export default function CityWorkshop({ city }: { city: WorkshopCity }) {
             </div>
           )}
           <div className="workshop-tools">
+            {/* Changer de manche referme aussi l’indice et recrée le jeu avec son état initial. */}
             <details key={round}><summary>Voir un indice</summary><p>{hint}</p></details>
             <button type="button" onClick={() => { setComplete(false); setRound(n => n + 1); }}>
               <RotateCcw size={15} aria-hidden="true" /> {complete ? "Rejouer" : "Recommencer"}

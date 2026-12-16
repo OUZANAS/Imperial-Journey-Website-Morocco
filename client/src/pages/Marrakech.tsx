@@ -14,9 +14,11 @@ interface SpiceColorPickerProps {
   onChange: (color: string) => void;
 }
 
+/** Affiche la sélection transmise par la page et lui communique la couleur choisie avec onChange. */
 const SpiceColorPicker: React.FC<SpiceColorPickerProps> = ({ colors, activeColor, onChange }) => {
   return (
     <div className="flex space-x-2 my-3">
+      {/* aria-pressed reprend la sélection visible pour les lecteurs d’écran. */}
       {colors.map((color) => (
         <button
           key={color}
@@ -32,6 +34,7 @@ const SpiceColorPicker: React.FC<SpiceColorPickerProps> = ({ colors, activeColor
 
 const Marrakech = () => {
   const [spiceColor, setSpiceColor] = useState("#C53030");
+  // La couleur active détermine aussi la teinte claire de fond. La dernière valeur sert de repli.
   const backgroundColor = {
     "#C53030": "#FECACA",
     "#B45309": "#FDE68A",
@@ -146,6 +149,7 @@ const Marrakech = () => {
                 <div>
                   <h4 className="font-medium text-sm mb-2">Palette d'épices</h4>
                   <ArticleImage src="/photos/spices.jpg" alt="Étal d’épices dans un marché de Marrakech" className="w-full h-48 object-cover rounded-lg" />
+                  {/* Le parent transmet sa couleur et sa fonction de mise à jour pour garder la palette et l’aperçu synchronisés. */}
                   <SpiceColorPicker 
                     colors={["#C53030", "#B45309", "#047857", "#1E40AF"]}
                     activeColor={spiceColor}
@@ -221,6 +225,7 @@ const Marrakech = () => {
 
       {/* Le même cadre d’atelier délègue la règle de jeu au composant de cette ville. */}
       <CityWorkshop city="marrakech" />
+      {/* CityNext utilise la place de Marrakech dans le voyage enregistré pour proposer la suite. */}
       <CityNext city="marrakech" />
       </main>
       <Footer />

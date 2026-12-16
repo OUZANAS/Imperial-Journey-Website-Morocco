@@ -8,12 +8,15 @@ const clientUrl = "http://localhost:4173";
 let server;
 let baseUrl;
 
+// Démarre l’API sur un port libre sans MongoDB pour isoler les contrôles effectués avant l’accès aux données.
 before(async () => {
+  // Le port 0 laisse le système choisir un port libre. server.address() fournit ensuite sa valeur réelle.
   server = createApp({ clientUrl }).listen(0, "127.0.0.1");
   await once(server, "listening");
   baseUrl = `http://127.0.0.1:${server.address().port}`;
 });
 
+// Attend la fermeture du serveur pour libérer le port à la fin des tests.
 after(() => new Promise(resolve => server.close(resolve)));
 
 test("GET /api/health confirme la disponibilité du serveur", async () => {
@@ -66,6 +69,7 @@ test("Les filtres et identifiants mal formés sont refusés avant toute requête
 });
 
 test("Les erreurs inattendues du catalogue restent internes", async t => {
+  // Le remplacement temporaire de findOne force une exception avant toute connexion à MongoDB.
   t.mock.method(City, "findOne", () => { throw new Error("Détail interne"); });
   t.mock.method(console, "error", () => {});
   const response = await fetch(`${baseUrl}/api/cities/fes`);
@@ -73,6 +77,7 @@ test("Les erreurs inattendues du catalogue restent internes", async t => {
   assert.deepEqual(await response.json(), { error: "Internal server error" });
 });
 
+/** Envoie une requête de voyage et conserve le texte brut quand le test fournit volontairement du JSON invalide. */
 function sendTrip(method, body, origin = clientUrl) {
   const route = method === "POST" ? "optimize" : "current";
   return fetch(`${baseUrl}/api/journeys/${route}`, {
@@ -95,12 +100,15 @@ test("Le planificateur rejette les entrées impossibles avant de lire le catalog
     assert.equal(response.status, 400, JSON.stringify(invalid));
     assert.ok((await response.json()).error);
   }
+  // La limite de taille intervient avant la validation des champs. Le corps trop volumineux doit produire 413.
   assert.equal((await sendTrip("POST", { ...trip, padding: "x".repeat(5000) })).status, 413);
+  // Une requête valide atteint la lecture du catalogue et révèle alors l’absence de base de données.
   assert.equal((await sendTrip("POST", trip)).status, 503);
 });
 
 test("Le serveur contrôle les versions, l’origine et les champs de sauvegarde", async () => {
   const trip = { start: "fes", days: 3, selectedOption: 1 };
+  // Les étapes, la distance et l’identité du voyage sont déterminées par le serveur.
   for (const fields of [{ selectedOption: 3 }, { selectedOption: "1" }, { selectedOption: undefined },
     { legs: [] }, { distance: 123 }, { ownerDigest: "a".repeat(64) }]) {
     assert.equal((await sendTrip("PUT", { ...trip, ...fields })).status, 400);

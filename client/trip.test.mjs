@@ -7,12 +7,15 @@ import { parseTrip, suggestions, tripQuery } from "./src/lib/trip.ts";
 function check(trip) {
   const plans = suggestions(trip);
   assert.equal(plans.length, 3);
+  // Les trois thèmes doivent proposer des visites différentes même si le séjour se limite à une ville.
   assert.equal(new Set(plans.map(plan => plan.legs[0].place[0])).size, 3);
   for (const { legs, distance } of plans) {
     const ids = legs.map(leg => leg.city);
     assert.equal(ids[0], trip.start);
     assert.equal(new Set(ids).size, legs.length);
+    // Comparer les ensembles vérifie que le calcul conserve les destinations tout en autorisant un nouvel ordre.
     if (trip.stops.length) assert.deepEqual(new Set(ids), new Set([trip.start, ...trip.stops]));
+    // Le compteur commence au jour 1 et doit finir juste après le dernier jour demandé, sans trou ni chevauchement.
     let day = 1;
     for (const leg of legs) {
       assert.equal(leg.first, day);
@@ -27,6 +30,7 @@ function check(trip) {
 
 test("Chaque départ fonctionne pour un jour comme pour un mois", () => {
   for (const start of cityIds) {
+    // Les cas incluent les durées limites et les séjours assez longs pour visiter les huit villes.
     for (const days of [1, 2, 4, 5, 10, 14, 30]) {
       const plans = check({ start, days, stops: [] });
       if (days === 1) assert.ok(plans.every(plan => plan.legs.length === 1));
@@ -38,6 +42,7 @@ test("Chaque départ fonctionne pour un jour comme pour un mois", () => {
 test("Les villes choisies et le séjour sur place survivent à un partage du lien", () => {
   for (const stops of [[], ["fes"], ["fes", "rabat", "meknes"], cityIds.filter(id => id !== "tanger")]) {
     const trip = { start: "tanger", days: 9, stops, stay: !stops.length };
+    // L’aller-retour entre objet et URL doit conserver le départ, la durée, l’ordre des villes et le mode sur place.
     assert.deepEqual(parseTrip(new URLSearchParams(tripQuery(trip))), trip);
     const plans = check(trip);
     if (trip.stay) assert.ok(plans.every(plan => plan.legs.length === 1));

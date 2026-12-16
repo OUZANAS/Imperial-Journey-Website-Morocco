@@ -41,6 +41,7 @@ type PaginationLinkProps = {
 } & Pick<ButtonProps, "size"> &
   React.ComponentProps<"a">
 
+// La même propriété isActive détermine le style du lien et la page annoncée par aria-current.
 const PaginationLink = ({
   className,
   isActive,

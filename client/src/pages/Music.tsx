@@ -21,6 +21,7 @@ const Music = () => {
         </EditorialHeader>
       </div>
       
+      {/* L’identifiant dossier correspond à l’ancre du bouton de lecture de l’en-tête. */}
       <div id="dossier" className="container mx-auto px-4 py-12">
         <div className="max-w-4xl mx-auto mb-12 text-center">
           <h2 className="text-3xl font-serif font-bold mb-4">
@@ -346,6 +347,7 @@ const Music = () => {
         </Tabs>
       </div>
       
+      {/* Le thème music associe les huit guides du catalogue aux traditions musicales de chaque ville. */}
       <CultureCities theme="music" />
       
       </main>

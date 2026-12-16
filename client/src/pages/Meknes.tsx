@@ -13,6 +13,7 @@ const Meknes = () => {
       <Navbar />
       
       <main className="editorial-body city-meknes">
+      {/* Le guide charge ses données avec le slug meknes. Les onglets ci-dessous détaillent ses monuments. */}
       <CityIntro city="meknes" />
       
       <InteractiveSection
@@ -144,6 +145,7 @@ const Meknes = () => {
 
       {/* Le même cadre d’atelier délègue la règle de jeu au composant de cette ville. */}
       <CityWorkshop city="meknes" />
+      {/* La suite du parcours dépend du voyage enregistré et de la position de Meknès dans ses étapes. */}
       <CityNext city="meknes" />
       </main>
       <Footer />

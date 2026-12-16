@@ -8,6 +8,7 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), "API_");
 
   return {
+    // Le marquage des composants est limité au développement. filter retire l’entrée inactive en production.
     plugins: [react(), mode === "development" && componentTagger()].filter(Boolean),
     resolve: {
       // Le préfixe @/ dans un import désigne le dossier src du client.
@@ -21,9 +22,11 @@ export default defineConfig(({ mode }) => {
     },
     server: {
       port: 5173,
+      // Conserve le port prévu dans CLIENT_URL pour éviter un changement silencieux d’origine.
       strictPort: true,
       // Par exemple, /api/health garde son chemin quand Vite transmet la requête à Express.
       proxy: {
+        // Le navigateur appelle /api sur le port du frontend. Vite transmet la requête au serveur Express configuré.
         "/api": env.API_PROXY_TARGET || "http://127.0.0.1:5000",
       },
     },

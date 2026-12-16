@@ -9,12 +9,15 @@ import { useCatalog } from "@/hooks/useCatalog";
 // Les menus déroulants reprennent les mêmes destinations que les liens du pied de page.
 const Navbar = () => {
   const { cities } = useCatalog();
+  // Les villes proviennent du catalogue et les rubriques culturelles du fichier navigation.ts.
   const groups = [
     { id: "villes", label: "Villes", links: cities },
     { id: "culture", label: "Culture", links: culture },
   ];
+  // La sauvegarde modifie à la fois le texte et la destination du bouton principal.
   const { saved } = useSavedTrip();
   const { pathname } = useLocation();
+  // mobileOpen contrôle la navigation compacte. section désigne l’unique sous-menu ouvert.
   const [mobileOpen, setMobileOpen] = useState(false);
   const [section, setSection] = useState("");
   const navRef = useRef<HTMLElement>(null);
@@ -27,6 +30,7 @@ const Navbar = () => {
   };
 
   useEffect(() => {
+    // L’écoute des clics extérieurs est nécessaire uniquement quand un menu est affiché.
     if (!section && !mobileOpen) return;
 
     // La référence distingue un clic dans la navigation d’un clic extérieur ; l’écoute cesse à la fermeture.
@@ -46,10 +50,12 @@ const Navbar = () => {
         className="site-nav"
         aria-label="Navigation principale"
         onBlur={(event) => {
+          // relatedTarget désigne le prochain élément ciblé. Le déplacement entre liens internes garde le menu ouvert.
           if (!event.currentTarget.contains(event.relatedTarget)) closeMenus();
         }}
         onKeyDown={(event) => {
           if (event.key !== "Escape") return;
+          // Échap referme d’abord le sous-menu et replace le focus sur le bouton qui l’a ouvert.
           if (section) {
             event.currentTarget.querySelector<HTMLButtonElement>(`#toggle-${section}`)?.focus();
             setSection("");
@@ -77,9 +83,11 @@ const Navbar = () => {
           {mobileOpen ? <X size={19} aria-hidden="true" /> : <Menu size={19} aria-hidden="true" />}
           {mobileOpen ? "Fermer" : "Menu"}
         </button>
+        {/* Sur petit écran, la feuille de style lit data-open pour afficher ou masquer les liens. */}
         <div id="site-navigation" className="nav-links" data-open={mobileOpen}>
           {groups.map(({ id, label, links }) => (
             <div className="nav-group" key={id}>
+              {/* Le chemin courant indique le groupe actif. aria-expanded et hidden suivent le sous-menu choisi. */}
               <button
                 type="button"
                 id={`toggle-${id}`}
@@ -107,6 +115,7 @@ const Navbar = () => {
             Carnet de voyage
           </NavLink>
           <NavLink className="nav-item" to="/about" onClick={closeMenus}>À propos</NavLink>
+          {/* Dès qu’un voyage est disponible, le lien reprend son URL complète, option comprise. */}
           <NavLink className="site-action" to={saved?.url ?? "/#planifier"} onClick={closeMenus}>
             <Route size={18} aria-hidden="true" /> {saved ? "Mon voyage" : "Planifier mon voyage"}
           </NavLink>

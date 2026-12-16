@@ -8,6 +8,7 @@ import ArticleImage from "@/components/ArticleImage";
 import { useCatalog } from "@/hooks/useCatalog";
 import { culture } from "@/components/navigation";
 
+// Les slugs déterminent l’ordre des photos du bandeau et le guide ouvert par le lien de chaque vue.
 const covers = ["marrakech", "chefchaouen", "tanger", "essaouira"] as const;
 
 export default function Index() {
@@ -15,11 +16,13 @@ export default function Index() {
   const [slide, setSlide] = useState(0);
   const { search } = useLocation();
   useEffect(() => { document.title = "Rihla — Composez votre voyage au Maroc"; }, []);
+  // Le même indice détermine le nom de la ville et la photo courante du bandeau.
   const current = cityStories[covers[slide]];
   return <>
     <Navbar />
     <main>
       <section className="cover">
+        {/* La première vue charge en priorité le visuel d’accueil. Les suivantes reprennent les photos du catalogue. */}
         <img key={slide} src={slide ? "/photos/" + current.photo + ".jpg" : "/rihla.webp"} alt="" fetchPriority="high" />
         <div className="shell cover-inner">
           <div className="eyebrow"><Sparkle size={16} fill="currentColor" /> Voyage sur mesure</div>
@@ -27,16 +30,19 @@ export default function Index() {
           <p>Choisissez votre point de départ et la durée de votre séjour. Découvrez trois itinéraires à votre image.</p>
           <div className="slide-controls">
             <Link to={"/" + covers[slide]} aria-live="polite"><MapPin size={16} />{current.name}</Link>
+            {/* Le modulo relie la dernière image à la première et permet de reculer depuis l’indice zéro. */}
             <button aria-label="Photo précédente" onClick={() => setSlide((slide + covers.length - 1) % covers.length)}><ArrowLeft /></button>
             <button aria-label="Photo suivante" onClick={() => setSlide((slide + 1) % covers.length)}><ArrowRight /></button>
           </div>
         </div>
       </section>
       <div className="shell">
+        {/* La clé change avec les paramètres de l’URL pour réinitialiser le formulaire après « Modifier mes choix ». */}
         <Planner key={search} />
         <section id="villes" className="discover">
           <div className="eyebrow">Destinations</div>
           <h2>Explorez les villes</h2>
+          {/* Le catalogue donne l’ordre des cartes. Chaque slug sert de clé React et de chemin vers le guide. */}
           <div className="destinations">{cityIds.map(id => {
             const c = cityStories[id];
             return <article key={id}>

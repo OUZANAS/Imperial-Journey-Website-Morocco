@@ -5,12 +5,14 @@
   --display:"Playfair Display",Georgia,serif;
 }
 body { font-family:Inter,Arial,sans-serif }
+/* La navigation et le contenu partagent une largeur plafonnée à 1 240 px. Les marges automatiques les centrent. */
 .shell,.site-nav,.footer-inner,.editorial-wrap { width:min(88%,1240px); margin-inline:auto }
 .site-header { border-top:0; background:#fffdf8; border-bottom-color:#132f2412 }
 .site-brand { gap:10px }
 .site-brand-name { font:700 2.2rem/1 var(--display); letter-spacing:-.06em }
 .site-nav .site-brand { color:var(--pine) }
 .nav-item { font-weight:500 }
+/* La hauteur disponible dépend de la fenêtre visible. Une longue liste de villes défile à l’intérieur du menu. */
 .nav-dropdown { max-height:calc(100dvh - 100px); overflow-y:auto; border-radius:14px; border-top:1px solid var(--line) }
 .nav-dropdown a { border-radius:6px }
 .site-action,.primary,.guide-links a,.menu-toggle { border-radius:999px }
@@ -32,6 +34,7 @@ body { font-family:Inter,Arial,sans-serif }
   color:var(--city-accent,var(--clay)); font-size:.69rem; font-weight:700;
 }
 .eyebrow:not(:has(svg))::before { content:""; width:32px; height:1px; background:currentColor }
+/* La marge de défilement maintient les titres ciblés par les ancres sous l’en-tête fixe. */
 #villes,#planifier,#film,.editorial-body #atelier { scroll-margin-top:100px }
 .editorial-photo,.editorial-card { border-radius:16px; overflow:hidden }
 .editorial-heading h1,.editorial-section h2,.editorial-card h3 { font-family:var(--display) }
@@ -60,6 +63,7 @@ body { font-family:Inter,Arial,sans-serif }
 
 /* Barre de recherche et sélecteur d’étapes. */
 .planner {
+  /* Trois colonnes flexibles accueillent les champs et la dernière s’adapte à la largeur du bouton. */
   position:relative; z-index:3; display:grid; grid-template-columns:1.17fr 1fr 1.2fr auto;
   align-items:center; margin-top:-54px; padding:24px; border-radius:20px;
   background:#fff; box-shadow:0 13px 36px #41302114,0 2px 8px #41302108;
@@ -79,23 +83,28 @@ body { font-family:Inter,Arial,sans-serif }
 .trip-field:first-child select { padding-left:46px }
 .trip-field:has(select)::after { content:""; height:21px; grid-row:2; grid-column:2 }
 #extras::after { content:""; position:absolute; inset:0 }
+/* Le contour englobe le champ complet quand une commande interne reçoit le focus au clavier. */
 .trip-field:has(:focus-visible) { outline:2px solid var(--clay); outline-offset:4px; border-radius:6px }
 .planner .primary { border-radius:12px; min-height:60px; gap:16px; padding-inline:26px }
 .planner [role=alert] { grid-column:1/-1; padding-top:16px; color:#992f18 }
+/* Sur grand écran, le sélecteur s’ouvre sous son champ et défile si la liste dépasse la place disponible. */
 #extra { position:absolute; z-index:2; top:calc(100% + 14px); right:0; width:min(335px,85vw); background:white; padding:16px; border-radius:16px; box-shadow:0 12px 60px #142e2438; max-height:min(55vh,450px); scroll-margin-bottom:16px; overflow:auto; cursor:auto }
 #extra p { font-size:.82rem; line-height:1.5; margin-bottom:10px; color:var(--muted-ink) }
 #extra label { display:flex; align-items:center; gap:12px; padding:9px; cursor:pointer; font-size:.9rem; border-radius:6px; min-height:44px }
 #extra label:hover { background:var(--paper) }
 #extra input { accent-color:var(--pine); width:18px; height:18px }
 #extra label:has(:disabled) { opacity:.55 }
+/* La rangée des actions reste accessible pendant le défilement de la liste des villes. */
 #extra > div { position:sticky; bottom:-16px; background:white; padding-block:8px; display:flex; justify-content:space-between; font-size:.9rem }
 
 /* Grille des villes et liens directs vers les ateliers. */
-.discover { margin:clamp(52px,5vw,86px) 0 }
+/* margin-block modifie seulement l’espace vertical et préserve le centrage horizontal de .shell sur les pages Culture. */
+.discover { margin-block:clamp(52px,5vw,86px) }
 .discover h2,.lead h2,.comparison h1,.comparison h2 {
   font:550 clamp(2.15rem,3.7vw,3.65rem)/1.16 var(--display);
   letter-spacing:-.044em; margin:10px 0 30px;
 }
+/* minmax(0,1fr) permet aux quatre colonnes de se partager la largeur même avec des noms longs. */
 .destinations,.culture-list > div:last-child { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:28px clamp(14px,1.65vw,26px) }
 .destinations article { overflow:hidden; border-radius:18px; background:#fff; box-shadow:0 2px 12px #412c1a0c }
 .postcard { display:flex; position:relative; overflow:hidden; isolation:isolate; align-items:end; aspect-ratio:.97; color:white; padding:clamp(16px,1.65vw,26px) }
@@ -137,10 +146,12 @@ body { font-family:Inter,Arial,sans-serif }
 .lead figcaption { display:flex; align-items:center; gap:8px; flex-wrap:wrap; justify-content:space-between; font-size:.8rem; margin-top:12px }
 .lead figcaption a { display:inline-flex; align-items:center; gap:4px; font-weight:650; color:var(--city-accent) }
 .editorial-body [role=tab][aria-selected=true] { box-shadow:inset 0 -2px var(--city-accent,var(--pine)); color:var(--city-accent,var(--pine)) }
+/* Au-dessus de 780 px, les liens sont visibles dans la barre et le bouton de voyage est repoussé à droite. */
 @media (min-width:781px) {
   .site-nav .nav-links { flex:1; margin-left:5%; gap:clamp(4px,1.3vw,25px) }
   .site-nav .site-action { margin-left:auto }
 }
+/* Quand la fenêtre rétrécit, les marges latérales et l’espacement de la navigation diminuent ensemble. */
 @media (max-width:1100px) {
   .shell,.site-nav,.footer-inner,.editorial-wrap { width:92% }
   .site-nav .nav-links { margin-left:0; gap:3px }
@@ -155,6 +166,7 @@ body { font-family:Inter,Arial,sans-serif }
   .postcard { aspect-ratio:.8 }
   .guide span[lang] { bottom:34%; font-size:4.5rem }
 }
+/* Sur tablette, le formulaire et les destinations passent sur deux colonnes. Le guide empile ses contenus. */
 @media (max-width:910px) {
   .planner { grid-template-columns:repeat(2,minmax(0,1fr)); gap:15px; padding:20px }
   .trip-field:first-child,.trip-field { padding-left:9px }
@@ -190,6 +202,7 @@ body { font-family:Inter,Arial,sans-serif }
   .guide-links a { padding:10px 14px; font-size:.84rem }
   .guide::before { background:linear-gradient(0deg,color-mix(in srgb,var(--city-accent),#081519 52%),#0005),linear-gradient(90deg,#0005,transparent) }
 }
+/* Sur téléphone, les conteneurs gardent 18 px de chaque côté et les champs du formulaire s’empilent. */
 @media (max-width:600px) {
   .shell,.site-nav,.footer-inner,.editorial-wrap { width:calc(100% - 36px) }
   .site-nav { min-height:64px }
@@ -209,7 +222,9 @@ body { font-family:Inter,Arial,sans-serif }
   .trip-field select,.trip-field:first-child select { padding:22px 32px 0 36px; font-size:16px }
   .trip-field > svg:first-child { width:21px }
   .planner .primary { min-height:52px; margin-top:8px; font-size:.9rem }
+  /* Le sélecteur reste accessible en bas du téléphone. 100dvh tient compte des barres du navigateur. */
   #extra { position:fixed; top:auto; left:12px; right:12px; bottom:12px; max-height:calc(100dvh - 100px); width:auto; box-shadow:0 8px 25px #0002, 0 0 0 100vmax #142e2480 }
+  /* Tant que la liste des étapes est ouverte, le défilement reste dans le panneau. */
   body:has(#extra) { overflow:hidden }
   #extra label { min-height:42px }
   .discover { margin-block:40px }
@@ -242,4 +257,5 @@ body { font-family:Inter,Arial,sans-serif }
 .culture-city p { margin-inline:16px; font-size:.9rem; color:var(--muted-ink); line-height:1.6 }
 .culture-city:hover h3 { color:var(--clay) }
 .culture-city:focus-visible { outline-offset:-4px }
+/* Les cartes Culture contiennent du texte. Sur téléphone, elles occupent chacune une ligne entière. */
 @media (max-width:600px) { .discover:has(.culture-city) .destinations { grid-template-columns:1fr } }

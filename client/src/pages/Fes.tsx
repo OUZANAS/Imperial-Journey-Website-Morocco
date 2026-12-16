@@ -15,6 +15,7 @@ const Fes = () => {
       <Navbar />
       
       <main className="editorial-body city-fes">
+      {/* Le slug relie ces contenus propres à Fès aux données du catalogue chargé par CityIntro. */}
       <CityIntro city="fes" />
       
       <InteractiveSection
@@ -282,6 +283,7 @@ const Fes = () => {
       
       {/* Le même cadre d’atelier délègue la règle de jeu au composant de cette ville. */}
       <CityWorkshop city="fes" />
+      {/* CityNext retrouve la prochaine étape à partir du même slug que le guide. */}
       <CityNext city="fes" />
       </main>
       <Footer />

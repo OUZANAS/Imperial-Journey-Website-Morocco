@@ -83,6 +83,7 @@ const SelectContent = React.forwardRef<
       {...props}
     >
       <SelectScrollUpButton />
+      {/* En mode popper, les dimensions mesurées par Radix donnent à la liste la largeur minimale du déclencheur. */}
       <SelectPrimitive.Viewport
         className={cn(
           "p-1",

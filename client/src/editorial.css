@@ -2,6 +2,7 @@
 .editorial-wrap { width: min(100% - 2rem, 1280px); margin-inline: auto; }
 .editorial-page { padding-bottom: clamp(3rem, 8vw, 7rem); }
 .editorial-header { padding-block: clamp(2.75rem, 7vw, 6rem); }
+/* La grille réserve un peu plus de largeur au visuel quand EditorialHeader reçoit une photo. */
 .editorial-header-photo { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; gap: clamp(1.5rem, 5vw, 5rem); }
 .editorial-heading { min-width: 0; }
 .editorial-heading h1 { font-size: clamp(2.9rem, 6.2vw, 6rem); line-height: 1.01; font-weight: 600; text-wrap: balance; }
@@ -36,6 +37,7 @@
 .editorial-card:hover .editorial-link, .editorial-card:focus-visible .editorial-link { text-decoration: underline; text-underline-offset: 4px; }
 .editorial-card img { transition: transform 260ms ease; }
 @media (hover: hover) { .editorial-card:hover img { transform: scale(1.035); } }
+/* Le guide définit une couleur locale qui se transmet aux titres, aux boutons et à l’atelier par héritage. */
 .city-fes { --city-accent: var(--fes); }
 .city-meknes { --city-accent: #875520; }
 .city-rabat { --city-accent: var(--rabat); }
@@ -46,9 +48,11 @@
 .editorial-next h2 { margin: 0; }
 .city-itinerary-links { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.25rem; }
 .city-itinerary-links .editorial-link { min-height: 44px; margin: 0; }
+/* ArticleImage remplace un téléchargement en échec par ce bloc de texte. */
 .article-image-unavailable { display: grid; place-items: center; padding: 1rem; text-align: center; background: var(--paper-deep); color: var(--muted-ink); font-size: .875rem; }
 #explore, #dossier, #etapes, #repertoire { scroll-margin-top: 6rem; }
 .editorial-body { overflow-wrap: anywhere; }
+/* Les rôles et attributs fournis par Radix relient la présentation des onglets à leur état au clavier. */
 .editorial-body [role="tablist"] { height: auto; min-height: 44px; background: var(--paper-deep); }
 .editorial-body [role="tab"] { min-height: 44px; white-space: normal; line-height: 1.25; }
 .editorial-body [role="tab"][aria-selected="true"] { color: var(--fes); background: #fffdf7; box-shadow: inset 0 -2px var(--fes); }
@@ -57,6 +61,7 @@
 .editorial-state { animation: editorial-state 160ms ease-out; }
 @keyframes editorial-state { from { opacity: .82; transform: translateY(3px); } to { opacity: 1; transform: none; } }
 @media (max-width: 850px) { .city-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Les images d’en-tête et les cartes du répertoire passent sur une colonne pour préserver la lisibilité. */
 @media (max-width: 640px) {
   .editorial-header-photo, .culture-grid, .catalog-grid { grid-template-columns: 1fr; }
   .editorial-heading h1 { text-wrap: wrap; }

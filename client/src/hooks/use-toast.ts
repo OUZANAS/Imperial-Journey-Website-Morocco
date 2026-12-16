@@ -5,6 +5,7 @@ import type {
   ToastProps,
 } from "@/components/ui/toast"
 
+// La notification la plus récente remplace la précédente quand la liste atteint cette limite.
 const TOAST_LIMIT = 1
 const TOAST_REMOVE_DELAY = 1000000
 
@@ -24,6 +25,7 @@ const actionTypes = {
 
 let count = 0
 
+/** Génère la clé qui permet de modifier ou de fermer une notification après son affichage. */
 function genId() {
   count = (count + 1) % Number.MAX_SAFE_INTEGER
   return count.toString()
@@ -53,6 +55,7 @@ interface State {
   toasts: ToasterToast[]
 }
 
+// La Map associe chaque notification à sa minuterie de retrait pour éviter les doublons.
 const toastTimeouts = new Map<string, ReturnType<typeof setTimeout>>()
 
 // Une seule minuterie par identifiant sépare la fermeture visuelle et le retrait de la notification.
@@ -78,12 +81,14 @@ export const reducer = (state: State, action: Action): State => {
     case "ADD_TOAST":
       return {
         ...state,
+        // Ajoute le nouveau message en tête et conserve uniquement le nombre de messages autorisé.
         toasts: [action.toast, ...state.toasts].slice(0, TOAST_LIMIT),
       }
 
     case "UPDATE_TOAST":
       return {
         ...state,
+        // Fusionne les propriétés reçues avec le message ciblé et conserve les autres messages.
         toasts: state.toasts.map((t) =>
           t.id === action.toast.id ? { ...t, ...action.toast } : t
         ),
@@ -92,8 +97,7 @@ export const reducer = (state: State, action: Action): State => {
     case "DISMISS_TOAST": {
       const { toastId } = action
 
-      // ! Side effects ! - This could be extracted into a dismissToast() action,
-      // but I'll keep it here for simplicity
+      // Sans identifiant, la fermeture concerne toutes les notifications affichées.
       if (toastId) {
         addToRemoveQueue(toastId)
       } else {
@@ -102,6 +106,7 @@ export const reducer = (state: State, action: Action): State => {
         })
       }
 
+      // Le passage à open=false lance la fermeture visuelle. La minuterie retirera ensuite l’entrée de la liste.
       return {
         ...state,
         toasts: state.toasts.map((t) =>
@@ -130,6 +135,7 @@ export const reducer = (state: State, action: Action): State => {
 
 const listeners: Array<(state: State) => void> = []
 
+// L’état vit hors des composants pour que les appels à toast() puissent atteindre le même affichage.
 let memoryState: State = { toasts: [] }
 
 // Applique la transition puis transmet le nouvel état à chaque composant abonné.
@@ -142,6 +148,7 @@ function dispatch(action: Action) {
 
 type Toast = Omit<ToasterToast, "id">
 
+/** Ajoute un message et renvoie les opérations qui permettront de le modifier ou de le fermer par son identifiant. */
 function toast({ ...props }: Toast) {
   const id = genId()
 
@@ -159,6 +166,7 @@ function toast({ ...props }: Toast) {
       id,
       open: true,
       onOpenChange: (open) => {
+        // Une fermeture effectuée par Radix est répercutée dans l’état partagé.
         if (!open) dismiss()
       },
     },
@@ -175,6 +183,7 @@ function useToast() {
   const [state, setState] = React.useState<State>(memoryState)
 
   React.useEffect(() => {
+    // Inscrit ce composant aux changements et retire son ancienne fonction de mise à jour lors du nettoyage.
     listeners.push(setState)
     return () => {
       const index = listeners.indexOf(setState)

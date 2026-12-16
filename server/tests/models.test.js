@@ -29,7 +29,9 @@ const trip = {
   selectedOption: 0, title: "Les incontournables", distance: 173, legs,
 };
 
+/** Valide le document en mémoire et vérifie que Mongoose signale précisément le champ attendu. */
 async function rejectsField(document, field) {
+  // Une erreur portant sur un autre champ doit faire échouer ce test.
   await assert.rejects(document.validate(), error =>
     error.name === "ValidationError" && Object.hasOwn(error.errors, field));
 }
@@ -64,8 +66,11 @@ test("Attraction exige une ville connue et laisse les estimations inconnues abse
 test("Attraction retrouve le guide par son identifiant de ville", async t => {
   const guide = new City(city);
   const entry = new Attraction(attraction);
+  // Simule la recherche du guide pour vérifier le filtre construit par populate("city") sans connexion à MongoDB.
   const lookup = t.mock.method(City.collection, "find", filter => {
+    // $in contient les slugs que le champ virtuel city demande au modèle City.
     assert.deepEqual(filter.slug.$in, ["fes"]);
+    // Mongoose appelle toArray() sur le curseur MongoDB pour obtenir les guides trouvés.
     return { toArray: async () => [guide.toObject()] };
   });
   await entry.populate("city");
@@ -76,6 +81,7 @@ test("Attraction retrouve le guide par son identifiant de ville", async t => {
 test("Journey conserve les choix et le circuit calculé sans exposer le propriétaire en JSON", async () => {
   const journey = new Journey(trip);
   await journey.validate();
+  // Exécute la même transformation que lors de l’envoi du document par response.json().
   const saved = journey.toJSON();
   assert.deepEqual(saved.stops, trip.stops);
   assert.deepEqual(saved.legs, legs);
@@ -100,6 +106,7 @@ test("Journey refuse les choix incompatibles avec le planificateur", async () =>
 });
 
 test("Journey refuse les étapes manquantes, répétées ou discontinues", async () => {
+  // Modifier une seule borne suffit à créer un jour manquant, un chevauchement ou une fin de voyage incorrecte.
   for (const invalid of [
     [], [legs[1], legs[0], legs[2]], [legs[0], legs[0], legs[2]],
     [legs[0], { ...legs[1], city: "tanger" }, legs[2]],
@@ -112,6 +119,7 @@ test("Journey refuse les étapes manquantes, répétées ou discontinues", async
 });
 
 test("Les clés du catalogue, les positions et le propriétaire sont uniques", () => {
+  /** Extrait les champs des index uniques déclarés sur le modèle, y compris les clés composées. */
   function uniqueKeys(Model) {
     return Model.schema.indexes().filter(([, options]) => options.unique).map(([fields]) => fields);
   }

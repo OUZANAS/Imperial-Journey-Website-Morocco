@@ -21,6 +21,7 @@ const AnimatedImageCard: React.FC<AnimatedImageCardProps> = ({
   color = 'bg-morocco-blue/20',
   onClick,
 }) => {
+  // Les événements de la carte mettent à jour un seul état pour synchroniser la photo et son voile de couleur.
   const [isHovered, setIsHovered] = useState(false);
   
   return (

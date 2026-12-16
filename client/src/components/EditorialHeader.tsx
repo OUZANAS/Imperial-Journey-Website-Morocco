@@ -12,6 +12,7 @@ export function EditorialHeader({ label, title, children, image, action, seconda
   action?: { to: string; label: string };
   secondaryAction?: { href: string; label: string };
 }) {
+  // Le titre de l’onglet suit le dossier affiché, y compris lors d’une navigation sans rechargement.
   useEffect(() => {
     document.title = `${title} — Rihla`;
   }, [title]);
@@ -22,6 +23,7 @@ export function EditorialHeader({ label, title, children, image, action, seconda
         <p className="editorial-label">{label}</p>
         <h1>{title}</h1>
         <p className="editorial-intro">{children}</p>
+        {/* Une cible commençant par # déplace le lecteur dans la page. Link prend en charge les changements de route. */}
         {action && (action.to.startsWith("#") ? (
           <a href={action.to} className="site-action">{action.label} <ArrowDown size={17} aria-hidden="true" /></a>
         ) : (
@@ -29,6 +31,7 @@ export function EditorialHeader({ label, title, children, image, action, seconda
         ))}
         {secondaryAction && <a className="city-workshop-link" href={secondaryAction.href}>{secondaryAction.label} <ArrowDown size={16} aria-hidden="true" /></a>}
       </div>
+      {/* La présence de la photo active la grille à deux colonnes de l’en-tête sur grand écran. */}
       {image && (
         <figure className="editorial-figure">
           <EditorialPhoto src={image.src} eager />
